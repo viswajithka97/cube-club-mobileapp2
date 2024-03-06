@@ -1,10 +1,17 @@
-import 'dart:developer';
+// ignore_for_file: avoid_print
 
+import 'dart:convert';
+import 'dart:developer';
+import 'dart:io';
+
+import 'package:cubeclubapp/core/api_end_points/user_end_points.dart';
 import 'package:cubeclubapp/onboarding/login_page.dart';
 import 'package:cubeclubapp/utils/api_services.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../models/user_model.dart';
 import '../root_page/pages/root_page.dart';
@@ -27,9 +34,10 @@ class UserController extends GetxController {
   Future<void> verifyOTP(params) async {
     try {
       var response = await ApiServices()
-          .apiPostMethod(apiUrl: "/api/v1/user/verifyOtp", params: params);
+          .apiPostMethod(apiUrl: UserEndPoints.verifyOtp, params: params);
       if (response != null) {
-        user.value = response;
+        final jsonMap = json.decode(response);
+        user.value = UserModel.fromJson(jsonMap["data"]);
         if (user.value.userId != null) {
           GetStorage storage = GetStorage();
           storage.write('jwt', user.value.token.toString());
@@ -46,7 +54,7 @@ class UserController extends GetxController {
           } else {
             Get.offAll(() => const LoginPage());
           }
-          // getDeviceDetails();
+          getDeviceDetails();
         }
       }
     } catch (e, stackTrace) {
@@ -54,21 +62,21 @@ class UserController extends GetxController {
     }
   }
 
-  // void getDeviceDetails() async {
-  //   if (Platform.isAndroid) {
-  //     deviceType = 'android';
-  //   } else {
-  //     deviceType = 'iOS';
-  //   }
-  //   PackageInfo packageInfo = await PackageInfo.fromPlatform();
-  //   appVersion = '${packageInfo.version}+${packageInfo.buildNumber}';
-  //   FirebaseMessaging.instance.getToken().then((value) => {
-  //         if (value != null)
-  //           {saveDeviceFirebaseToken(value, deviceType, appVersion)}
-  //         else
-  //           {print('token not found')}
-  //       });
-  // }
+  void getDeviceDetails() async {
+    if (Platform.isAndroid) {
+      deviceType = 'android';
+    } else {
+      deviceType = 'iOS';
+    }
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    appVersion = '${packageInfo.version}+${packageInfo.buildNumber}';
+    FirebaseMessaging.instance.getToken().then((value) => {
+          if (value != null)
+            {saveDeviceFirebaseToken(value, deviceType, appVersion)}
+          else
+            {print('token not found')}
+        });
+  }
 
   Future getUserDetails() async {
     try {
@@ -126,26 +134,29 @@ class UserController extends GetxController {
 
   void saveDeviceFirebaseToken(
       String token, String platform, String appVersion) async {
-    // try {
-    //   var payload = {
-    //     "user_id": user.value.userId,
-    //     "api_name": "updateFirebaseID",
-    //     "firebase_id": token,
-    //     "platform": platform,
-    //     "app_version": appVersion
-    //   };
-    //   print(payload);
-    //   var response = await UserServices.saveDeviceToken(payload);
-    //   if (response != null) {
-    //     if (response == true) {
-    //       print('token added');
-    //     } else {
-    //       print('token saving error');
-    //     }
-    //   }
-    // } catch (e, stackTrace) {
-    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
-    // }
+    try {
+      var payload = {
+        "user_id": user.value.userId,
+        "api_name": "updateFirebaseID",
+        "firebase_id": token,
+        "platform": platform,
+        "app_version": appVersion
+      };
+      print(payload);
+      var response = await ApiServices().apiPostMethod(
+        apiUrl: UserEndPoints.verifyOtp,
+        params: payload,
+      );
+      if (response != null) {
+        if (response == true) {
+          print('token added');
+        } else {
+          print('token saving error');
+        }
+      }
+    } catch (e, stackTrace) {
+      print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    }
   }
 
   Future deleteUserAccount(payload) async {

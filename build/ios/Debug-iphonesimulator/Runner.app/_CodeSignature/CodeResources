@@ -46,7 +46,7 @@
 		</data>
 		<key>Frameworks/App.framework/App</key>
 		<data>
-		5YyYdwY81cwdt0R+NqFOjF4MuFc=
+		dMHyOHPBp9mlnlZsXH3N3pk1M8Y=
 		</data>
 		<key>Frameworks/App.framework/Info.plist</key>
 		<data>
@@ -54,15 +54,15 @@
 		</data>
 		<key>Frameworks/App.framework/_CodeSignature/CodeResources</key>
 		<data>
-		sWp2TwWMkusIfmOOMtJlb0ohw2E=
+		LR7hIWMNI/TS3n/gy0bFEnbARHI=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<data>
-		dTDDLaM15wlP6zpKpNQerjF3cus=
+		pFjBGwpY6ZnDGwMnrEngTlWKrBs=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.json</key>
 		<data>
-		RjaOIxN4f3Xkz7LDwXOy08s2qu8=
+		BUI/u/8y/tIVLtrNozw0Uv2/4TU=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/FontManifest.json</key>
 		<data>
@@ -100,6 +100,10 @@
 		<data>
 		KYq8zKiHvfuzxC7Iz9QL+LxBs4w=
 		</data>
+		<key>Frameworks/App.framework/flutter_assets/assets/icons/whatsapp.svg</key>
+		<data>
+		3dtNNx0SWuIW/QpfGqbneQJ6Uv0=
+		</data>
 		<key>Frameworks/App.framework/flutter_assets/fonts/MaterialIcons-Regular.otf</key>
 		<data>
 		/CUoTuPQqqdexfyOT9lpJhV+2MQ=
@@ -110,7 +114,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/kernel_blob.bin</key>
 		<data>
-		daJasSv2t+PJgMkSgRw/8qtMf3o=
+		qt0qC3aa/zQB0UmiQCwn6lVjwJk=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -1223,7 +1227,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			v08NXIQ5luOGuoumnYrLLsy7TF7/8U3Gqfa4pyuxHc0=
+			2J124pJjvzNgwCxkqKjBIvnBLqob+MptBDUgRUqeb80=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/Info.plist</key>
@@ -1237,21 +1241,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			BV6eCmtVhoh12casPBJWaqD4zZp3a/4JPEO3vzbMbng=
+			TcFKWb5ptyiEjM/KXGD9a05dGEcjGB1OX62MfZbkLIg=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			n/G8aMERRi84kLkBGcMIYZ69e/rb0dHXkTFPHi8Pf90=
+			l6Axtbu4TbW8VY0pBgJxbXF9FyBz+c/PdVnRuqpYMfQ=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			K32y+tZHlgRcB0CDFOFzLxSVrdCwaJyFDP47N0YwbFs=
+			fRJ4TMwXizic9d8TI0PH06RFzJmLmo0co+8mj1+4cJQ=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/FontManifest.json</key>
@@ -1317,6 +1321,13 @@
 			V3+Rtdegq6ZX4aOZUFLaE1E/mffovfWxJNHUkW2Lcb0=
 			</data>
 		</dict>
+		<key>Frameworks/App.framework/flutter_assets/assets/icons/whatsapp.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			sy517UsxFPgWjEh+OFThWeU9vKhggH0+XgCXW/2O0Tk=
+			</data>
+		</dict>
 		<key>Frameworks/App.framework/flutter_assets/fonts/MaterialIcons-Regular.otf</key>
 		<dict>
 			<key>hash2</key>
@@ -1335,7 +1346,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			nico4L9V1VoB3UmvW3PloU4+q+QS3cFOc1dhAqaGJRA=
+			voaKGaTkkC6lg9anPoxYCV8tTR0LY5PHu26F1Q0YfmQ=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>

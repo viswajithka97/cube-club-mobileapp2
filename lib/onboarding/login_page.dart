@@ -480,8 +480,10 @@ class _LoginPageState extends State<LoginPage> {
                                 eventLogPayload, false);
                             Future.delayed(const Duration(seconds: 1), () {
                               // controller.pageController!.animateToPage(
-                              Get.off(() => const OtpVerificationPage(),
-                                  transition: Transition.cupertino);
+                              Get.to(
+                                () => const OtpVerificationPage(),
+                                transition: Transition.cupertino,
+                              );
                               // duration: Duration(milliseconds: 300),
                               // curve: Curves.easeIn,
                               // );
@@ -581,7 +583,7 @@ class _LoginPageState extends State<LoginPage> {
                             userController.createEventlog(
                                 eventLogPayload, false);
                             Future.delayed(const Duration(seconds: 1), () {
-                              Get.off(() => const OtpVerificationPage(),
+                              Get.to(() => const OtpVerificationPage(),
                                   transition: Transition.cupertino);
                             });
                           } else {
