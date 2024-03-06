@@ -5,7 +5,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:cubeclubapp/core/api_end_points/user_end_points.dart';
-import 'package:cubeclubapp/onboarding/login_page.dart';
+import 'package:cubeclubapp/onboarding/pages/login_page.dart';
 import 'package:cubeclubapp/utils/api_services.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';

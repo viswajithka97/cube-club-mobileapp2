@@ -10,8 +10,8 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../utils/common_widgets.dart';
-import '../login_controller.dart';
+import '../../utils/common_widgets.dart';
+import '../controller/login_controller.dart';
 
 class OtpVerificationPage extends StatefulWidget {
   const OtpVerificationPage({super.key});

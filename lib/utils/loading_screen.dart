@@ -1,9 +1,11 @@
+import 'dart:developer';
+
 import 'package:after_layout/after_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
-import '../onboarding/login_page.dart';
+import '../onboarding/pages/login_page.dart';
 import '../root_page/pages/root_page.dart';
 import 'constants.dart';
 
@@ -23,6 +25,7 @@ class _LoadingScreenState extends State<LoadingScreen>
     GetStorage storage = GetStorage();
     // var status = storage.read('isLoggedin');
     String jwt = storage.read('jwt') ?? '';
+    log("jwt $jwt");
     Future.delayed(const Duration(milliseconds: 500), () {
       if (jwt.isNotEmpty) {
         Get.offAll(() => const RootPage());

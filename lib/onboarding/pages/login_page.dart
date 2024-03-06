@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:cubeclubapp/controllers/user_controller.dart';
 import 'package:cubeclubapp/onboarding/controller/login_controller.dart';
-import 'package:cubeclubapp/onboarding/controller/pages/otp_verification_page.dart';
+import 'package:cubeclubapp/onboarding/pages/otp_verification_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,9 +14,9 @@ import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 
-import '../utils/api_services.dart';
-import '../utils/common_widgets.dart';
-import '../utils/constants.dart';
+import '../../utils/api_services.dart';
+import '../../utils/common_widgets.dart';
+import '../../utils/constants.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});

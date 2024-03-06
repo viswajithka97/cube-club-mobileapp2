@@ -242,3 +242,64 @@ class WarningDialog extends StatelessWidget {
     );
   }
 }
+
+class KContainer extends StatelessWidget {
+  final Widget? child;
+  final EdgeInsetsGeometry? padding, margin;
+  final double? height, width;
+  final List<Color>? gradient;
+  final Border? border;
+  final bool? isgradient;
+  final BorderRadiusGeometry? borderRadius;
+  final Color? color;
+  final String? decorationImageUrl;
+  final VoidCallback? ontap;
+  final List<BoxShadow>? boxShadow;
+  final BoxShape shape;
+  const KContainer({
+    super.key,
+    this.child,
+    this.padding,
+    this.margin,
+    this.height,
+    this.width,
+    this.borderRadius,
+    this.color,
+    this.border,
+    this.gradient,
+    this.isgradient = false,
+    this.decorationImageUrl,
+    this.boxShadow,
+    this.ontap,
+    this.shape = BoxShape.rectangle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Bounceable(
+      onTap: ontap,
+      child: Container(
+        padding: padding,
+        margin: margin,
+        height: height,
+        width: width ?? Get.width,
+        decoration: BoxDecoration(
+            shape: shape,
+            borderRadius: borderRadius,
+            border: border,
+            color: isgradient == true ? null : color,
+            gradient:
+                isgradient == true ? LinearGradient(colors: gradient!) : null,
+            image: decorationImageUrl == null
+                ? null
+                : DecorationImage(
+                    image: AssetImage(
+                      decorationImageUrl.toString(),
+                    ),
+                    fit: BoxFit.cover),
+            boxShadow: boxShadow),
+        child: child,
+      ),
+    );
+  }
+}

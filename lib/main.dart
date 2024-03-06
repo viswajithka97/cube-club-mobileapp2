@@ -1,6 +1,7 @@
 import 'package:cubeclubapp/firebase_options.dart';
 import 'package:cubeclubapp/utils/global.dart';
 import 'package:cubeclubapp/utils/loading_screen.dart';
+import 'package:cubeclubapp/utils/notification_code.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -19,6 +20,7 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  await notificationMainMethod();
 
   if (kReleaseMode) {
     final storage = GetStorage();
@@ -49,6 +51,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'Cube Club',
+      defaultTransition: Transition.noTransition,
       theme: ThemeData(
         textTheme: getThemeData(),
       ),
