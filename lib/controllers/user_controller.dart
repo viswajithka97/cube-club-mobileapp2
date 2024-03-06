@@ -192,4 +192,18 @@ class UserController extends GetxController {
     //   isLoading(false);
     // }
   }
+
+  Future createEventlog(payload, isJwts) async {
+    try {
+      var response = await ApiServices().apiPostMethod(
+          apiUrl: "/api/v1/dopamine/createEventlog", params: payload);
+      if (response != null) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e, stackTrace) {
+      print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    } finally {}
+  }
 }

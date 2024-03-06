@@ -8,6 +8,8 @@ import 'package:flutter/services.dart';
 import 'env_config.dart';
 
 // const Color primaryLogoColor = Color(0xffFF4A01);
+const Color primaryBGCharcoal = Color(0xff6F7379);
+
 const Color primaryColor = Color(0xFFFFDF00);
 const Color transparent = Colors.transparent;
 
