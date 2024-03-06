@@ -46,7 +46,7 @@
 		</data>
 		<key>Frameworks/App.framework/App</key>
 		<data>
-		3RMyB2mKns8rwUb/WhX2MdWMPQo=
+		YkhO+FpKngtteLZnPo483uUBzgY=
 		</data>
 		<key>Frameworks/App.framework/Info.plist</key>
 		<data>
@@ -54,7 +54,7 @@
 		</data>
 		<key>Frameworks/App.framework/_CodeSignature/CodeResources</key>
 		<data>
-		b/MIx6gKd6ZBgZgP7S758SzFu6o=
+		9j/37UPR4akVJI5TLgu7HhnLi2o=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<data>
@@ -70,7 +70,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/NOTICES.Z</key>
 		<data>
-		sEzUcP8szJOChZ1wjqKOD5t0LFE=
+		VFTwGL6CNO2HJoNrU7jLPZiIJbY=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/fonts/MaterialIcons-Regular.otf</key>
 		<data>
@@ -82,7 +82,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/kernel_blob.bin</key>
 		<data>
-		x02Iq3f4gnQFymQVitHfaJELUnk=
+		X+N0PM4xwRUED3HGUZEY5N2EceE=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -184,6 +184,50 @@
 		<data>
 		Ubat0LvE4LUgCwHeyl0Anx2vnzk=
 		</data>
+		<key>Frameworks/package_info_plus.framework/Info.plist</key>
+		<data>
+		ZMcHf/3eEjZ+9pVpBDfR+tQr5qE=
+		</data>
+		<key>Frameworks/package_info_plus.framework/_CodeSignature/CodeResources</key>
+		<data>
+		YTbM9WUWXcTycySlV61IWl7deSA=
+		</data>
+		<key>Frameworks/package_info_plus.framework/package_info_plus</key>
+		<data>
+		YbfUrQfh246ZGnY9maM/A9dJSFo=
+		</data>
+		<key>Frameworks/path_provider_foundation.framework/Info.plist</key>
+		<data>
+		3dGhmiABxUAbOwmQohAxr9b0xPQ=
+		</data>
+		<key>Frameworks/path_provider_foundation.framework/_CodeSignature/CodeResources</key>
+		<data>
+		gmJIorvBzdTlh6/6FXAP8eYplGg=
+		</data>
+		<key>Frameworks/path_provider_foundation.framework/path_provider_foundation</key>
+		<data>
+		1Gb9Wo9MDHiKtk3XaeFLooglMkw=
+		</data>
+		<key>Frameworks/path_provider_foundation.framework/path_provider_foundation_privacy.bundle/Info.plist</key>
+		<data>
+		z6WTq3iK+ms5GvWSfhLY7P7igns=
+		</data>
+		<key>Frameworks/path_provider_foundation.framework/path_provider_foundation_privacy.bundle/PrivacyInfo.xcprivacy</key>
+		<data>
+		/LX0ZlwxwIAIhjZaDB8EiH5KpXA=
+		</data>
+		<key>Frameworks/rive_common.framework/Info.plist</key>
+		<data>
+		S8uD22tEhA9w8e4USat5Fsn1R9A=
+		</data>
+		<key>Frameworks/rive_common.framework/_CodeSignature/CodeResources</key>
+		<data>
+		4B0w6gj4Vjhd1cKxOadtIsR8K3Y=
+		</data>
+		<key>Frameworks/rive_common.framework/rive_common</key>
+		<data>
+		MGPMrVC36BGyw9bt4Mi6GLlgTJQ=
+		</data>
 		<key>Info.plist</key>
 		<data>
 		E1VjrJT/KxoFl1AhgLr4Mq6TryU=
@@ -269,7 +313,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			eI5lA1KBUBWtuweEQQZJUWOdmrBUvw5qhSeW/wd9UCE=
+			zeOOVyVonVyRsC9YPyGxiUUg9NQEg48k5sWjPZXUAEw=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/Info.plist</key>
@@ -283,7 +327,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			06jAkLcYq/tMrjRijxxVCNPG77KHAhg/Xso5Fpar8mY=
+			J0U7IEBYLZTVA4DVEnPBVjPNQfMPlJNgVJQ7fM6bsDc=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
@@ -311,7 +355,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			qIshGhnt9x0o1cEL2zGCG6WiLpjhDMTDb8/2KdtINLM=
+			Mfrcdc6UQZAIOJI4sQ8aciMOyLJ/Gj990uMFEJn7JKU=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/fonts/MaterialIcons-Regular.otf</key>
@@ -332,7 +376,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			QX68R3fJM5biKDkn6KXrapEiIVivr0po4UbdvsctYXQ=
+			szVNP8Sxq4zKiloltz7oGbvdMN/XSrtdpol5xWAXllY=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
@@ -508,6 +552,83 @@
 			<key>hash2</key>
 			<data>
 			ZepykIMSjfzhwAcmupMrkaqvXkhza1ZE3TdHjl8odaw=
+			</data>
+		</dict>
+		<key>Frameworks/package_info_plus.framework/Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4VECKxG6G55HySKq18qRHEU50OtCeSq7HGzBeBTXesk=
+			</data>
+		</dict>
+		<key>Frameworks/package_info_plus.framework/_CodeSignature/CodeResources</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			P7HM04undUPxc4H5Uh3pq2Ovt1KlRlEx2idkbQ1Dh1g=
+			</data>
+		</dict>
+		<key>Frameworks/package_info_plus.framework/package_info_plus</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YrabNcYBEkVKh0OXCUWbEDC4iHd6jD756oiN5Ynr58E=
+			</data>
+		</dict>
+		<key>Frameworks/path_provider_foundation.framework/Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GaDJZjca93KXdaFY6AcwaGQluQ+G81610H9CdJe2MYY=
+			</data>
+		</dict>
+		<key>Frameworks/path_provider_foundation.framework/_CodeSignature/CodeResources</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			csVcV8nuqHv8AYmvpj4GXNkV7wSjEU8ttZE4hyBU/Ho=
+			</data>
+		</dict>
+		<key>Frameworks/path_provider_foundation.framework/path_provider_foundation</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XYNDKqKZ11XlYsSwkKgiT4u9D9tNdJ6AQoNj8o6IL0U=
+			</data>
+		</dict>
+		<key>Frameworks/path_provider_foundation.framework/path_provider_foundation_privacy.bundle/Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rewYwaz49w8EGYzib59cIQjmE6V4Wd7QXhwVYnuX628=
+			</data>
+		</dict>
+		<key>Frameworks/path_provider_foundation.framework/path_provider_foundation_privacy.bundle/PrivacyInfo.xcprivacy</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bS2g2NkwIn1CjB2TY7CtbjoS4sm2jFzilxWKdBL8jDE=
+			</data>
+		</dict>
+		<key>Frameworks/rive_common.framework/Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			u0mG/hRH0ypOpjZ33MTaSN7lN9CoYrMPgbZHEOoVoZk=
+			</data>
+		</dict>
+		<key>Frameworks/rive_common.framework/_CodeSignature/CodeResources</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wXG8IOfkjdppsAIjkLzE/TCaKEMOZQT4UAdytVwu0Ac=
+			</data>
+		</dict>
+		<key>Frameworks/rive_common.framework/rive_common</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZVow9/8DYULgSmuyNs6hv7cWAtL7ESf0luxQz0bMLyA=
 			</data>
 		</dict>
 	</dict>
