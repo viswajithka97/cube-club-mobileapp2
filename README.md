@@ -1,4 +1,4 @@
-# cubeapp
+# cubeclubapp
 
 A new Flutter project.
 

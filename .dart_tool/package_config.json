@@ -164,13 +164,13 @@
       "languageVersion": "3.0"
     },
     {
-      "name": "cubeapp",
+      "name": "cubeclubapp",
       "rootUri": "../",
       "packageUri": "lib/",
       "languageVersion": "3.3"
     }
   ],
-  "generated": "2024-03-06T09:57:14.681429Z",
+  "generated": "2024-03-06T10:06:47.476847Z",
   "generator": "pub",
   "generatorVersion": "3.3.0"
 }
