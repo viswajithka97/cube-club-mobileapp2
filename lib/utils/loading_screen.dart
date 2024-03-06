@@ -1,7 +1,10 @@
 import 'package:after_layout/after_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
+import '../onboarding/login_page.dart';
+import '../root_page/pages/root_page.dart';
 import 'constants.dart';
 
 class LoadingScreen extends StatefulWidget {
@@ -13,10 +16,21 @@ class LoadingScreen extends StatefulWidget {
 
 class _LoadingScreenState extends State<LoadingScreen>
     with AfterLayoutMixin<LoadingScreen> {
-  void checkFirstSeen() {}
-
   @override
   void afterFirstLayout(BuildContext context) => checkFirstSeen();
+
+  void checkFirstSeen() {
+    GetStorage storage = GetStorage();
+    // var status = storage.read('isLoggedin');
+    String jwt = storage.read('jwt') ?? '';
+
+    if (jwt.isNotEmpty) {
+      Get.offAll(() => const RootPage());
+    } else {
+      Get.offAll(() => const LoginPage());
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(

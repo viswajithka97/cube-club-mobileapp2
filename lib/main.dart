@@ -1,3 +1,4 @@
+import 'package:cubeclubapp/utils/global.dart';
 import 'package:cubeclubapp/utils/loading_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,10 +18,11 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return const GetMaterialApp(
+    return GetMaterialApp(
       title: 'Cube Club',
       debugShowCheckedModeBanner: false,
-      home: LoadingScreen(),
+      initialBinding: GlobalBindings(),
+      home: const LoadingScreen(),
     );
   }
 }

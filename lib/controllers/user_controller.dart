@@ -1,0 +1,195 @@
+import 'dart:developer';
+
+import 'package:cubeclubapp/onboarding/login_page.dart';
+import 'package:cubeclubapp/utils/api_services.dart';
+import 'package:flutter/foundation.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+
+import '../models/user_model.dart';
+import '../root_page/pages/root_page.dart';
+
+class UserController extends GetxController {
+  var otp = ''.obs;
+  var fullName = ''.obs;
+  var user = UserModel().obs;
+
+  // var userConfig = UserConfig().obs;
+
+  var deviceType = 'android';
+
+  int lastIndex = 0;
+  int selectedIndex = 0;
+
+  String appVersion = '1.0.0';
+
+  // verify otp api
+  Future<void> verifyOTP(params) async {
+    try {
+      var response = await ApiServices()
+          .apiPostMethod(apiUrl: "/api/v1/user/verifyOtp", params: params);
+      if (response != null) {
+        user.value = response;
+        if (user.value.userId != null) {
+          GetStorage storage = GetStorage();
+          storage.write('jwt', user.value.token.toString());
+          storage.write('user_id', user.value.userId.toString());
+          storage.write('isLoggedin', true);
+
+          storage.write('SELECTED_CATEGORY', user.value.category);
+          if (kDebugMode) {
+            print("customerId ${user.value.customerId}");
+          }
+
+          if (user.value.userId != 0) {
+            Get.offAll(() => const RootPage());
+          } else {
+            Get.offAll(() => const LoginPage());
+          }
+          // getDeviceDetails();
+        }
+      }
+    } catch (e, stackTrace) {
+      print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    }
+  }
+
+  // void getDeviceDetails() async {
+  //   if (Platform.isAndroid) {
+  //     deviceType = 'android';
+  //   } else {
+  //     deviceType = 'iOS';
+  //   }
+  //   PackageInfo packageInfo = await PackageInfo.fromPlatform();
+  //   appVersion = '${packageInfo.version}+${packageInfo.buildNumber}';
+  //   FirebaseMessaging.instance.getToken().then((value) => {
+  //         if (value != null)
+  //           {saveDeviceFirebaseToken(value, deviceType, appVersion)}
+  //         else
+  //           {print('token not found')}
+  //       });
+  // }
+
+  Future getUserDetails() async {
+    try {
+      // if (isNotFirstTime == false) {
+      // }
+      GetStorage getStorage = GetStorage();
+      var userId = getStorage.read('user_id');
+      print("UserId ::=> ${userId.toString()}");
+
+      var payload = {
+        "user_id": userId,
+        "api_name": "getUserDetails",
+        "type": "customer",
+      };
+      log("user details payload $payload");
+      // var response = await UserServices.getUserDetailsAPI(payload);
+
+      // if (response != null) {
+      //   log(response.toString());
+      //   isNewUserLoading.value = true;
+      //   user.value = response;
+      //   log("called $userType");
+
+      //   if (user.value.lastLogin == "expert") {}
+      //   return true;
+      // }
+    } catch (e, stackTrace) {
+      print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    }
+  }
+
+  Future getUserConfig() async {
+    // try {
+    //   GetStorage storage = GetStorage();
+    //   var payload = {
+    //     "api_name": "getUserConfig",
+    //     "user_id": storage.read('user_id'),
+    //   };
+    //   log("value3$payload");
+
+    //   var response = await UserServices.getUserConfigAPI(payload);
+    //   log("payload$response");
+    //   if (response != null) {
+    //     userConfig.value = response;
+    //     log("value3 ${response.toJson()}");
+
+    //     return true;
+    //   } else {
+    //     return false;
+    //   }
+    // } catch (e, stackTrace) {
+    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    // }
+  }
+
+  void saveDeviceFirebaseToken(
+      String token, String platform, String appVersion) async {
+    // try {
+    //   var payload = {
+    //     "user_id": user.value.userId,
+    //     "api_name": "updateFirebaseID",
+    //     "firebase_id": token,
+    //     "platform": platform,
+    //     "app_version": appVersion
+    //   };
+    //   print(payload);
+    //   var response = await UserServices.saveDeviceToken(payload);
+    //   if (response != null) {
+    //     if (response == true) {
+    //       print('token added');
+    //     } else {
+    //       print('token saving error');
+    //     }
+    //   }
+    // } catch (e, stackTrace) {
+    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    // }
+  }
+
+  Future deleteUserAccount(payload) async {
+    // try {
+    //   var response = await UserServices.disableUserAccount(payload);
+    //   if (response != null) {
+    //     return response;
+    //   }
+    // } catch (e, stackTrace) {
+    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    // }
+  }
+
+  Future<void> getCategoryList() async {
+    // try {
+    //   getCategory.value = true;
+    //   var response = await UserServices.getCategoryList();
+    //   if (response.data != null) {
+    //     categoryList.value = response;
+    //     update();
+    //     log(categoryList.value.data!.length.toString());
+    //     getCategory.value = false;
+    //   }
+    // } catch (e, stackTrace) {
+    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    // }
+  }
+
+  Future cancelDeleteRequest() async {
+    // try {
+    //   var payload = {
+    //     "user_id": user.value.userId,
+    //     "api_name": "cancelDeleteAccountRequest",
+    //   };
+    //   log(payload.toString());
+    //   isLoading(true);
+    //   var response = await UserServices.cancelDeleteRequest(payload);
+    //   if (response != null) {
+    //     return response;
+    //   }
+    // } catch (e, stackTrace) {
+    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    // } finally {
+    //   isLoading(false);
+    // }
+  }
+}
