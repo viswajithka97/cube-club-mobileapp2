@@ -31,24 +31,37 @@ dependencies:
   after_layout: ^1.2.0
   cupertino_icons: ^1.0.6
   dio: ^5.4.1
+  firebase_analytics: ^10.8.8
+  firebase_auth: ^4.17.7
+  firebase_core: ^2.26.0
+  firebase_crashlytics: ^3.4.17
+  firebase_in_app_messaging: ^0.7.4+16
+  firebase_messaging: ^14.7.18
+  firebase_performance: ^0.9.3+16
   flutter:
     sdk: flutter
+  flutter_bounceable: ^1.1.0
+  flutter_displaymode: ^0.6.0
+  flutter_local_notifications: ^16.3.3
   flutter_svg: ^2.0.10+1
   get: ^4.6.6
   get_storage: ^2.1.1
   google_fonts: ^6.2.1
+  google_sign_in: ^6.2.1
   http: ^1.2.1
   intl: ^0.19.0
+  loading_indicator: ^3.1.1
   package_info_plus: ^5.0.1
   rive: ^0.12.4
   shared_preferences: ^2.2.2
+  sign_in_with_apple: ^6.0.0
 
 dependency_overrides:
   web: ^0.5.0
 
 dev_dependencies:
   flutter_lints: ^3.0.0
-  flutter_native_splash: ^2.3.13
+  flutter_native_splash: null
   flutter_test:
     sdk: flutter
 flutter_native_splash:

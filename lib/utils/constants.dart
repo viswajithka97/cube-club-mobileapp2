@@ -9,6 +9,9 @@ import 'env_config.dart';
 
 // const Color primaryLogoColor = Color(0xffFF4A01);
 const Color primaryBGCharcoal = Color(0xff6F7379);
+const Color primaryBGBlack = Color(0xff222831);
+
+const Color primaryBGG = Color(0xffE5E5E5);
 
 const Color primaryColor = Color(0xFFFFDF00);
 const Color transparent = Colors.transparent;

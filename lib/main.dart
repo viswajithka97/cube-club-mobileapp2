@@ -1,11 +1,40 @@
+import 'package:cubeclubapp/firebase_options.dart';
 import 'package:cubeclubapp/utils/global.dart';
 import 'package:cubeclubapp/utils/loading_screen.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import 'utils/constants.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  if (kReleaseMode) {
+    final storage = GetStorage();
+    String userId = storage.read("user_id") ?? "";
+    if (userId != "") {
+      FirebaseCrashlytics.instance.setUserIdentifier(userId);
+      FirebaseAnalytics.instance.setUserId(id: userId);
+    }
+    FlutterError.onError = (errorDetails) {
+      FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+    };
+    PlatformDispatcher.instance.onError = (error, stack) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      return true;
+    };
+  }
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
@@ -20,9 +49,42 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'Cube Club',
+      theme: ThemeData(
+        textTheme: getThemeData(),
+      ),
       debugShowCheckedModeBanner: false,
       initialBinding: GlobalBindings(),
       home: const LoadingScreen(),
     );
   }
+}
+
+TextTheme getThemeData() {
+  return TextTheme(
+    displayLarge: TextStyle(
+      fontSize: 25.0,
+      fontWeight: FontWeight.bold,
+      fontFamily: GoogleFonts.poppins().fontFamily,
+    ),
+    displayMedium: TextStyle(
+      fontSize: 18.0,
+      color: primaryBGBlack,
+      fontWeight: FontWeight.w500,
+      fontFamily: GoogleFonts.poppins().fontFamily,
+    ),
+    displaySmall: TextStyle(
+      fontSize: 14.0,
+      fontStyle: FontStyle.normal,
+      fontFamily: GoogleFonts.poppins().fontFamily,
+    ),
+    headlineMedium: TextStyle(
+      fontSize: 10.0,
+      fontStyle: FontStyle.italic,
+      fontFamily: GoogleFonts.poppins().fontFamily,
+    ),
+    bodyMedium: TextStyle(
+      fontSize: 14.0,
+      fontFamily: GoogleFonts.poppins().fontFamily,
+    ),
+  );
 }

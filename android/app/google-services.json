@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "509291140241",
+    "project_id": "cube-club-prod-app",
+    "storage_bucket": "cube-club-prod-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:509291140241:android:da7bf30c79883005561b30",
+        "android_client_info": {
+          "package_name": "com.cubeclub.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQQ21jvw-fyjU0GOcxDQt6OQCIeYUjosc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

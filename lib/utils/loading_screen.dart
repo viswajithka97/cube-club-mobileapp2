@@ -23,12 +23,13 @@ class _LoadingScreenState extends State<LoadingScreen>
     GetStorage storage = GetStorage();
     // var status = storage.read('isLoggedin');
     String jwt = storage.read('jwt') ?? '';
-
-    if (jwt.isNotEmpty) {
-      Get.offAll(() => const RootPage());
-    } else {
-      Get.offAll(() => const LoginPage());
-    }
+    Future.delayed(const Duration(milliseconds: 500), () {
+      if (jwt.isNotEmpty) {
+        Get.offAll(() => const RootPage());
+      } else {
+        Get.offAll(() => const LoginPage());
+      }
+    });
   }
 
   @override
