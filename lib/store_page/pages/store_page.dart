@@ -12,7 +12,7 @@ class _StorePageState extends State<StorePage>
     with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
-  // bool isLoading = true;
+  bool isLoading = true;
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -24,17 +24,17 @@ class _StorePageState extends State<StorePage>
               key: const PageStorageKey('myWebView'),
               onPageFinished: (url) {
                 setState(() {
-                  // isLoading = false;
+                  isLoading = false;
                 });
               },
               javascriptMode: JavascriptMode.unrestricted,
               initialUrl: "https://thecubeclub.com/collections/inapp",
             ),
-            // isLoading
-            //     ? const Center(
-            //         child: CircularProgressIndicator.adaptive(),
-            //       )
-            //     : const SizedBox()
+            isLoading
+                ? const Center(
+                    child: CircularProgressIndicator.adaptive(),
+                  )
+                : const SizedBox()
           ],
         ),
       ),
