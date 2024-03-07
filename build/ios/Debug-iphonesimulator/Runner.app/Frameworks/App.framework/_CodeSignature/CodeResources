@@ -10,11 +10,11 @@
 		</data>
 		<key>flutter_assets/AssetManifest.bin</key>
 		<data>
-		aKdFZQzWbHDY2AQkX0oZVIgoRaY=
+		EZe6rqAOtgrlFqEAS+CNsChnnvQ=
 		</data>
 		<key>flutter_assets/AssetManifest.json</key>
 		<data>
-		Q8qZZ8mvnVuHH6Bg4hcLmlGAlIs=
+		6OydGHvc8TjGkVVA2QzkXAYVr2s=
 		</data>
 		<key>flutter_assets/FontManifest.json</key>
 		<data>
@@ -39,6 +39,10 @@
 		<key>flutter_assets/assets/icons/connect_icon_inactive.svg</key>
 		<data>
 		yv07G96SqK31bPyqZcQthhdzDFg=
+		</data>
+		<key>flutter_assets/assets/icons/dopamine_bot.png</key>
+		<data>
+		F2ws+UGiNBB5nerAO9p7I4AIa6s=
 		</data>
 		<key>flutter_assets/assets/icons/edit_icon.svg</key>
 		<data>
@@ -76,6 +80,14 @@
 		<data>
 		KYq8zKiHvfuzxC7Iz9QL+LxBs4w=
 		</data>
+		<key>flutter_assets/assets/icons/profile_icon_active.svg</key>
+		<data>
+		+wqRkUQIH7U8mBCG2OvdeUwGmzA=
+		</data>
+		<key>flutter_assets/assets/icons/profile_icon_inactive.svg</key>
+		<data>
+		8Y2Q/ipYFoLBuO8JmZNblanHugQ=
+		</data>
 		<key>flutter_assets/assets/icons/store_icon_active.svg</key>
 		<data>
 		ZCU9L+XVSWXmF5Ludi612ju3nk4=
@@ -102,7 +114,7 @@
 		</data>
 		<key>flutter_assets/kernel_blob.bin</key>
 		<data>
-		kIrq/ak5b7af0rhF5q88NRJ8P9k=
+		Z5tnU+Rs9lSiYz00vm+bHr94lb8=
 		</data>
 		<key>flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -123,14 +135,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			0lfiE3guqWhqgr1PcOPpshMECHIjoPzyNRzR23tqYOw=
+			i6y9tfUJBGiHW+nFXgyaK6DdCglHxkDZgaI1XS4+CCI=
 			</data>
 		</dict>
 		<key>flutter_assets/AssetManifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			h5Tcr6YzBLpHLJviACTYAp2vcfHW6WYn14nQ+2umr7w=
+			EYx4QkkXxf32A3TilRyjAm0k1/NvFrprGXVY6RN9WPk=
 			</data>
 		</dict>
 		<key>flutter_assets/FontManifest.json</key>
@@ -173,6 +185,13 @@
 			<key>hash2</key>
 			<data>
 			KFoRZgQN9RnfzUjqVOxMFO8S9kbdcAz6D4xXH4731+w=
+			</data>
+		</dict>
+		<key>flutter_assets/assets/icons/dopamine_bot.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6vXwFBc42otoAGj54nAqj9CWq4SPxJd2tWI1IGePOyQ=
 			</data>
 		</dict>
 		<key>flutter_assets/assets/icons/edit_icon.svg</key>
@@ -238,6 +257,20 @@
 			V3+Rtdegq6ZX4aOZUFLaE1E/mffovfWxJNHUkW2Lcb0=
 			</data>
 		</dict>
+		<key>flutter_assets/assets/icons/profile_icon_active.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			TnpyFn90yqa1xDH9HUF+vYuuFuKtDtTXwcX+SOfQ6bs=
+			</data>
+		</dict>
+		<key>flutter_assets/assets/icons/profile_icon_inactive.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			sQiEf0uG4B/pXuF7zaJfGK/DlCiyb3zbPKf7RYqEIfU=
+			</data>
+		</dict>
 		<key>flutter_assets/assets/icons/store_icon_active.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -284,7 +317,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			m00DZtxQmf9UR0LrNg59WASQfYQfmOtVv3rTCW6Mzjk=
+			kJf4JsZ+M5Uv30UKY7URsDcofMjl40Z7YcYPC98tHzE=
 			</data>
 		</dict>
 		<key>flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
