@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cubeclubapp/root_page/controller/root_page_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -69,14 +71,14 @@ class CustomBottomNavigationBar extends StatelessWidget {
                   width: 50,
                   padding: const EdgeInsets.all(8),
                   child: SvgPicture.asset(
-                    rootPageController.bottomBarSelectedIndex.value == 3
+                    rootPageController.bottomBarSelectedIndex.value == 2
                         ? "assets/icons/store_icon_active.svg"
                         : "assets/icons/store_icon_inactive.svg",
                     height: 34,
                     width: 34,
                   ),
                   ontap: () {
-                    rootPageController.bottomBarSelectedIndex.value = 3;
+                    rootPageController.bottomBarSelectedIndex.value = 2;
                     HapticFeedback.mediumImpact();
                     rootPageController.update(["bottom_nav_bar"]);
                   },
@@ -87,7 +89,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
                   width: 50,
                   padding: const EdgeInsets.all(8),
                   child: SvgPicture.asset(
-                    rootPageController.bottomBarSelectedIndex.value == 4
+                    rootPageController.bottomBarSelectedIndex.value == 3
                         ? "assets/icons/profile_icon_active.svg"
                         : "assets/icons/profile_icon_inactive.svg",
                     height: 34,
@@ -95,7 +97,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
                   ),
                   ontap: () {
                     // homePageController.resetColor();
-                    rootPageController.bottomBarSelectedIndex.value = 4;
+                    rootPageController.bottomBarSelectedIndex.value = 3;
                     HapticFeedback.mediumImpact();
                     rootPageController.update(["bottom_nav_bar"]);
                   },
@@ -107,9 +109,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
             bottom: 64,
             child: KContainer(
               ontap: () {
-                rootPageController.bottomBarSelectedIndex.value = 2;
-                rootPageController.update(["bottom_nav_bar"]);
-                HapticFeedback.mediumImpact();
+                log("activity icon");
               },
               height: 50,
               width: 50,
