@@ -57,3 +57,20 @@ pubspec.lock
 build/
 *.apk
 *.so
+
+# iOS related
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/App.framework
+**/ios/Flutter/FlutterPluginRegistrant/
+**/ios/Pods/
+**/ios/Runner.xcworkspace
+**/ios/.generated/
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/.last_build_id
+/ios/DerivedData/
+
+/.dart_tool/
+
