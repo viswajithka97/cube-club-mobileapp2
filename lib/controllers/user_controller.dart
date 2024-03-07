@@ -5,21 +5,28 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:cubeclubapp/core/api_end_points/user_end_points.dart';
+import 'package:cubeclubapp/models/category_list_model.dart';
 import 'package:cubeclubapp/onboarding/pages/login_page.dart';
 import 'package:cubeclubapp/utils/api_services.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../core/api_end_points/category_end_points.dart';
+import '../core/constants.dart';
 import '../models/user_model.dart';
 import '../root_page/pages/root_page.dart';
 
 class UserController extends GetxController {
   var otp = ''.obs;
   var fullName = ''.obs;
+  var isLoading = false.obs;
+  var categoryIds = <int>[].obs;
   var user = UserModel().obs;
+  var categoryList = <CategoryListModel>[].obs;
 
   // var userConfig = UserConfig().obs;
 
@@ -35,27 +42,25 @@ class UserController extends GetxController {
     try {
       var response = await ApiServices()
           .apiPostMethod(apiUrl: UserEndPoints.verifyOtp, params: params);
-      if (response != null) {
-        final jsonMap = json.decode(response);
-        user.value = UserModel.fromJson(jsonMap["data"]);
-        if (user.value.userId != null) {
-          GetStorage storage = GetStorage();
-          storage.write('jwt', user.value.token.toString());
-          storage.write('user_id', user.value.userId.toString());
-          storage.write('isLoggedin', true);
+      final jsonMap = json.decode(response);
+      user.value = UserModel.fromJson(jsonMap["data"]);
+      if (user.value.userId != null) {
+        GetStorage storage = GetStorage();
+        storage.write('jwt', user.value.token.toString());
+        storage.write('user_id', user.value.userId.toString());
+        storage.write('isLoggedin', true);
 
-          storage.write('SELECTED_CATEGORY', user.value.category);
-          if (kDebugMode) {
-            print("customerId ${user.value.customerId}");
-          }
-
-          if (user.value.userId != 0) {
-            Get.offAll(() => const RootPage());
-          } else {
-            Get.offAll(() => const LoginPage());
-          }
-          getDeviceDetails();
+        storage.write('SELECTED_CATEGORY', user.value.category);
+        if (kDebugMode) {
+          print("customerId ${user.value.customerId}");
         }
+
+        if (user.value.userId != 0) {
+          Get.offAll(() => const RootPage());
+        } else {
+          Get.offAll(() => const LoginPage());
+        }
+        getDeviceDetails();
       }
     } catch (e, stackTrace) {
       print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
@@ -108,6 +113,16 @@ class UserController extends GetxController {
     }
   }
 
+  Future addUserDetails(Map<String, Object?> payload) async {
+    try {
+      final response = await ApiServices().apiPostMethod(
+          apiUrl: UserEndPoints.editUserDetails, params: payload);
+      log(response);
+    } catch (e) {
+      log("$e");
+    }
+  }
+
   Future getUserConfig() async {
     // try {
     //   GetStorage storage = GetStorage();
@@ -147,12 +162,10 @@ class UserController extends GetxController {
         apiUrl: UserEndPoints.verifyOtp,
         params: payload,
       );
-      if (response != null) {
-        if (response == true) {
-          print('token added');
-        } else {
-          print('token saving error');
-        }
+      if (response == true) {
+        print('token added');
+      } else {
+        print('token saving error');
       }
     } catch (e, stackTrace) {
       print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
@@ -170,19 +183,50 @@ class UserController extends GetxController {
     // }
   }
 
+  void doCategoryMultiSelection(int exp) async {
+    if (categoryIds.contains(exp)) {
+      categoryIds.remove(exp);
+      update();
+    } else {
+      if (categoryIds.length < 3) {
+        categoryIds.add(exp);
+        update();
+      } else {
+        createSnackBar("Maximum 3 Selections are allowed");
+      }
+    }
+  }
+
   Future<void> getCategoryList() async {
-    // try {
-    //   getCategory.value = true;
-    //   var response = await UserServices.getCategoryList();
-    //   if (response.data != null) {
-    //     categoryList.value = response;
-    //     update();
-    //     log(categoryList.value.data!.length.toString());
-    //     getCategory.value = false;
-    //   }
-    // } catch (e, stackTrace) {
-    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
-    // }
+    try {
+      var payload = {
+        "admin_type_id": 1,
+        "api_name": "getCategoryList",
+        "key": "JWT",
+        "secret": "DOPAMINE"
+      };
+      isLoading(true);
+      var response = await ApiServices().apiPostMethod(
+        apiUrl: CategoryEndPoins.getCategoryList,
+        params: payload,
+      );
+      if (response != null) {
+        final jsonMap = json.decode(response);
+
+        categoryList.value = List<CategoryListModel>.from(
+          jsonMap["data"].map(
+            (x) => CategoryListModel.fromJson(x),
+          ),
+        );
+      }
+      log(response.toString());
+      isLoading(false);
+    } catch (e, stackTrace) {
+      print(e);
+      print(stackTrace);
+    } finally {
+      isLoading(false);
+    }
   }
 
   Future cancelDeleteRequest() async {
@@ -210,11 +254,25 @@ class UserController extends GetxController {
           apiUrl: "/api/v1/dopamine/createEventlog", params: payload);
       if (response != null) {
         return true;
-      } else {
-        return false;
       }
     } catch (e, stackTrace) {
       print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
     } finally {}
+  }
+
+  void createSnackBar(String message) {
+    final snackBar = SnackBar(
+      behavior: SnackBarBehavior.floating,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      duration: const Duration(milliseconds: 800),
+      content: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(message),
+        ],
+      ),
+      backgroundColor: primaryBGBlack,
+    );
+    ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
   }
 }

@@ -1,7 +1,13 @@
+import 'dart:developer';
+
+import 'package:cubeclubapp/controllers/user_controller.dart';
 import 'package:cubeclubapp/core/constants.dart';
 import 'package:cubeclubapp/utils/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
+
+import 'add_interests_page.dart';
 
 class CollectUserDetailsPage extends StatefulWidget {
   const CollectUserDetailsPage({super.key});
@@ -11,7 +17,10 @@ class CollectUserDetailsPage extends StatefulWidget {
 }
 
 class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
+  final userController = Get.find<UserController>();
   final nameController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+
   final genderList = [
     "Female",
     "Male",
@@ -19,6 +28,10 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
     "Prefer not to say",
   ];
 
+  String gender = "";
+  String dob = "";
+  String height = "";
+  String weight = "";
   List<DropdownMenuItem<String>> getHeightDropdownItems() {
     List<DropdownMenuItem<String>> dropdownItems = [];
     for (int i = 100; i <= 220; i++) {
@@ -41,7 +54,6 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
     return dropdownItems;
   }
 
-  final formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -54,6 +66,7 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Center(
               child: Form(
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 key: formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -104,7 +117,11 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
                           Expanded(
                             child: NewDatePicker(
                               isEndDateRequired: true,
-                              onSaved: (value) {},
+                              onSaved: (value) {
+                                setState(() {
+                                  dob = value;
+                                });
+                              },
                               title: "DOB",
                             ),
                           ),
@@ -114,7 +131,11 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
                               title: "Gender",
                               hint: "Select Here",
                               isRequired: true,
-                              onChanged: (p0) {},
+                              onChanged: (value) {
+                                setState(() {
+                                  gender = value!;
+                                });
+                              },
                               items: genderList
                                   .map<DropdownMenuItem<String>>((model) {
                                 return DropdownMenuItem<String>(
@@ -129,7 +150,11 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
                                       height: 0,
                                     ),
                                   ),
-                                  // onTap: () {},
+                                  onTap: () {
+                                    setState(() {
+                                      gender = model;
+                                    });
+                                  },
                                 );
                               }).toList(),
                             ),
@@ -147,7 +172,11 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
                               isRequired: true,
                               title: "Height",
                               hint: "Select Here",
-                              onChanged: (value) {},
+                              onChanged: (value) {
+                                setState(() {
+                                  height = value!;
+                                });
+                              },
                               items: getHeightDropdownItems(),
                             ),
                           ),
@@ -157,7 +186,11 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
                               isRequired: true,
                               title: "Weight",
                               hint: "Select Here",
-                              onChanged: (value) {},
+                              onChanged: (value) {
+                                setState(() {
+                                  weight = value!;
+                                });
+                              },
                               items: getWeightDropdownItems(),
                             ),
                           ),
@@ -175,8 +208,28 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
           child: PrimaryButton(
             title: "Next",
-            onTap: () {},
-            isDisabled: formKey.currentState!.validate() ? false : true,
+            onTap: () {
+              if (formKey.currentState!.validate()) {
+                var payload = {
+                  "user_id": userController.user.value.userId,
+                  "type": "customer",
+                  "api_name": "editProfile",
+                  "dob": dob,
+                  "gender": gender,
+                  "height": height,
+                  "weight": weight,
+                };
+
+                log(payload.toString());
+                // userController.addUserDetails(payload);
+
+                Get.off(
+                  () => const AddInterestsPage(),
+                  transition: Transition.cupertino,
+                );
+              }
+            },
+            // isDisabled: formKey.currentState!.validate() ? false : true,
           ),
         ),
       ),
@@ -214,12 +267,13 @@ class _ProfileImageUploadWidget extends StatelessWidget {
                 ),
                 padding: const EdgeInsets.all(6),
                 child: Container(
-                    decoration: const BoxDecoration(
-                      color: Color(0xffD0E0FF),
-                      shape: BoxShape.circle,
-                    ),
-                    padding: const EdgeInsets.all(4),
-                    child: SvgPicture.asset("assets/icons/edit_icon.svg")),
+                  decoration: const BoxDecoration(
+                    color: Color(0xffD0E0FF),
+                    shape: BoxShape.circle,
+                  ),
+                  padding: const EdgeInsets.all(4),
+                  child: SvgPicture.asset("assets/icons/edit_icon.svg"),
+                ),
               ),
             )
           ],

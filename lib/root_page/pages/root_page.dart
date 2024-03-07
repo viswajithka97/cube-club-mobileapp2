@@ -14,7 +14,12 @@ class RootPage extends StatefulWidget {
 }
 
 class _RootPageState extends State<RootPage> {
-  final _widgetList = [];
+  final _widgetList = [
+    const Scaffold(),
+    const Scaffold(),
+    const Scaffold(),
+    const Scaffold(),
+  ];
   final rootPageController = Get.put(RootPageController());
   @override
   Widget build(BuildContext context) {

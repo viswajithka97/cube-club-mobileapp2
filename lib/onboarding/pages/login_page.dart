@@ -26,7 +26,7 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final userController = Get.put(UserController());
+  final userController = Get.find<UserController>();
   final loginController = Get.put(LoginController());
 
   final TextEditingController _phoneNumberController = TextEditingController();
