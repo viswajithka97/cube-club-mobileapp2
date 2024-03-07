@@ -57,4 +57,3 @@ pubspec.lock
 build/
 *.apk
 *.so
-build
