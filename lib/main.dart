@@ -54,6 +54,7 @@ class MyApp extends StatelessWidget {
       defaultTransition: Transition.noTransition,
       theme: ThemeData(
         scaffoldBackgroundColor: kwhite,
+        fontFamily: "poppins",
         dialogTheme: const DialogTheme(
           backgroundColor: kwhite,
           elevation: 0,

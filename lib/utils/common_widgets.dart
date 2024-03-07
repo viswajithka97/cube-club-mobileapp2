@@ -93,7 +93,9 @@ class PrimaryButton extends StatelessWidget {
                             : isDisabled
                                 ? kwhite
                                 : primaryColor,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                    letterSpacing: -0.4,
                   ),
             ),
           ),

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:cubeclubapp/root_page/controller/root_page_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,6 +6,7 @@ import 'package:get/get.dart';
 
 import '../../../controllers/user_controller.dart';
 import '../../../utils/common_widgets.dart';
+import 'surpise_with_ai_popup.dart';
 
 class CustomBottomNavigationBar extends StatelessWidget {
   final userController = Get.find<UserController>();
@@ -109,7 +108,8 @@ class CustomBottomNavigationBar extends StatelessWidget {
             bottom: 64,
             child: KContainer(
               ontap: () {
-                log("activity icon");
+                // openPostBottomSheet(context, rootPageController);
+                aiWorkoutPopup(context, rootPageController);
               },
               height: 50,
               width: 50,
