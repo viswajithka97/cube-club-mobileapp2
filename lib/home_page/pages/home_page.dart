@@ -1,4 +1,7 @@
 import 'package:cubeclubapp/core/constants.dart';
+import 'package:cubeclubapp/home_page/pages/club_post_view.dart';
+import 'package:cubeclubapp/home_page/pages/experts_post_view.dart';
+import 'package:cubeclubapp/home_page/pages/leaderboard_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -105,9 +108,9 @@ class _HomePageState extends State<HomePage>
             body: TabBarView(
               controller: _tabController,
               children: const [
-                Scaffold(),
-                Scaffold(),
-                Scaffold(),
+                ExpertPostPage(),
+                ClubPostView(),
+                LeaderBoardPage(),
               ],
             )),
       ),

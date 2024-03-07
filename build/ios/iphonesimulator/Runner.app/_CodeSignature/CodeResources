@@ -46,7 +46,7 @@
 		</data>
 		<key>Frameworks/App.framework/App</key>
 		<data>
-		vJF3r+YJVUkW/TXYRBHa+Ocx+qY=
+		Rfxw1WTYtr9wLyCAtRiODLxHLVI=
 		</data>
 		<key>Frameworks/App.framework/Info.plist</key>
 		<data>
@@ -54,7 +54,7 @@
 		</data>
 		<key>Frameworks/App.framework/_CodeSignature/CodeResources</key>
 		<data>
-		0H4sa8DHNxOYFAy5akJ2bGef/ck=
+		CtG0LDDZReiE04A8bKC69CLBZuU=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<data>
@@ -70,7 +70,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/NOTICES.Z</key>
 		<data>
-		08RCz8PKc7NTUTUphjV94cKvprQ=
+		hmm+JshAuXoOe2Z9MmZ9omka2Ag=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/assets/icons/activity_icon.svg</key>
 		<data>
@@ -162,7 +162,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/kernel_blob.bin</key>
 		<data>
-		Z5tnU+Rs9lSiYz00vm+bHr94lb8=
+		ouU0FxteC2zS0J3LynjVGCrSfDw=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -1182,6 +1182,26 @@
 		<data>
 		OTyzkLyc0B7OQeEdSWEgf/99E00=
 		</data>
+		<key>Frameworks/webview_flutter_wkwebview.framework/Info.plist</key>
+		<data>
+		PdYSUjkNBbXBRwXBQt4iiGYPLEs=
+		</data>
+		<key>Frameworks/webview_flutter_wkwebview.framework/_CodeSignature/CodeResources</key>
+		<data>
+		WM0g4iSkiK807OMYTlgiXGw0lkM=
+		</data>
+		<key>Frameworks/webview_flutter_wkwebview.framework/webview_flutter_wkwebview</key>
+		<data>
+		i50H4x1EuBFILCk7KMZ6hebw9vo=
+		</data>
+		<key>Frameworks/webview_flutter_wkwebview.framework/webview_flutter_wkwebview_privacy.bundle/Info.plist</key>
+		<data>
+		HxCwNZrboRHX1aWdIqL7bxVKvjw=
+		</data>
+		<key>Frameworks/webview_flutter_wkwebview.framework/webview_flutter_wkwebview_privacy.bundle/PrivacyInfo.xcprivacy</key>
+		<data>
+		/LX0ZlwxwIAIhjZaDB8EiH5KpXA=
+		</data>
 		<key>Info.plist</key>
 		<data>
 		MdCAjQOL7Bj6fJBiil3F/giCfQ4=
@@ -1275,7 +1295,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			8HabWyH3B+/2k+NXldprpr1JMdW/KqLFOBMdEnVDAaw=
+			1nphOfJqAoh/HfnGzm1VcbAg2qEPv3d50+/QUp8ARok=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/Info.plist</key>
@@ -1289,7 +1309,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			WLCCJQM778HLE0X7p8k0vqcorcz8hjUtmJ6jzZNNzao=
+			ZdvQj9BlRoDi4lcZeJeHMml5VmoY02GnRaA1RSgJuyA=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
@@ -1317,7 +1337,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			d3NLxzW82DSYVmdVJ3iz/pSk0uk02Nx7gn+4IiiYMlc=
+			Nzsffen0ikuVCUtBfS41kqYJpCX43XoXaNxJGiCogQI=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/assets/icons/activity_icon.svg</key>
@@ -1478,7 +1498,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			kJf4JsZ+M5Uv30UKY7URsDcofMjl40Z7YcYPC98tHzE=
+			3FE98C696Kphc0H9B4l/5lyqTZ3DpzgCh3kV0OISuE8=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
@@ -3004,6 +3024,41 @@
 			<key>hash2</key>
 			<data>
 			TT1JNmgjZeO3UhJN25wf61j5aeUcMwJvt7WDc20FeyE=
+			</data>
+		</dict>
+		<key>Frameworks/webview_flutter_wkwebview.framework/Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			w7DWbHqptXnAlDQLugGJE7wISdM9fXxmYtnQtMsR3L0=
+			</data>
+		</dict>
+		<key>Frameworks/webview_flutter_wkwebview.framework/_CodeSignature/CodeResources</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			y1OplYH5OVD6X7/0Q87LmGrsgihaDMJWsOSLbqwiOJE=
+			</data>
+		</dict>
+		<key>Frameworks/webview_flutter_wkwebview.framework/webview_flutter_wkwebview</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			NxLghySQO7QRhHozPa7v1VHyCWWVbK1G3zQkv6BCWVs=
+			</data>
+		</dict>
+		<key>Frameworks/webview_flutter_wkwebview.framework/webview_flutter_wkwebview_privacy.bundle/Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Brjps7CBo2/sqCfkgQww/axB/suOCvCB5Ey2YDrUwcs=
+			</data>
+		</dict>
+		<key>Frameworks/webview_flutter_wkwebview.framework/webview_flutter_wkwebview_privacy.bundle/PrivacyInfo.xcprivacy</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			bS2g2NkwIn1CjB2TY7CtbjoS4sm2jFzilxWKdBL8jDE=
 			</data>
 		</dict>
 		<key>google_sign_in_ios_privacy.bundle/Info.plist</key>

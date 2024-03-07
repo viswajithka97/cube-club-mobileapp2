@@ -53,6 +53,7 @@ class MyApp extends StatelessWidget {
       title: 'Cube Club',
       defaultTransition: Transition.noTransition,
       theme: ThemeData(
+        scaffoldBackgroundColor: kwhite,
         dialogTheme: const DialogTheme(
           backgroundColor: kwhite,
           elevation: 0,
