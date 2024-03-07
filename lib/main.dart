@@ -53,8 +53,41 @@ class MyApp extends StatelessWidget {
       title: 'Cube Club',
       defaultTransition: Transition.noTransition,
       theme: ThemeData(
-        scaffoldBackgroundColor: kwhite,
-        dialogTheme: const DialogTheme(backgroundColor: kwhite),
+        dialogTheme: const DialogTheme(
+          backgroundColor: kwhite,
+          elevation: 0,
+        ),
+        menuBarTheme: const MenuBarThemeData(
+          style: MenuStyle(
+            backgroundColor: MaterialStatePropertyAll(kwhite),
+          ),
+        ),
+        cupertinoOverrideTheme: MaterialBasedCupertinoThemeData(
+            materialTheme: ThemeData(
+          switchTheme: const SwitchThemeData(
+              thumbColor: MaterialStatePropertyAll(primaryColor)),
+        )),
+        switchTheme: const SwitchThemeData(
+            thumbColor: MaterialStatePropertyAll(primaryColor)),
+        useMaterial3: false,
+        bottomSheetTheme: const BottomSheetThemeData(backgroundColor: kwhite),
+        tabBarTheme:
+            const TabBarTheme(overlayColor: MaterialStatePropertyAll(kwhite)),
+        appBarTheme: AppBarTheme(
+          color: primaryBGBlack,
+          centerTitle: false,
+          elevation: 0,
+          systemOverlayStyle: appbarCustomOverlay,
+          titleTextStyle: TextStyle(
+            color: kwhite,
+            fontSize: 24,
+            fontWeight: FontWeight.w600,
+            fontFamily: GoogleFonts.poppins().fontFamily,
+          ),
+        ),
+        colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.blue)
+            .copyWith(background: primaryBGBlack)
+            .copyWith(background: kwhite),
         textTheme: getThemeData(),
       ),
       debugShowCheckedModeBanner: false,
