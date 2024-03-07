@@ -85,72 +85,27 @@ class BottomNavigationWidget extends StatefulWidget {
   const BottomNavigationWidget({super.key});
 
   @override
-  _BottomNavigationWidgetState createState() => _BottomNavigationWidgetState();
+  State<BottomNavigationWidget> createState() => _BottomNavigationWidgetState();
 }
 
-class _BottomNavigationWidgetState extends State<BottomNavigationWidget>
-    with SingleTickerProviderStateMixin {
+class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
   final controller = Get.find<RootPageController>();
-
-  @override
-  void dispose() {
-    // controller.animationController!.dispose();
-
-    super.dispose();
-  }
 
   @override
   void initState() {
     super.initState();
-    // controller.animationController = AnimationController(
-    //   duration: const Duration(milliseconds: 200),
-    //   vsync: this,
-    // );
-
-    // controller.colorAnimation = ColorTween(
-    //   begin: kwhite,
-    //   end: kblack,
-    // ).animate(controller.animationController!);
-
-    // controller.radiusAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-    //   CurvedAnimation(
-    //     parent: controller.animationController!,
-    //     curve: Curves.easeOut,
-    //   ),
-    // );
   }
 
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
       size: Size(MediaQuery.of(context).size.width, 94),
-      painter: RPSCustomPainter(
-          // controller.colorAnimation!.value!,
-          // controller.animationController!.value,
-          ),
+      painter: RPSCustomPainter(),
     );
-
-    //  AnimatedBuilder(
-    //   animation: Listenable.merge(
-    //       [controller.colorAnimation, controller.radiusAnimation]),
-    //   builder: (context, child) {
-    //     return CustomPaint(
-    //       size: Size(MediaQuery.of(context).size.width, 94),
-    //       painter: RPSCustomPainter(
-    //         controller.colorAnimation!.value!,
-    //         controller.animationController!.value,
-    //       ),
-    //     );
-    //   },
-    // );
   }
 }
 
 class RPSCustomPainter extends CustomPainter {
-  // RPSCustomPainter(this.color, this.progress);
-
-  // final Color color;
-  // final double progress;
   final controller = Get.find<RootPageController>();
 
   @override
@@ -180,24 +135,8 @@ class RPSCustomPainter extends CustomPainter {
     path_0.lineTo(0, size.height * 0.3212649);
     path_0.close();
 
-    // Create a radial gradient
-    // Paint paint = Paint()
-    //   ..style = PaintingStyle.fill
-    //   ..shader = RadialGradient(
-    //     center: Alignment.center,
-    //     radius: progress * 20, // Use animation progress for radius
-    //     colors: [
-    //       colorScheme.background,
-    //       kwhite,
-    //     ],
-    //     stops: [0.0, 1.0],
-    //   ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
     Paint paint0Fill = Paint()..style = PaintingStyle.fill;
-    paint0Fill.color =
-        //  controller.bottomBarSelectedIndex.value == 2
-        //     ? Color(0xff171717)
-        //     :
-        Colors.white.withOpacity(1.0);
+    paint0Fill.color = Colors.white.withOpacity(1.0);
 
     canvas.drawPath(path_0, paint0Fill);
   }
