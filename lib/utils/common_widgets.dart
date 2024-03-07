@@ -1,9 +1,11 @@
 import 'package:cubeclubapp/core/constants.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 class PrimaryButton extends StatelessWidget {
@@ -658,4 +660,494 @@ class _NewDatePickerState extends State<NewDatePicker> {
       ),
     );
   }
+}
+
+class NewInputBoxWdiget extends StatefulWidget {
+  const NewInputBoxWdiget({
+    super.key,
+    required this.title,
+    this.hint = '',
+    this.type = InputType.text,
+    required this.onSaved,
+    this.bgColor = kwhite,
+    this.maxLine = 1,
+    this.isBorderd = false,
+    this.isDisabled = false,
+    this.initialValue = '',
+    this.onChanged,
+    this.prefixIcon = const SizedBox(),
+    this.isDOBDate = false,
+    this.maxLength = 200,
+    this.controller,
+    this.minLength = 3,
+    this.isRequired = true,
+    this.isTitleEnabled = false,
+  });
+
+  final ValueSetter onSaved;
+  final ValueChanged<String>? onChanged;
+  final TextEditingController? controller;
+  final String title, hint;
+  final InputType type;
+  final Color bgColor;
+  final int maxLine;
+  final bool isBorderd;
+  final bool isDisabled, isDOBDate, isRequired, isTitleEnabled;
+  final String initialValue;
+  final Widget prefixIcon;
+  final int maxLength;
+  final int minLength;
+
+  @override
+  State<NewInputBoxWdiget> createState() => _NewInputBoxWdigetState();
+}
+
+class _NewInputBoxWdigetState extends State<NewInputBoxWdiget> {
+  // create current date should be before 15 year from now
+  // final _date = DateTime.now().subtract(Duration(days: 365 * 15));
+
+  DateTime currentDate = DateTime.now();
+  DateTime selectedDateCurrent = DateTime.now();
+  DateTime currentDateDOB =
+      DateTime.now().subtract(const Duration(days: 365 * 15));
+  DateTime selectedDateDOB =
+      DateTime.now().subtract(const Duration(days: 365 * 15));
+  TimeOfDay selectedTime = TimeOfDay.now();
+  String returnTime = '';
+
+  @override
+  void initState() {
+    Future.delayed(const Duration(seconds: 0), () {
+      if (widget.type == InputType.time) {
+        if (widget.initialValue != '') {
+          if (widget.initialValue.substring(3, 5) == "00") {
+            setState(() {
+              selectedTime = TimeOfDay(
+                  hour: int.parse(widget.initialValue.split(":")[0]),
+                  minute: 0);
+            });
+          } else {
+            setState(() {
+              selectedTime = TimeOfDay(
+                  hour: int.parse(widget.initialValue.split(":")[0]),
+                  minute: int.parse(widget.initialValue.split(":")[1]));
+            });
+          }
+        }
+      }
+      if (widget.type == InputType.date) {
+        setState(() {
+          selectedDateCurrent = DateFormat('MM/dd/yyyy').parse(
+              widget.initialValue == ''
+                  ? DateFormat('MM/dd/yyyy').format(DateTime.now())
+                  : widget.initialValue);
+          selectedDateDOB = DateFormat('MM/dd/yyyy').parse(
+              widget.initialValue == ''
+                  ? DateFormat('MM/dd/yyyy').format(DateTime.now())
+                  : widget.initialValue);
+        });
+      }
+    });
+    super.initState();
+  }
+
+  Future<void> _selectDateDOB(BuildContext context) async {
+    final DateTime? pickedDate = await showDatePicker(
+        context: context,
+        initialDate: currentDateDOB,
+        firstDate: DateTime(1950),
+        lastDate: currentDateDOB,
+        builder: (context, child) {
+          return Theme(
+            data: Theme.of(context).copyWith(
+              colorScheme: const ColorScheme.light(
+                primary: primaryColor,
+                onPrimary: kwhite,
+                onSurface: kblack,
+              ),
+              textTheme: const TextTheme(
+                displayLarge: TextStyle(fontSize: 15.0),
+                bodyLarge: TextStyle(fontSize: 15.0),
+              ),
+              textButtonTheme: TextButtonThemeData(
+                style: TextButton.styleFrom(
+                  foregroundColor: kblack,
+                ),
+              ),
+            ),
+            child: child!,
+          );
+        });
+
+    if (pickedDate != null && pickedDate != currentDateDOB) {
+      // set state here
+      setState(() {
+        selectedDateDOB = pickedDate;
+      });
+      return widget.onSaved(
+        DateFormat.yMd().format(pickedDate),
+      );
+    }
+  }
+
+  Future<void> _selectDateCurrent(BuildContext context) async {
+    final DateTime? pickedDate = await showDatePicker(
+        context: context,
+        initialDate: selectedDateCurrent,
+        firstDate: DateTime(1950),
+        lastDate: DateTime(3055),
+        builder: (context, child) {
+          return Theme(
+            data: Theme.of(context).copyWith(
+              colorScheme: const ColorScheme.light(
+                primary: primaryColor, // <-- SEE HERE
+                onPrimary: kwhite, // <-- SEE HERE
+                onSurface: kblack, // <-- SEE HERE
+              ),
+              textTheme: const TextTheme(
+                displayLarge: TextStyle(fontSize: 15.0),
+                bodyLarge: TextStyle(fontSize: 15.0),
+              ),
+              textButtonTheme: TextButtonThemeData(
+                style: TextButton.styleFrom(
+                  foregroundColor: kblack, // button text color
+                ),
+              ),
+            ),
+            child: child!,
+          );
+        });
+
+    if (pickedDate != null && pickedDate != currentDate) {
+      // set state here
+      setState(() {
+        selectedDateCurrent = pickedDate;
+      });
+      return widget.onSaved(
+        DateFormat.yMd().format(pickedDate),
+      );
+    }
+  }
+
+  Future<void> _selectTime(BuildContext context) async {
+    String finalHour;
+    String finalMinute;
+    final TimeOfDay? pickedTime = await showTimePicker(
+        context: context,
+        helpText: "Select your schedule".toUpperCase(),
+        initialTime: selectedTime,
+        // initialEntryMode: TimePickerEntryMode.input,
+        builder: (context, child) {
+          return Theme(
+            data: Theme.of(context).copyWith(
+              colorScheme: const ColorScheme.light(
+                primary: primaryColor, // <-- SEE HERE
+                onPrimary: kblack, // <-- SEE HERE
+                onSurface: primaryColor, // <-- SEE HERE
+              ),
+              textTheme: const TextTheme(
+                  // headline1: TextStyle(fontSize: 12.0),
+                  // bodyText1: TextStyle(fontSize: 12.0),
+                  ),
+              textButtonTheme: TextButtonThemeData(
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.red, // button text color
+                ),
+              ),
+            ),
+            child: child!,
+          );
+        });
+    if (pickedTime != null) {
+      setState(() {
+        selectedTime = pickedTime;
+      });
+      if (pickedTime.hour.toString().characters.length == 1) {
+        finalHour = '0${pickedTime.hour}';
+      } else {
+        finalHour = pickedTime.hour.toString();
+      }
+
+      if (pickedTime.minute.toString().characters.length == 1) {
+        finalMinute = '0${pickedTime.minute}';
+      } else {
+        finalMinute = pickedTime.minute.toString();
+      }
+      returnTime = finalHour + ":" + finalMinute + ':00';
+    }
+    return widget.onSaved(returnTime);
+  }
+
+  String formatTimeOfDay(TimeOfDay tod) {
+    final now = DateTime.now();
+    final dt = DateTime(now.year, now.month, now.day, tod.hour, tod.minute);
+    final format = DateFormat.jm(); //"6:00 AM"
+    return format.format(dt);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Visibility(
+          visible: widget.isTitleEnabled,
+          child: Column(
+            children: [
+              widget.title.isNotEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.only(left: 5),
+                      child: Text(
+                        widget.title,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: kblack.withOpacity(0.2),
+                        ),
+                      ),
+                    )
+                  : const SizedBox(),
+              kheight4
+            ],
+          ),
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+              color: widget.bgColor,
+              borderRadius: BorderRadius.circular(defaultBorderRadius),
+              border: Border.all(
+                color:
+                    widget.isBorderd == false ? Colors.transparent : primaryBGG,
+              )),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                showInputUI(context, widget.type),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  bool isValidEmail(String email) {
+    return RegExp(
+            r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$')
+        .hasMatch(email);
+  }
+
+  showInputUI(BuildContext context, InputType type) {
+    switch (type) {
+      case InputType.text:
+        return TextFormField(
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.only(left: 8, top: 5),
+            counter: const SizedBox(),
+            border: InputBorder.none,
+            hintText: widget.hint.toString(),
+            hintStyle: GoogleFonts.outfit(
+              textStyle: const TextStyle(
+                color: Color(0xffBDBFC1),
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+
+          scrollPadding: const EdgeInsets.only(
+            bottom: 40,
+          ),
+
+          initialValue: widget.initialValue == "" ? null : widget.initialValue,
+          onChanged: widget.onChanged,
+          enabled: !widget.isDisabled,
+          onSaved: widget.onSaved,
+          controller: widget.controller,
+          // padding: const EdgeInsets.symmetric(vertical: 0),
+
+          maxLines: widget.maxLine,
+          maxLength: widget.maxLength,
+          // decoration: BoxDecoration(
+          //   color: widget.bgColor,
+          // ),
+          // prefix: widget.prefixIcon,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          validator: (text) {
+            // apply isRequired
+            if (widget.isRequired == true) {
+              if (text == null || text.isEmpty) {
+                return 'Required field';
+              }
+              if (text.length < widget.minLength) {
+                return 'Too short';
+              }
+            }
+            return null;
+          },
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+            color: kblack,
+          ),
+        );
+
+      case InputType.email:
+        return TextFormField(
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.only(left: 8, top: 5),
+            counter: const SizedBox(),
+            border: InputBorder.none,
+            hintText: widget.hint.toString(),
+            hintStyle: GoogleFonts.poppins(
+              textStyle: const TextStyle(
+                color: Color(0xffBDBFC1),
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+
+          scrollPadding: const EdgeInsets.only(
+            bottom: 40,
+          ),
+
+          initialValue: widget.initialValue == "" ? null : widget.initialValue,
+          onChanged: widget.onChanged,
+          enabled: !widget.isDisabled,
+          onSaved: widget.onSaved,
+          controller: widget.controller,
+          // padding: const EdgeInsets.symmetric(vertical: 0),
+
+          maxLines: widget.maxLine,
+          maxLength: widget.maxLength,
+          // decoration: BoxDecoration(
+          //   color: widget.bgColor,
+          // ),
+          // prefix: widget.prefixIcon,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          validator: (input) => isValidEmail(input!) ? null : 'Invalid Email',
+          style: const TextStyle(
+              fontSize: 16, fontWeight: FontWeight.w500, color: kblack),
+        );
+
+      case InputType.number:
+        return SizedBox(
+          child: CupertinoTextFormFieldRow(
+            readOnly: widget.isDisabled,
+            initialValue:
+                widget.initialValue == "" ? null : widget.initialValue,
+            // enabled: ,
+            onSaved: widget.onSaved,
+            controller: widget.controller,
+            placeholder: widget.hint.toString(),
+            padding: const EdgeInsets.only(left: 4, top: 5, bottom: 5),
+            placeholderStyle: const TextStyle(color: Colors.grey, fontSize: 15),
+            maxLines: widget.maxLine,
+            maxLength: widget.maxLength,
+            decoration: BoxDecoration(
+              color: widget.bgColor,
+            ),
+            onChanged: widget.onChanged,
+            keyboardType: TextInputType.phone,
+            style: Theme.of(context).textTheme.displayMedium,
+            validator: (text) {
+              if (widget.isRequired == true) {
+                if (text == null || text.isEmpty) {
+                  return 'Required field';
+                }
+                if (text.length < widget.minLength) {
+                  return 'Too short';
+                }
+              }
+              return null;
+            },
+          ),
+        );
+
+      case InputType.date:
+        return SizedBox(
+          height: 35,
+          child: InkWell(
+            radius: 5,
+            onTap: () => widget.isDOBDate
+                ? _selectDateDOB(context)
+                : _selectDateCurrent(context),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: Text(
+                    DateFormat.d().add_yMMM().format(
+                          widget.isDOBDate
+                              ? selectedDateDOB
+                              : selectedDateCurrent,
+                        ),
+                    style: const TextStyle(fontSize: 18, color: primaryColor),
+                  ),
+                ),
+                SizedBox(
+                    height: 24,
+                    width: 24,
+                    child: SvgPicture.asset('images/calendar-tick.svg')),
+              ],
+            ),
+          ),
+        );
+
+      case InputType.time:
+        return SizedBox(
+          height: 35,
+          child: GestureDetector(
+            onTap: () => _selectTime(context),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  selectedTime.format(context),
+                  style: const TextStyle(fontSize: 18),
+                ),
+                const Icon(
+                  Icons.access_time_outlined,
+                  color: primaryBGCharcoal,
+                )
+              ],
+            ),
+          ),
+        );
+
+      default:
+        return SizedBox(
+          child: CupertinoTextFormFieldRow(
+            initialValue:
+                widget.initialValue == "" ? null : widget.initialValue,
+            decoration: const BoxDecoration(
+              color: kwhite,
+            ),
+            enabled: !widget.isDisabled,
+            onSaved: widget.onSaved,
+            controller: widget.controller,
+            placeholder: widget.hint.toString(),
+            padding: const EdgeInsets.all(0),
+            maxLines: widget.maxLine,
+            maxLength: widget.maxLength,
+            placeholderStyle: const TextStyle(color: Colors.grey, fontSize: 15),
+            onChanged: widget.onChanged,
+            style: Theme.of(context).textTheme.displayMedium,
+          ),
+        );
+    }
+  }
+}
+
+enum InputType {
+  text,
+  number,
+  email,
+  password,
+  date,
+  time,
 }

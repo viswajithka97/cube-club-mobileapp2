@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../../core/constants.dart';
+import '../../post_activity/pages/post_activity_page.dart';
 import '../../utils/common_widgets.dart';
 
 class WorkoutsListPage extends StatelessWidget {
@@ -201,7 +202,12 @@ class WorkoutsListPage extends StatelessWidget {
             const EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 40),
         child: PrimaryButton(
           title: "Post Activity",
-          onTap: () {},
+          onTap: () {
+            Get.to(
+              () => const PostActivityPage(),
+              transition: Transition.cupertino,
+            );
+          },
         ),
       ),
     );
