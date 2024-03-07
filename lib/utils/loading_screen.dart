@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+import '../onboarding/pages/collect_user_details_page.dart';
 import '../onboarding/pages/login_page.dart';
-import '../root_page/pages/root_page.dart';
 import 'constants.dart';
 
 class LoadingScreen extends StatefulWidget {
@@ -23,12 +23,13 @@ class _LoadingScreenState extends State<LoadingScreen>
 
   void checkFirstSeen() {
     GetStorage storage = GetStorage();
-    // var status = storage.read('isLoggedin');
+    var status = storage.read('isLoggedin');
     String jwt = storage.read('jwt') ?? '';
-    log("jwt $jwt");
+    log("status $status");
     Future.delayed(const Duration(milliseconds: 500), () {
       if (jwt.isNotEmpty) {
-        Get.offAll(() => const RootPage());
+        // Get.offAll(() => const RootPage());
+        Get.offAll(() => const CollectUserDetailsPage());
       } else {
         Get.offAll(() => const LoginPage());
       }
