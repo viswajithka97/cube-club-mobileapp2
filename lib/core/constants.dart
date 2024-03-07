@@ -5,13 +5,15 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'env_config.dart';
+import '../utils/env_config.dart';
 
 // const Color primaryLogoColor = Color(0xffFF4A01);
 const Color primaryBGCharcoal = Color(0xff6F7379);
 const Color primaryBGBlack = Color(0xff222831);
 
 const Color primaryBGG = Color(0xffE5E5E5);
+const Color primaryTextColor = Color(0xff1A1F26);
+Color primaryTextGrey = const Color(0xff0B0B0B).withOpacity(0.5);
 
 const Color primaryColor = Color(0xFFFFDF00);
 const Color transparent = Colors.transparent;

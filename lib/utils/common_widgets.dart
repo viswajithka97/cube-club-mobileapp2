@@ -1,8 +1,10 @@
-import 'package:cubeclubapp/utils/constants.dart';
+import 'package:cubeclubapp/core/constants.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
@@ -299,6 +301,358 @@ class KContainer extends StatelessWidget {
                     fit: BoxFit.cover),
             boxShadow: boxShadow),
         child: child,
+      ),
+    );
+  }
+}
+
+class CommmonFormFieldWidget extends StatelessWidget {
+  final TextEditingController controller;
+  final String title, hint;
+  final bool isRequired;
+  final Function(String)? onChanged;
+
+  const CommmonFormFieldWidget({
+    super.key,
+    required this.controller,
+    required this.title,
+    this.isRequired = false,
+    required this.hint,
+    this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      validator: (text) {
+        if (isRequired == true) {
+          if (text == null || text.isEmpty) {
+            return 'Required field';
+          } else {
+            return null;
+          }
+        }
+        return null;
+      },
+      onChanged: onChanged,
+      cursorColor: const Color(0x7F223D51),
+      decoration: InputDecoration(
+        enabledBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(12),
+          ),
+          borderSide: BorderSide(
+            color: Color(0xffCDD2D6),
+          ),
+        ),
+        labelText: "  $title  ",
+        hintText: hint,
+        hintStyle: TextStyle(
+          color: const Color(0x07233E51).withOpacity(0.2),
+          fontWeight: FontWeight.w600,
+          fontSize: 14,
+          fontFamily: "poppins",
+        ),
+        labelStyle: const TextStyle(
+          color: Color(0x7F223D51),
+          fontWeight: FontWeight.w600,
+          fontFamily: "poppins",
+          fontSize: 14,
+        ),
+        focusedBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(12),
+          ),
+          borderSide: BorderSide(
+            color: Color(0xffCDD2D6),
+          ),
+        ),
+        border: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(12),
+          ),
+          borderSide: BorderSide(
+            color: Color(0xffCDD2D6),
+          ),
+        ),
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+      ),
+    );
+  }
+}
+
+class CommonDropDownWidget extends StatelessWidget {
+  final String hint, title;
+  final bool isRequired;
+  final List<DropdownMenuItem<String>> items;
+  final Function(String?)? onChanged;
+  const CommonDropDownWidget(
+      {super.key,
+      required this.hint,
+      required this.title,
+      this.isRequired = false,
+      required this.items,
+      this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    return DropdownButtonFormField2<String>(
+      buttonStyleData: const ButtonStyleData(width: 0),
+      hint: Text(
+        hint,
+        style: TextStyle(
+          color: const Color(0xff233E51).withOpacity(0.2),
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      decoration: InputDecoration(
+        labelText: '  $title  ',
+        labelStyle: const TextStyle(
+          color: Color(0x7F223D51),
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+        ),
+        disabledBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(12),
+          ),
+          borderSide: BorderSide(
+            color: Color(0xffCDD2D6),
+          ),
+        ),
+        enabledBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(12),
+          ),
+          borderSide: BorderSide(
+            color: Color(0xffCDD2D6),
+          ),
+        ),
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+        border: OutlineInputBorder(
+          borderSide: const BorderSide(
+            color: Color(0xffCDD2D6),
+          ),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        focusedBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(12),
+          ),
+          borderSide: BorderSide(
+            color: Color(0xffCDD2D6),
+          ),
+        ),
+      ),
+      items: items,
+      validator: (text) {
+        if (isRequired) {
+          if (text == null || text.isEmpty) {
+            return 'Required field';
+          } else {
+            return null;
+          }
+        }
+        return null;
+      },
+      onChanged: onChanged,
+      dropdownStyleData: DropdownStyleData(
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12), color: kwhite),
+      ),
+      menuItemStyleData: const MenuItemStyleData(
+        padding: EdgeInsets.symmetric(horizontal: 16),
+      ),
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+    );
+  }
+}
+
+class NewDatePicker extends StatefulWidget {
+  final ValueSetter onSaved;
+  final String title;
+  final String initialValue;
+  final bool isDateOnly;
+  final bool isEndDateRequired;
+  final bool isCurrentDate;
+
+  const NewDatePicker({
+    super.key,
+    required this.onSaved,
+    required this.title,
+    this.initialValue = '',
+    this.isDateOnly = false,
+    this.isEndDateRequired = true,
+    this.isCurrentDate = false,
+  });
+
+  @override
+  State<NewDatePicker> createState() => _NewDatePickerState();
+}
+
+class _NewDatePickerState extends State<NewDatePicker> {
+  DateTime currentDate = DateTime.now();
+  DateTime selectedDateCurrent = DateTime.now();
+  DateTime selectedDateDOB =
+      DateTime.now().subtract(const Duration(days: 365 * 15));
+  DateTime currentDateDOB =
+      DateTime.now().subtract(const Duration(days: 365 * 15));
+
+  @override
+  void initState() {
+    setState(() {
+      if (widget.isCurrentDate) {
+        currentDateDOB = DateTime.now();
+      }
+      selectedDateCurrent = DateFormat('MM/dd/yyyy').parse(
+          widget.initialValue == ''
+              ? DateFormat('MM/dd/yyyy').format(DateTime.now())
+              : widget.initialValue);
+      selectedDateDOB = DateFormat('MM/dd/yyyy').parse(widget.initialValue == ''
+          ? DateFormat('MM/dd/yyyy').format(DateTime.now())
+          : widget.initialValue);
+    });
+    super.initState();
+  }
+
+  Future<void> _selectDateDOB(BuildContext context) async {
+    final DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: currentDateDOB,
+      firstDate: DateTime(1930),
+      lastDate: widget.isEndDateRequired == false
+          ? DateTime(DateTime.now().year + 1)
+          : currentDateDOB,
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            cardColor: kblack,
+            dialogTheme: const DialogTheme(backgroundColor: kwhite),
+            textTheme: const TextTheme(
+              displayLarge: TextStyle(fontSize: 12.0),
+              bodyLarge: TextStyle(fontSize: 12.0),
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: kwhite, // button text color
+              ),
+            ),
+            datePickerTheme: const DatePickerThemeData(
+              yearStyle: TextStyle(
+                color: Colors.black, // This changes the color of the year
+                fontWeight: FontWeight.bold,
+              ),
+              // Other styling options
+            ),
+            colorScheme: const ColorScheme.dark(
+              surfaceTint: kblack,
+              primary: primaryColor, // <-- Adjust primary color
+              onPrimary: kwhite, // <-- Adjust text color on primary background
+              onSurface: kwhite,
+              surface: kblack,
+              onSecondary: kwhite,
+              onTertiary: kwhite,
+              secondary: kwhite,
+              tertiary: kwhite,
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+    if (pickedDate != null && pickedDate != currentDate) {
+      setState(() {
+        selectedDateCurrent = pickedDate;
+      });
+      return widget.onSaved(
+        DateFormat("MM/dd/yyyy").format(pickedDate),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 70,
+      child: Stack(
+        children: [
+          Container(
+            // margin: const EdgeInsets.only(top: 8),
+            height: 62,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            decoration: BoxDecoration(
+              color: kwhite,
+              borderRadius: const BorderRadius.all(
+                Radius.circular(12),
+              ),
+              border: Border.all(
+                color: const Color(0xffCDD2D6),
+              ),
+              // border: Border.all(
+              //   color: primaryBGG,
+              // ),
+            ),
+            child: Center(
+              child: SizedBox(
+                child: InkWell(
+                  radius: 5,
+                  onTap: () => _selectDateDOB(context),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8.0),
+                        child: selectedDateCurrent == DateTime.now() &&
+                                widget.initialValue == ""
+                            ? Text(
+                                "Select Date",
+                                style: TextStyle(
+                                  color:
+                                      const Color(0xff233E51).withOpacity(0.2),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              )
+                            : Text(
+                                DateFormat("dd/MM/yyyy").format(
+                                  selectedDateCurrent,
+                                ),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                  fontFamily: "poppins",
+                                ),
+                              ),
+                      ),
+                      const Icon(
+                        Icons.arrow_drop_down_sharp,
+                        color: Color(0xff919EA8),
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            top: -4,
+            left: 6,
+            child: Container(
+              color: kwhite,
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Text(
+                "DOB",
+                style: TextStyle(
+                  color: const Color(0xff233E51).withOpacity(0.5),
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+          )
+        ],
       ),
     );
   }

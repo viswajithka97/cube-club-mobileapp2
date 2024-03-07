@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+import '../core/constants.dart';
 import '../onboarding/pages/collect_user_details_page.dart';
 import '../onboarding/pages/login_page.dart';
-import 'constants.dart';
 
 class LoadingScreen extends StatefulWidget {
   const LoadingScreen({super.key});

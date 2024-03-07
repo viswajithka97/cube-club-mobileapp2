@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:cubeclubapp/controllers/user_controller.dart';
-import 'package:cubeclubapp/utils/constants.dart';
+import 'package:cubeclubapp/core/constants.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

@@ -12,7 +12,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'utils/constants.dart';
+import 'core/constants.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -54,6 +54,7 @@ class MyApp extends StatelessWidget {
       defaultTransition: Transition.noTransition,
       theme: ThemeData(
         scaffoldBackgroundColor: kwhite,
+        dialogTheme: const DialogTheme(backgroundColor: kwhite),
         textTheme: getThemeData(),
       ),
       debugShowCheckedModeBanner: false,

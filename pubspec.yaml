@@ -31,6 +31,7 @@ dependencies:
   after_layout: ^1.2.0
   cupertino_icons: ^1.0.6
   dio: ^5.4.1
+  dropdown_button2: ^2.3.9
   firebase_analytics: ^10.8.8
   firebase_auth: ^4.17.7
   firebase_core: ^2.26.0
