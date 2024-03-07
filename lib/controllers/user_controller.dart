@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:cubeclubapp/core/api_end_points/user_end_points.dart';
 import 'package:cubeclubapp/models/category_list_model.dart';
+import 'package:cubeclubapp/onboarding/pages/collect_user_details_page.dart';
 import 'package:cubeclubapp/onboarding/pages/login_page.dart';
 import 'package:cubeclubapp/utils/api_services.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -49,21 +50,22 @@ class UserController extends GetxController {
         storage.write('jwt', user.value.token.toString());
         storage.write('user_id', user.value.userId.toString());
         storage.write('isLoggedin', true);
+        getDeviceDetails();
 
-        storage.write('SELECTED_CATEGORY', user.value.category);
         if (kDebugMode) {
           print("customerId ${user.value.customerId}");
         }
 
-        if (user.value.userId != 0) {
-          Get.offAll(() => const RootPage());
+        if (user.value.isNewuser == 1) {
+          Get.off(() => const CollectUserDetailsPage());
         } else {
-          Get.offAll(() => const LoginPage());
+          Get.offAll(() => const RootPage());
         }
-        getDeviceDetails();
+      } else {
+        Get.offAll(() => const LoginPage());
       }
     } catch (e, stackTrace) {
-      print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+      print('Error in verifyOtp =>:: $e  \nStackTrace: $stackTrace');
     }
   }
 
