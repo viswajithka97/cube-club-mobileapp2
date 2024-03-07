@@ -76,7 +76,8 @@ class MyApp extends StatelessWidget {
         tabBarTheme:
             const TabBarTheme(overlayColor: MaterialStatePropertyAll(kwhite)),
         appBarTheme: AppBarTheme(
-          color: primaryBGBlack,
+          color: kwhite,
+          iconTheme: const IconThemeData(color: kblack),
           centerTitle: false,
           elevation: 0,
           systemOverlayStyle: appbarCustomOverlay,
@@ -101,10 +102,12 @@ class MyApp extends StatelessWidget {
 
 TextTheme getThemeData() {
   return TextTheme(
-    displayLarge: TextStyle(
-      fontSize: 25.0,
-      fontWeight: FontWeight.bold,
-      fontFamily: GoogleFonts.poppins().fontFamily,
+    displayLarge: const TextStyle(
+      fontSize: 24.0,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.4,
+      color: kblack,
+      fontFamily: poppinsFont,
     ),
     displayMedium: TextStyle(
       fontSize: 18.0,
@@ -122,9 +125,19 @@ TextTheme getThemeData() {
       fontStyle: FontStyle.italic,
       fontFamily: GoogleFonts.poppins().fontFamily,
     ),
+    titleMedium: TextStyle(
+      fontSize: 14.0,
+      fontFamily: GoogleFonts.poppins().fontFamily,
+      color: kblack,
+      fontWeight: FontWeight.w600,
+      letterSpacing: -0.4,
+    ),
     bodyMedium: TextStyle(
       fontSize: 14.0,
       fontFamily: GoogleFonts.poppins().fontFamily,
+      color: kblack,
+      fontWeight: FontWeight.w500,
+      letterSpacing: -0.2,
     ),
   );
 }

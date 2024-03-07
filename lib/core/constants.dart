@@ -10,6 +10,7 @@ import '../utils/env_config.dart';
 // const Color primaryLogoColor = Color(0xffFF4A01);
 const Color primaryBGCharcoal = Color(0xff6F7379);
 const Color primaryBGBlack = Color(0xff222831);
+const Color scaffoldColor1 = Color(0xffF7F5F2);
 
 const Color primaryBGG = Color(0xffE5E5E5);
 const Color primaryTextColor = Color(0xff1A1F26);
@@ -20,6 +21,8 @@ const Color transparent = Colors.transparent;
 
 const Color kblack = Colors.black;
 const Color kwhite = Color(0xffFFFFFF);
+
+const String poppinsFont = "poppins";
 
 // padding constants
 

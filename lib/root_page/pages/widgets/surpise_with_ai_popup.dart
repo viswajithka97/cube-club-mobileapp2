@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 import '../../../core/constants.dart';
 import '../../../utils/button_delay.dart';
 import '../../../utils/common_widgets.dart';
+import '../workouts_list_page.dart';
 
 void aiWorkoutPopup(BuildContext context, RootPageController controller) {
   showDialog(
@@ -130,6 +131,10 @@ void aiWorkoutPopup(BuildContext context, RootPageController controller) {
                 title: "Generate  Workout",
                 onTap: () async {
                   Get.back();
+                  Get.to(
+                    () => const WorkoutsListPage(),
+                    transition: Transition.cupertino,
+                  );
                 },
               ),
 
