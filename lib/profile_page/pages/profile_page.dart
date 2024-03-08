@@ -1,4 +1,14 @@
+import 'package:cubeclubapp/controllers/user_controller.dart';
+import 'package:cubeclubapp/core/constants.dart';
+import 'package:cubeclubapp/profile_page/pages/widgets/profile_picture_widget.dart';
+import 'package:cubeclubapp/utils/button_delay.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
+import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
+import '../../utils/common_widgets.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -8,11 +18,232 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
+  final userController = Get.find<UserController>();
+  String appVersion = "1.0.0 + 1";
+
+  @override
+  void initState() {
+    super.initState();
+    getAppVersion();
+  }
+
+  Future getAppVersion() async {
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    setState(() {
+      appVersion = '${packageInfo.version}+${packageInfo.buildNumber}';
+    });
+    return packageInfo.version;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text("Profile Page"),
+    return Scaffold(
+      backgroundColor: scaffoldColor1,
+      appBar: AppBar(
+        centerTitle: true,
+        toolbarHeight: 150,
+        title: Obx(
+          () => Column(
+            children: [
+              ProfilePicWidget(
+                imageUrl: userController.user.value.userProfileImage,
+                firstLetter: "",
+              ),
+              kheight10,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    userController.user.value.firstName.toString(),
+                    style: Theme.of(context).textTheme.displayLarge,
+                  ),
+                  kwidth10,
+                  Image.asset(
+                    "assets/icons/verified_icon.png",
+                    height: 27,
+                    width: 24,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(100),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _AppbarTilesWidget(
+                    image: "assets/icons/total_activities_icon.png",
+                    count: "24",
+                    title: "Activities",
+                    ontap: () {},
+                  ),
+                  const Gap(24),
+                  _AppbarTilesWidget(
+                    image: "assets/icons/cube_coins.png",
+                    count: "740",
+                    title: "Cube Coins",
+                    ontap: () {},
+                  ),
+                ],
+              ),
+              kheight22,
+            ],
+          ),
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            _TileWidget(
+              title: "My Products",
+              subtitle: "Warranty and more",
+              image: "",
+              ontap: () {
+                buttonOntapDelayMethod(ontap: () {});
+              },
+            ),
+            kheight16,
+            _TileWidget(
+              title: "My Activities",
+              subtitle: "Your workout logs and progress",
+              image: "",
+              ontap: () {},
+            ),
+            const Gap(24),
+            Text(
+              "Version $appVersion",
+              style: TextStyle(
+                color: kblack.withOpacity(0.5),
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                fontFamily: poppinsFont,
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TileWidget extends StatelessWidget {
+  const _TileWidget({
+    required this.title,
+    required this.subtitle,
+    required this.image,
+    required this.ontap,
+  });
+
+  final String title, subtitle, image;
+  final VoidCallback ontap;
+
+  @override
+  Widget build(BuildContext context) {
+    return KContainer(
+      ontap: ontap,
+      width: Get.width,
+      padding: const EdgeInsets.only(left: 14, top: 23, bottom: 23),
+      borderRadius: kradius16,
+      color: kwhite,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  fontStyle: FontStyle.italic,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 16,
+                  fontFamily: poppinsFont,
+                  letterSpacing: -0.4,
+                ),
+              ),
+              kheight4,
+              Text(
+                subtitle,
+                style: TextStyle(
+                  fontFamily: poppinsFont,
+                  fontWeight: FontWeight.w400,
+                  fontSize: 12,
+                  letterSpacing: -0.4,
+                  color: const Color(0xff0B0B0B).withOpacity(0.5),
+                ),
+              )
+            ],
+          ),
+          // Image.asset("name")
+        ],
+      ),
+    );
+  }
+}
+
+class _AppbarTilesWidget extends StatelessWidget {
+  const _AppbarTilesWidget({
+    required this.image,
+    required this.count,
+    required this.ontap,
+    required this.title,
+  });
+
+  final VoidCallback ontap;
+  final String image, count, title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Bounceable(
+      onTap: ontap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 27, vertical: 16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(28),
+          border: Border.all(
+            color: const Color(0xffF7F5F2),
+          ),
+        ),
+        child: Column(
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset(
+                  image,
+                  height: 24,
+                  width: 24,
+                ),
+                const Gap(8),
+                Text(
+                  count,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 20,
+                    fontStyle: FontStyle.italic,
+                    letterSpacing: -0.4,
+                  ),
+                ),
+              ],
+            ),
+            kheight8,
+            Text(
+              title,
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 12,
+                color: Color(0xff807F7D),
+                letterSpacing: -0.4,
+              ),
+            )
+          ],
+        ),
       ),
     );
   }

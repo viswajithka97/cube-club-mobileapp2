@@ -1,3 +1,4 @@
+import 'package:cubeclubapp/post_activity/pages/post_activity_page.dart';
 import 'package:cubeclubapp/root_page/controller/root_page_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
@@ -42,6 +43,10 @@ openPostBottomSheet(BuildContext context, RootPageController controller) {
                     buttonOntapDelayMethod(
                       ontap: () {
                         Get.back();
+                        Get.to(
+                          () => const PostActivityPage(),
+                          transition: Transition.cupertino,
+                        );
                       },
                     );
                   },

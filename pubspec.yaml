@@ -29,6 +29,7 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   after_layout: ^1.2.0
+  cached_network_image: ^3.3.1
   camera: ^0.10.5+9
   cupertino_icons: ^1.0.6
   dio: ^5.4.1
@@ -47,6 +48,7 @@ dependencies:
   flutter_displaymode: ^0.6.0
   flutter_local_notifications: ^16.3.3
   flutter_svg: ^2.0.10+1
+  gap: ^3.0.1
   get: ^4.6.6
   get_storage: ^2.1.1
   google_fonts: ^6.2.1

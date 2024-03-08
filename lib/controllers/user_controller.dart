@@ -99,17 +99,19 @@ class UserController extends GetxController {
         "type": "customer",
       };
       log("user details payload $payload");
+
+      final response = await ApiServices()
+          .apiPostMethod(apiUrl: UserEndPoints.getUserDetails, params: payload);
       // var response = await UserServices.getUserDetailsAPI(payload);
 
-      // if (response != null) {
-      //   log(response.toString());
-      //   isNewUserLoading.value = true;
-      //   user.value = response;
-      //   log("called $userType");
+      if (response != null) {
+        final jsonMap = json.decode(response);
+        if (jsonMap['success'] == true) {
+          user.value = UserModel.fromJson(jsonMap['data']);
+        }
 
-      //   if (user.value.lastLogin == "expert") {}
-      //   return true;
-      // }
+        return true;
+      }
     } catch (e, stackTrace) {
       print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
     }

@@ -125,6 +125,13 @@ TextTheme getThemeData() {
       fontStyle: FontStyle.italic,
       fontFamily: GoogleFonts.poppins().fontFamily,
     ),
+    headlineLarge: TextStyle(
+      fontSize: 20.0,
+      fontFamily: GoogleFonts.poppins().fontFamily,
+      color: kblack,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.4,
+    ),
     titleMedium: TextStyle(
       fontSize: 14.0,
       fontFamily: GoogleFonts.poppins().fontFamily,

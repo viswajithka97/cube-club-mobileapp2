@@ -1,6 +1,7 @@
 // ignore_for_file: library_private_types_in_public_api
 
 import 'package:camera/camera.dart';
+import 'package:cubeclubapp/controllers/user_controller.dart';
 import 'package:cubeclubapp/root_page/controller/root_page_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -21,10 +22,12 @@ class RootPage extends StatefulWidget {
 List<CameraDescription> cameras = <CameraDescription>[];
 
 class _RootPageState extends State<RootPage> {
+  final userController = Get.find<UserController>();
   @override
   void initState() {
     super.initState();
     getCameras();
+    userController.getUserDetails();
   }
 
   getCameras() async {

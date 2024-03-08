@@ -30,6 +30,7 @@ class _LoadingScreenState extends State<LoadingScreen>
     log("status $status");
     Future.delayed(const Duration(milliseconds: 500), () {
       if (jwt.isNotEmpty) {
+        userController.getUserDetails();
         Get.offAll(() => const RootPage());
         // Get.offAll(() => const CollectUserDetailsPage());
       } else {

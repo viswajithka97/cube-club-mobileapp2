@@ -10,11 +10,11 @@
 		</data>
 		<key>flutter_assets/AssetManifest.bin</key>
 		<data>
-		0dh92MN+hIPs1P9uQRZKl3xpQuI=
+		WIKyLhXKxyJM175NCWh7zTNRoQ8=
 		</data>
 		<key>flutter_assets/AssetManifest.json</key>
 		<data>
-		W4YoSkdX//G6xB9sI04zsV9FhZI=
+		YxiBHlLj7wcTtHn/D4C18nVd/D8=
 		</data>
 		<key>flutter_assets/FontManifest.json</key>
 		<data>
@@ -22,7 +22,7 @@
 		</data>
 		<key>flutter_assets/NOTICES.Z</key>
 		<data>
-		bcraf84S6Ob352D4s3sZBdjWce0=
+		XFwO6LtzQkJVp/vuXzOLaJgHHpo=
 		</data>
 		<key>flutter_assets/assets/icons/activity_icon.svg</key>
 		<data>
@@ -112,6 +112,14 @@
 		<data>
 		30Pyp/Mzbvz36DZyG2e6IBtvSj4=
 		</data>
+		<key>flutter_assets/assets/icons/total_activities_icon.png</key>
+		<data>
+		Q2Xuutg3MVca4PsUDUkpYx+iiJo=
+		</data>
+		<key>flutter_assets/assets/icons/verified_icon.png</key>
+		<data>
+		q8vAeg9Dnxuu5zXSd3vmFnRcTqU=
+		</data>
 		<key>flutter_assets/assets/icons/whatsapp.svg</key>
 		<data>
 		3dtNNx0SWuIW/QpfGqbneQJ6Uv0=
@@ -142,7 +150,7 @@
 		</data>
 		<key>flutter_assets/kernel_blob.bin</key>
 		<data>
-		zGtOK30a1BsTxEMHOSHke0CwfDY=
+		BPQNrsasQkd+RZIkoVY1Q0OsIyE=
 		</data>
 		<key>flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -163,14 +171,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			enHeDPJkskQb8ON8M9gvu7loTIZwocLaiTzcDdiTYuU=
+			vjOQmhyTwTVlbofh9A6if6QQnOkEie+fWl0TjFNUSGY=
 			</data>
 		</dict>
 		<key>flutter_assets/AssetManifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			KrIm1da04OI+syYb4EV2jtldE2okOlVD1zm6hXM6t4Y=
+			+fZ1MqlWEKvEPsBnLQxwecNeVWpouZrnJjmPEdey+Dg=
 			</data>
 		</dict>
 		<key>flutter_assets/FontManifest.json</key>
@@ -184,7 +192,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			++grJk6EyvLe94vRue4whGeO/+Oe2kNXu6K4QqIg9as=
+			doMjNRRq/CsmP7RuExgb9R66mVwWML0aoDkDoIEjNps=
 			</data>
 		</dict>
 		<key>flutter_assets/assets/icons/activity_icon.svg</key>
@@ -341,6 +349,20 @@
 			m9j0Wjn1TOvfA+z8Mqmu/fvKLgCpE4i3/efTGEuxa+w=
 			</data>
 		</dict>
+		<key>flutter_assets/assets/icons/total_activities_icon.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			06d8rPrgHd7GLFkW2uwXEcHfLRZs3yEFtdUQcbpE2EM=
+			</data>
+		</dict>
+		<key>flutter_assets/assets/icons/verified_icon.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pBAbEMqYkFuxcUnwTFA1gwnw05pK5YX9SFk9yjPI2Zs=
+			</data>
+		</dict>
 		<key>flutter_assets/assets/icons/whatsapp.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -394,7 +416,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ASKypwoceVCqfPQT6Qf/yBEgmX8xGRNUzmsFB5upn4I=
+			GLesTwlzRboJMqzAj+I8d88QZY07AKsfvkB9H+SVs/0=
 			</data>
 		</dict>
 		<key>flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>

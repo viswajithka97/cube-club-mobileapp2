@@ -46,7 +46,7 @@
 		</data>
 		<key>Frameworks/App.framework/App</key>
 		<data>
-		Zq0hgQjjJDXlrbxgazBVGF0oOYo=
+		GRJMD1CQHK11N2/O5KWDQtr8cKg=
 		</data>
 		<key>Frameworks/App.framework/Info.plist</key>
 		<data>
@@ -54,15 +54,15 @@
 		</data>
 		<key>Frameworks/App.framework/_CodeSignature/CodeResources</key>
 		<data>
-		FhGCF28atSCF+1U8lfr8iHycuFg=
+		B4XXoo6d9XIXhnPQGNeaHkvk84Q=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<data>
-		0dh92MN+hIPs1P9uQRZKl3xpQuI=
+		WIKyLhXKxyJM175NCWh7zTNRoQ8=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.json</key>
 		<data>
-		W4YoSkdX//G6xB9sI04zsV9FhZI=
+		YxiBHlLj7wcTtHn/D4C18nVd/D8=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/FontManifest.json</key>
 		<data>
@@ -70,7 +70,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/NOTICES.Z</key>
 		<data>
-		bcraf84S6Ob352D4s3sZBdjWce0=
+		XFwO6LtzQkJVp/vuXzOLaJgHHpo=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/assets/icons/activity_icon.svg</key>
 		<data>
@@ -160,6 +160,14 @@
 		<data>
 		30Pyp/Mzbvz36DZyG2e6IBtvSj4=
 		</data>
+		<key>Frameworks/App.framework/flutter_assets/assets/icons/total_activities_icon.png</key>
+		<data>
+		Q2Xuutg3MVca4PsUDUkpYx+iiJo=
+		</data>
+		<key>Frameworks/App.framework/flutter_assets/assets/icons/verified_icon.png</key>
+		<data>
+		q8vAeg9Dnxuu5zXSd3vmFnRcTqU=
+		</data>
 		<key>Frameworks/App.framework/flutter_assets/assets/icons/whatsapp.svg</key>
 		<data>
 		3dtNNx0SWuIW/QpfGqbneQJ6Uv0=
@@ -190,7 +198,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/kernel_blob.bin</key>
 		<data>
-		zGtOK30a1BsTxEMHOSHke0CwfDY=
+		BPQNrsasQkd+RZIkoVY1Q0OsIyE=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -1519,6 +1527,26 @@
 		<data>
 		OTyzkLyc0B7OQeEdSWEgf/99E00=
 		</data>
+		<key>Frameworks/sqflite.framework/Info.plist</key>
+		<data>
+		DaUTtvEPDg7hcGcsE9bFPIPlZn8=
+		</data>
+		<key>Frameworks/sqflite.framework/_CodeSignature/CodeResources</key>
+		<data>
+		NRi6LsPjHuVR1AN5baUc9ngsevY=
+		</data>
+		<key>Frameworks/sqflite.framework/sqflite</key>
+		<data>
+		lSVkqNaHIQ1bEaS2UzM9Mba/Muc=
+		</data>
+		<key>Frameworks/sqflite.framework/sqflite_darwin_privacy.bundle/Info.plist</key>
+		<data>
+		EpOZ2FBt9vtFAz9nFPldlr1j0UM=
+		</data>
+		<key>Frameworks/sqflite.framework/sqflite_darwin_privacy.bundle/PrivacyInfo.xcprivacy</key>
+		<data>
+		YIiJ5tHvqBeSpBm2mcfVZdaGz3E=
+		</data>
 		<key>Frameworks/video_player_avfoundation.framework/Info.plist</key>
 		<data>
 		FS4NByIfIUYEJ2kPCQEd3I44y48=
@@ -1652,7 +1680,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			dQCxTxdceujVEaWwU3q/haf57MmDHGZ0zzyCPCDvteY=
+			tf8mkrSnPRSGrV1hsuFD9hBQ+GJBj+CBNSYVZVC0wPc=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/Info.plist</key>
@@ -1666,21 +1694,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			9WfB3pDL284JcAayn2nvdgIrHE4Rcfh4p1xXQjCppt4=
+			ALojtwMCKXHWnV1bX5aLHs0tEOmLsDOhzTd+pWJwT8o=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			enHeDPJkskQb8ON8M9gvu7loTIZwocLaiTzcDdiTYuU=
+			vjOQmhyTwTVlbofh9A6if6QQnOkEie+fWl0TjFNUSGY=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			KrIm1da04OI+syYb4EV2jtldE2okOlVD1zm6hXM6t4Y=
+			+fZ1MqlWEKvEPsBnLQxwecNeVWpouZrnJjmPEdey+Dg=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/FontManifest.json</key>
@@ -1694,7 +1722,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			++grJk6EyvLe94vRue4whGeO/+Oe2kNXu6K4QqIg9as=
+			doMjNRRq/CsmP7RuExgb9R66mVwWML0aoDkDoIEjNps=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/assets/icons/activity_icon.svg</key>
@@ -1851,6 +1879,20 @@
 			m9j0Wjn1TOvfA+z8Mqmu/fvKLgCpE4i3/efTGEuxa+w=
 			</data>
 		</dict>
+		<key>Frameworks/App.framework/flutter_assets/assets/icons/total_activities_icon.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			06d8rPrgHd7GLFkW2uwXEcHfLRZs3yEFtdUQcbpE2EM=
+			</data>
+		</dict>
+		<key>Frameworks/App.framework/flutter_assets/assets/icons/verified_icon.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pBAbEMqYkFuxcUnwTFA1gwnw05pK5YX9SFk9yjPI2Zs=
+			</data>
+		</dict>
 		<key>Frameworks/App.framework/flutter_assets/assets/icons/whatsapp.svg</key>
 		<dict>
 			<key>hash2</key>
@@ -1904,7 +1946,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ASKypwoceVCqfPQT6Qf/yBEgmX8xGRNUzmsFB5upn4I=
+			GLesTwlzRboJMqzAj+I8d88QZY07AKsfvkB9H+SVs/0=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
@@ -3775,6 +3817,41 @@
 			<key>hash2</key>
 			<data>
 			TT1JNmgjZeO3UhJN25wf61j5aeUcMwJvt7WDc20FeyE=
+			</data>
+		</dict>
+		<key>Frameworks/sqflite.framework/Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Ui89JYlt6SZZ0cqzc3qu2zx1XwCp9Tgyy3x9i+rRf2Q=
+			</data>
+		</dict>
+		<key>Frameworks/sqflite.framework/_CodeSignature/CodeResources</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			wpuEZbiIPfQ3L7VZ6whHFLeNFO99wfMrR47vLn4OXfg=
+			</data>
+		</dict>
+		<key>Frameworks/sqflite.framework/sqflite</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xp4Ubml21zZs6dLaLPKYcFCoUCFQR/iUDNIwoAGPl20=
+			</data>
+		</dict>
+		<key>Frameworks/sqflite.framework/sqflite_darwin_privacy.bundle/Info.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kIgjUkhAGg2C208yubmUvD86YuB4tddtGNM/dhg8Ez0=
+			</data>
+		</dict>
+		<key>Frameworks/sqflite.framework/sqflite_darwin_privacy.bundle/PrivacyInfo.xcprivacy</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RyJqKWCN8gatChEOav61p3/1dawd+cdr/bLW37P6/tE=
 			</data>
 		</dict>
 		<key>Frameworks/video_player_avfoundation.framework/Info.plist</key>
