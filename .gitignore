@@ -69,3 +69,6 @@ pubspec.lock
 **/ios/Flutter/.last_build_id
 /ios/DerivedData/
 build/ios/Debug-iphonesimulator
+
+# .dart_tool
+.dart_tool
