@@ -23,7 +23,6 @@ class ApiServices {
       'Authorization': 'Bearer $jwt',
       'Content-Type': 'application/json',
     };
-
     try {
       final response = await client.post(apiUrl,
           data: json.encode(params), options: Options(headers: headers));

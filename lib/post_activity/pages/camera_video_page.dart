@@ -11,7 +11,6 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:image/image.dart' as img;
-import 'package:image_cropper/image_cropper.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
 
@@ -33,7 +32,6 @@ class CameraVideoPage extends StatefulWidget {
 }
 
 void _logError(String code, String? message) {
-  // ignore: avoid_print
   print('Error: $code${message == null ? '' : '\nError Message: $message'}');
 }
 
@@ -574,30 +572,30 @@ class _CameraVideoPageState extends State<CameraVideoPage>
 
         if (path != "") {
           // showInSnackBar('Picture saved to ${file.path}');
-          final CroppedFile? croppedFile = await ImageCropper().cropImage(
-            sourcePath: path,
-            aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1),
-            aspectRatioPresets: [
-              CropAspectRatioPreset.square,
-              CropAspectRatioPreset.ratio3x2,
-              CropAspectRatioPreset.original,
-              CropAspectRatioPreset.ratio4x3,
-              CropAspectRatioPreset.ratio16x9
-            ],
-            uiSettings: [
-              AndroidUiSettings(
-                  toolbarTitle: 'Crop',
-                  toolbarColor: Colors.deepOrange,
-                  toolbarWidgetColor: Colors.white,
-                  initAspectRatio: CropAspectRatioPreset.square,
-                  lockAspectRatio: false),
-              IOSUiSettings(
-                title: 'Crop',
-                cancelButtonTitle: "Delete",
-                rotateClockwiseButtonHidden: false,
-              ),
-            ],
-          );
+          // final CroppedFile? croppedFile = await ImageCropper().cropImage(
+          //   sourcePath: path,
+          //   aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1),
+          //   aspectRatioPresets: [
+          //     CropAspectRatioPreset.square,
+          //     CropAspectRatioPreset.ratio3x2,
+          //     CropAspectRatioPreset.original,
+          //     CropAspectRatioPreset.ratio4x3,
+          //     CropAspectRatioPreset.ratio16x9
+          //   ],
+          //   uiSettings: [
+          //     AndroidUiSettings(
+          //         toolbarTitle: 'Crop',
+          //         toolbarColor: Colors.deepOrange,
+          //         toolbarWidgetColor: Colors.white,
+          //         initAspectRatio: CropAspectRatioPreset.square,
+          //         lockAspectRatio: false),
+          //     IOSUiSettings(
+          //       title: 'Crop',
+          //       cancelButtonTitle: "Delete",
+          //       rotateClockwiseButtonHidden: false,
+          //     ),
+          //   ],
+          // );
           // log("crop_image${croppedFile!.path}");
           // final Directory extDir = await getTemporaryDirectory();
           // final testDir = await Directory(

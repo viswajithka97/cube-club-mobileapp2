@@ -21,7 +21,6 @@
 		99395F412ABDC51300896A7F /* StopwatchDIWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 99395F302ABDC51100896A7F /* StopwatchDIWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		99395F472ABDC59400896A7F /* StopwatchDIWidgetLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99395F382ABDC51100896A7F /* StopwatchDIWidgetLiveActivity.swift */; };
 		99395F4A2ABDC5BD00896A7F /* liveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99395F492ABDC5BD00896A7F /* liveActivityManager.swift */; };
-		99EB300D2ABB26D600F53550 /* SpotifyiOS.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 99EB300C2ABB26D600F53550 /* SpotifyiOS.framework */; };
 		A23D98DA9813B9A60A094595 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D6743C4743B8EC4BB5ED5AE /* Pods_Runner.framework */; };
 		E788E3E4434A0BDA5FFEF2DA /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 62ED60B12BD3D4AC7DAE1FF2 /* Pods_Runner.framework */; };
 /* End PBXBuildFile section */
@@ -86,7 +85,6 @@
 		99395F3C2ABDC51300896A7F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		99395F3E2ABDC51300896A7F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		99395F492ABDC5BD00896A7F /* liveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = liveActivityManager.swift; sourceTree = "<group>"; };
-		99EB300C2ABB26D600F53550 /* SpotifyiOS.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpotifyiOS.framework; path = "../../../../../Downloads/ios-sdk-1.2.3/SpotifyiOS.framework"; sourceTree = "<group>"; };
 		A47D8022113709FCF93AD044 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		C862D6F729534310007FE14E /* RunnerDebug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RunnerDebug.entitlements; sourceTree = "<group>"; };
 		CED4DA06651B64FB3544D39A /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
@@ -97,7 +95,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				99EB300D2ABB26D600F53550 /* SpotifyiOS.framework in Frameworks */,
 				E788E3E4434A0BDA5FFEF2DA /* Pods_Runner.framework in Frameworks */,
 				A23D98DA9813B9A60A094595 /* Pods_Runner.framework in Frameworks */,
 			);
@@ -172,7 +169,6 @@
 			isa = PBXGroup;
 			children = (
 				99395F482ABDC59E00896A7F /* LiveActivityManager */,
-				99EB300C2ABB26D600F53550 /* SpotifyiOS.framework */,
 				C862D6F729534310007FE14E /* RunnerDebug.entitlements */,
 				1894E95D284A369400F81F63 /* GoogleService-Info.plist */,
 				181A6200280470DE000591C1 /* Runner.entitlements */,

@@ -47,461 +47,457 @@ class _PostActivityPageState extends State<PostActivityPage> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async => false,
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: kwhite,
-          actions: [
-            Bounceable(
-              onTap: () {},
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 27),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4),
-                  color: const Color(0xff222222),
-                ),
-                alignment: Alignment.center,
-                child: const Text(
-                  "Post",
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Color(0xffFFDF00),
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ).paddingOnly(
-                right: 20,
-                top: 10,
-                bottom: 10,
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: kwhite,
+        actions: [
+          Bounceable(
+            onTap: () {},
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 27),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(4),
+                color: const Color(0xff222222),
               ),
-            ),
-          ],
-          title: const Text(
-            "Daily Dose",
-            style: TextStyle(
-              fontSize: 20,
-              color: kblack,
-              fontWeight: FontWeight.w600,
+              alignment: Alignment.center,
+              child: const Text(
+                "Post",
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Color(0xffFFDF00),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ).paddingOnly(
+              right: 20,
+              top: 10,
+              bottom: 10,
             ),
           ),
+        ],
+        title: const Text(
+          "Daily Dose",
+          style: TextStyle(
+            fontSize: 20,
+            color: kblack,
+            fontWeight: FontWeight.w600,
+          ),
         ),
-        body: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Form(
-            key: _editformKey,
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  kheight12,
-                  GetBuilder<UserController>(
-                    builder: (controller) {
-                      return Container(
-                        padding: const EdgeInsets.only(
-                          top: 16,
-                          bottom: 16,
-                          left: 16,
-                          right: 16,
-                        ),
-                        width: Get.width,
-                        decoration: const BoxDecoration(
-                          color: kwhite,
-                        ),
-                        child:
-                            // workoutController
-                            //         .overallProofModelList.isNotEmpty
-                            //     ? SizedBox(
-                            //         height: Get.height / 3,
-                            //         child: Stack(
-                            //           children: [
-                            //             PageView.builder(
-                            //               itemCount: workoutController
-                            //                   .overallProofModelList.length,
-                            //               onPageChanged: (value) {
-                            //                 workoutController.proofIndex.value =
-                            //                     value;
-                            //                 workoutController.update();
-                            //               },
-                            //               scrollDirection: Axis.horizontal,
-                            //               itemBuilder: (context, index) {
-                            //                 final model = workoutController
-                            //                     .overallProofModelList[index];
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Form(
+          key: _editformKey,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                kheight12,
+                GetBuilder<UserController>(
+                  builder: (controller) {
+                    return Container(
+                      padding: const EdgeInsets.only(
+                        top: 16,
+                        bottom: 16,
+                        left: 16,
+                        right: 16,
+                      ),
+                      width: Get.width,
+                      decoration: const BoxDecoration(
+                        color: kwhite,
+                      ),
+                      child:
+                          // workoutController
+                          //         .overallProofModelList.isNotEmpty
+                          //     ? SizedBox(
+                          //         height: Get.height / 3,
+                          //         child: Stack(
+                          //           children: [
+                          //             PageView.builder(
+                          //               itemCount: workoutController
+                          //                   .overallProofModelList.length,
+                          //               onPageChanged: (value) {
+                          //                 workoutController.proofIndex.value =
+                          //                     value;
+                          //                 workoutController.update();
+                          //               },
+                          //               scrollDirection: Axis.horizontal,
+                          //               itemBuilder: (context, index) {
+                          //                 final model = workoutController
+                          //                     .overallProofModelList[index];
 
-                            //                 //     ;
-                            //                 // myWorkoutJourneyController
-                            //                 //     .proofIndex.value = index;
-                            //                 return model.type == "video"
-                            //                     ? ChatVideoPlayerPreview(
-                            //                         videoUrl: model.proof,
-                            //                         isPortrait: true,
-                            //                         isFeedPage: false,
-                            //                       )
-                            //                     : CachedNetworkImage(
-                            //                         placeholder: (context, url) =>
-                            //                             const Center(
-                            //                           child:
-                            //                               CircularProgressIndicator
-                            //                                   .adaptive(),
-                            //                         ),
-                            //                         errorWidget:
-                            //                             (context, url, error) =>
-                            //                                 const Icon(Icons.error),
-                            //                         imageUrl: model.proof,
-                            //                         imageBuilder:
-                            //                             (context, imageProvider) {
-                            //                           return Container(
-                            //                             width: Get.width,
-                            //                             height: 300,
-                            //                             decoration: BoxDecoration(
-                            //                                 image: DecorationImage(
-                            //                                   image: NetworkImage(
-                            //                                     model.proof,
-                            //                                   ),
-                            //                                   fit: BoxFit.cover,
-                            //                                 ),
-                            //                                 borderRadius:
-                            //                                     BorderRadius
-                            //                                         .circular(10)),
-                            //                           );
-                            //                         },
-                            //                       );
-                            //               },
-                            //             ),
-                            //             Align(
-                            //               alignment: Alignment.bottomCenter,
-                            //               child: Row(
-                            //                 mainAxisAlignment:
-                            //                     MainAxisAlignment.spaceBetween,
-                            //                 children: [
-                            //                   GestureDetector(
-                            //                     onTap: () {},
-                            //                     child: Container(
-                            //                       margin: const EdgeInsets.only(
-                            //                           left: 8, bottom: 10),
-                            //                       width: 38,
-                            //                       height: 38,
-                            //                       padding: const EdgeInsets.all(10),
-                            //                       decoration: BoxDecoration(
-                            //                         shape: BoxShape.circle,
-                            //                         color: const Color(0x991C1C1C)
-                            //                             .withOpacity(0.30),
-                            //                       ),
-                            //                       child: SvgPicture.asset(
-                            //                         "images/Trash.svg",
-                            //                       ),
-                            //                     ),
-                            //                   ),
-                            //                   GestureDetector(
-                            //                     onTap: () async {
-                            //                       _showProofPickupOptions();
-                            //                     },
-                            //                     child: Container(
-                            //                       width: 38,
-                            //                       height: 38,
-                            //                       margin: const EdgeInsets.only(
-                            //                         right: 8,
-                            //                         bottom: 10,
-                            //                       ),
-                            //                       padding: const EdgeInsets.all(10),
-                            //                       decoration: BoxDecoration(
-                            //                         shape: BoxShape.circle,
-                            //                         color: const Color(0x991C1C1C)
-                            //                             .withOpacity(0.30),
-                            //                       ),
-                            //                       child: SvgPicture.asset(
-                            //                         "images/workout_camera_icon.svg",
-                            //                       ),
-                            //                     ),
-                            //                   )
-                            //                 ],
-                            //               ),
-                            //             ),
-                            //           ],
-                            //         ),
-                            //       )
-                            //     :
-                            Column(
-                          children: [
-                            GestureDetector(
-                              onTap: () async {
-                                _showProofPickupOptions();
-                              },
-                              child: DottedBorder(
-                                dashPattern: const [6, 6],
-                                color: const Color(0xffF1F1F0),
-                                strokeWidth: 2,
-                                radius: const Radius.circular(8),
-                                child: Container(
-                                  width: 327,
-                                  height: 100,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      SvgPicture.asset(
-                                        "assets/images/dose_image_placeholder.svg",
-                                        height: 24,
+                          //                 //     ;
+                          //                 // myWorkoutJourneyController
+                          //                 //     .proofIndex.value = index;
+                          //                 return model.type == "video"
+                          //                     ? ChatVideoPlayerPreview(
+                          //                         videoUrl: model.proof,
+                          //                         isPortrait: true,
+                          //                         isFeedPage: false,
+                          //                       )
+                          //                     : CachedNetworkImage(
+                          //                         placeholder: (context, url) =>
+                          //                             const Center(
+                          //                           child:
+                          //                               CircularProgressIndicator
+                          //                                   .adaptive(),
+                          //                         ),
+                          //                         errorWidget:
+                          //                             (context, url, error) =>
+                          //                                 const Icon(Icons.error),
+                          //                         imageUrl: model.proof,
+                          //                         imageBuilder:
+                          //                             (context, imageProvider) {
+                          //                           return Container(
+                          //                             width: Get.width,
+                          //                             height: 300,
+                          //                             decoration: BoxDecoration(
+                          //                                 image: DecorationImage(
+                          //                                   image: NetworkImage(
+                          //                                     model.proof,
+                          //                                   ),
+                          //                                   fit: BoxFit.cover,
+                          //                                 ),
+                          //                                 borderRadius:
+                          //                                     BorderRadius
+                          //                                         .circular(10)),
+                          //                           );
+                          //                         },
+                          //                       );
+                          //               },
+                          //             ),
+                          //             Align(
+                          //               alignment: Alignment.bottomCenter,
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.spaceBetween,
+                          //                 children: [
+                          //                   GestureDetector(
+                          //                     onTap: () {},
+                          //                     child: Container(
+                          //                       margin: const EdgeInsets.only(
+                          //                           left: 8, bottom: 10),
+                          //                       width: 38,
+                          //                       height: 38,
+                          //                       padding: const EdgeInsets.all(10),
+                          //                       decoration: BoxDecoration(
+                          //                         shape: BoxShape.circle,
+                          //                         color: const Color(0x991C1C1C)
+                          //                             .withOpacity(0.30),
+                          //                       ),
+                          //                       child: SvgPicture.asset(
+                          //                         "images/Trash.svg",
+                          //                       ),
+                          //                     ),
+                          //                   ),
+                          //                   GestureDetector(
+                          //                     onTap: () async {
+                          //                       _showProofPickupOptions();
+                          //                     },
+                          //                     child: Container(
+                          //                       width: 38,
+                          //                       height: 38,
+                          //                       margin: const EdgeInsets.only(
+                          //                         right: 8,
+                          //                         bottom: 10,
+                          //                       ),
+                          //                       padding: const EdgeInsets.all(10),
+                          //                       decoration: BoxDecoration(
+                          //                         shape: BoxShape.circle,
+                          //                         color: const Color(0x991C1C1C)
+                          //                             .withOpacity(0.30),
+                          //                       ),
+                          //                       child: SvgPicture.asset(
+                          //                         "images/workout_camera_icon.svg",
+                          //                       ),
+                          //                     ),
+                          //                   )
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //           ],
+                          //         ),
+                          //       )
+                          //     :
+                          Column(
+                        children: [
+                          GestureDetector(
+                            onTap: () async {
+                              _showProofPickupOptions();
+                            },
+                            child: DottedBorder(
+                              dashPattern: const [6, 6],
+                              color: const Color(0xffF1F1F0),
+                              strokeWidth: 2,
+                              radius: const Radius.circular(8),
+                              child: Container(
+                                width: 327,
+                                height: 100,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    SvgPicture.asset(
+                                      "assets/images/dose_image_placeholder.svg",
+                                      height: 24,
+                                    ),
+                                    const Text(
+                                      "Add Images or Videos",
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500,
+                                        color: Color(0xff2b2b4d),
                                       ),
-                                      const Text(
-                                        "Add Images or Videos",
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500,
-                                          color: Color(0xff2b2b4d),
-                                        ),
-                                      )
-                                    ],
-                                  ),
+                                    )
+                                  ],
                                 ),
                               ),
                             ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+                // GetBuilder<UserController>(builder: (co) {
+                //   return
+                //   workoutController.overallProofModelList.length > 1
+                //       ? Container(
+                //           color: kwhite,
+                //           child: Center(
+                //             child: AnimatedSmoothIndicator(
+                //               activeIndex: workoutController.proofIndex.value,
+                //               count: workoutController
+                //                   .overallProofModelList.length,
+                //               effect: ScrollingDotsEffect(
+                //                 maxVisibleDots: 5,
+                //                 activeDotColor: kblack.withOpacity(0.7),
+                //                 dotColor: kblack.withOpacity(0.2),
+                //                 dotHeight: 5,
+                //                 dotWidth: 5,
+                //                 spacing: 5,
+                //               ),
+                //               onDotClicked: (index) {},
+                //             ),
+                //           ),
+                //         )
+                //       : const SizedBox();
+                // }),
+                Container(
+                  color: kwhite,
+                  child: NewInputBoxWdiget(
+                    controller: textController,
+                    bgColor: kwhite,
+                    hint: "Write a Caption ...",
+                    title: '',
+                    type: InputType.text,
+                    initialValue: '',
+                    isRequired: true,
+                    onSaved: (v) {
+                      print(v);
+                    },
+                    onChanged: (v) {},
+                  ),
+                ),
+                kheight12,
+
+                kheight12,
+                Container(
+                  width: Get.width,
+                  height: 60,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    color: kwhite,
+                  ),
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        "• Log Routine",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Bounceable(
+                        onTap: () {},
+                        child: Container(
+                          width: 20,
+                          height: 20.333333492279053,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(6),
+                            color: const Color(0xff1114040f),
+                          ),
+                          alignment: Alignment.center,
+                          child: const Icon(Icons.add, size: 19),
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                GetBuilder<UserController>(builder: (context) {
+                  return ListView.separated(
+                    physics: const NeverScrollableScrollPhysics(),
+                    separatorBuilder: (context, index) => kheight8,
+                    shrinkWrap: true,
+                    itemCount: 10,
+                    itemBuilder: (context, index) {
+                      // final model =
+                      //     workoutController.selectedActivityModelList[index];
+                      return Container(
+                        padding: const EdgeInsets.all(16),
+                        // margin: const EdgeInsets.symmetric(horizontal: 16),
+                        decoration: BoxDecoration(
+                          color: kwhite,
+                          borderRadius: kradius8,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              children: [
+                                SvgPicture.asset(
+                                    "assets/icons/workout_log_icon.svg"),
+                                kwidth16,
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(
+                                      width: Get.width / 1.9,
+                                      child: const Text(
+                                        "Bench Press",
+                                        style: TextStyle(
+                                          color: Color(0xFF1A1F26),
+                                          fontSize: 16,
+                                          fontFamily: 'Outfit',
+                                          fontWeight: FontWeight.w500,
+                                          letterSpacing: -0.24,
+                                        ),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    kheight8,
+                                    // model.trackingType == "Time"
+                                    //     ? Row(
+                                    //         children: [
+                                    //           Text(
+                                    //             model.timeFormat == "Hr"
+                                    //                 ? "Hour"
+                                    //                 : 'Minutes',
+                                    //             style: const TextStyle(
+                                    //               color: Color(0x7F1A1F26),
+                                    //               fontSize: 14,
+                                    //               fontFamily: 'Outfit',
+                                    //               fontWeight: FontWeight.w500,
+                                    //               letterSpacing: -0.21,
+                                    //             ),
+                                    //           ),
+                                    //           Text(
+                                    //             workoutController.returnTime(
+                                    //               model.selectedTime
+                                    //                   .toString(),
+                                    //             ),
+                                    //             style: const TextStyle(
+                                    //               color: Color(0x7F1A1F26),
+                                    //               fontSize: 14,
+                                    //               fontFamily: 'Outfit',
+                                    //               fontWeight: FontWeight.w500,
+                                    //               letterSpacing: -0.21,
+                                    //             ),
+                                    //           )
+                                    //         ],
+                                    //       )
+
+                                    //     Text(
+                                    //       model.mealCount
+                                    //           .toString(),
+                                    //       style: const TextStyle(
+                                    //         color:
+                                    //             Color(0x7F1A1F26),
+                                    //         fontSize: 14,
+                                    //         fontFamily: 'Outfit',
+                                    //         fontWeight:
+                                    //             FontWeight.w500,
+                                    //         letterSpacing: -0.21,
+                                    //       ),
+                                    //     )
+                                    //   ],
+                                    // )
+                                    // :
+                                    const Row(
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Text(
+                                              "10",
+                                              style: TextStyle(
+                                                color: Color(0x7F1A1F26),
+                                                fontSize: 14,
+                                                fontFamily: 'Outfit',
+                                                fontWeight: FontWeight.w500,
+                                                letterSpacing: -0.21,
+                                              ),
+                                            ),
+                                            Text(
+                                              ' Sets',
+                                              style: TextStyle(
+                                                color: Color(0x7F1A1F26),
+                                                fontSize: 14,
+                                                fontFamily: 'Outfit',
+                                                fontWeight: FontWeight.w500,
+                                                letterSpacing: -0.21,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        kwidth10,
+                                        Row(
+                                          children: [
+                                            Text(
+                                              "10",
+                                              style: TextStyle(
+                                                color: Color(0x7F1A1F26),
+                                                fontSize: 14,
+                                                fontFamily: 'Outfit',
+                                                fontWeight: FontWeight.w500,
+                                                letterSpacing: -0.21,
+                                              ),
+                                            ),
+                                            Text(
+                                              ' Reps',
+                                              style: TextStyle(
+                                                color: Color(0x7F1A1F26),
+                                                fontSize: 14,
+                                                fontFamily: 'Outfit',
+                                                fontWeight: FontWeight.w500,
+                                                letterSpacing: -0.21,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    )
+                                  ],
+                                )
+                              ],
+                            ),
+                            IconButton(
+                              onPressed: () {},
+                              icon: const Icon(
+                                Icons.close,
+                              ),
+                            )
                           ],
                         ),
                       );
                     },
-                  ),
-                  // GetBuilder<UserController>(builder: (co) {
-                  //   return
-                  //   workoutController.overallProofModelList.length > 1
-                  //       ? Container(
-                  //           color: kwhite,
-                  //           child: Center(
-                  //             child: AnimatedSmoothIndicator(
-                  //               activeIndex: workoutController.proofIndex.value,
-                  //               count: workoutController
-                  //                   .overallProofModelList.length,
-                  //               effect: ScrollingDotsEffect(
-                  //                 maxVisibleDots: 5,
-                  //                 activeDotColor: kblack.withOpacity(0.7),
-                  //                 dotColor: kblack.withOpacity(0.2),
-                  //                 dotHeight: 5,
-                  //                 dotWidth: 5,
-                  //                 spacing: 5,
-                  //               ),
-                  //               onDotClicked: (index) {},
-                  //             ),
-                  //           ),
-                  //         )
-                  //       : const SizedBox();
-                  // }),
-                  Container(
-                    color: kwhite,
-                    child: NewInputBoxWdiget(
-                      controller: textController,
-                      bgColor: kwhite,
-                      hint: "Write a Caption ...",
-                      title: '',
-                      type: InputType.text,
-                      initialValue: '',
-                      isRequired: true,
-                      onSaved: (v) {
-                        print(v);
-                      },
-                      onChanged: (v) {},
-                    ),
-                  ),
-                  kheight12,
-
-                  kheight12,
-                  Container(
-                    width: Get.width,
-                    height: 60,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      color: kwhite,
-                    ),
-                    alignment: Alignment.centerLeft,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          "• Log Routine",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Bounceable(
-                          onTap: () {},
-                          child: Container(
-                            width: 20,
-                            height: 20.333333492279053,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(6),
-                              color: const Color(0xff1114040f),
-                            ),
-                            alignment: Alignment.center,
-                            child: const Icon(Icons.add, size: 19),
-                          ),
-                        )
-                      ],
-                    ),
-                  ),
-                  GetBuilder<UserController>(builder: (context) {
-                    return ListView.separated(
-                      physics: const NeverScrollableScrollPhysics(),
-                      separatorBuilder: (context, index) => kheight8,
-                      shrinkWrap: true,
-                      itemCount: 10,
-                      itemBuilder: (context, index) {
-                        // final model =
-                        //     workoutController.selectedActivityModelList[index];
-                        return Container(
-                          padding: const EdgeInsets.all(16),
-                          // margin: const EdgeInsets.symmetric(horizontal: 16),
-                          decoration: BoxDecoration(
-                            color: kwhite,
-                            borderRadius: kradius8,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Row(
-                                children: [
-                                  SvgPicture.asset(
-                                      "assets/icons/workout_log_icon.svg"),
-                                  kwidth16,
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      SizedBox(
-                                        width: Get.width / 1.9,
-                                        child: const Text(
-                                          "Bench Press",
-                                          style: TextStyle(
-                                            color: Color(0xFF1A1F26),
-                                            fontSize: 16,
-                                            fontFamily: 'Outfit',
-                                            fontWeight: FontWeight.w500,
-                                            letterSpacing: -0.24,
-                                          ),
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                      kheight8,
-                                      // model.trackingType == "Time"
-                                      //     ? Row(
-                                      //         children: [
-                                      //           Text(
-                                      //             model.timeFormat == "Hr"
-                                      //                 ? "Hour"
-                                      //                 : 'Minutes',
-                                      //             style: const TextStyle(
-                                      //               color: Color(0x7F1A1F26),
-                                      //               fontSize: 14,
-                                      //               fontFamily: 'Outfit',
-                                      //               fontWeight: FontWeight.w500,
-                                      //               letterSpacing: -0.21,
-                                      //             ),
-                                      //           ),
-                                      //           Text(
-                                      //             workoutController.returnTime(
-                                      //               model.selectedTime
-                                      //                   .toString(),
-                                      //             ),
-                                      //             style: const TextStyle(
-                                      //               color: Color(0x7F1A1F26),
-                                      //               fontSize: 14,
-                                      //               fontFamily: 'Outfit',
-                                      //               fontWeight: FontWeight.w500,
-                                      //               letterSpacing: -0.21,
-                                      //             ),
-                                      //           )
-                                      //         ],
-                                      //       )
-
-                                      //     Text(
-                                      //       model.mealCount
-                                      //           .toString(),
-                                      //       style: const TextStyle(
-                                      //         color:
-                                      //             Color(0x7F1A1F26),
-                                      //         fontSize: 14,
-                                      //         fontFamily: 'Outfit',
-                                      //         fontWeight:
-                                      //             FontWeight.w500,
-                                      //         letterSpacing: -0.21,
-                                      //       ),
-                                      //     )
-                                      //   ],
-                                      // )
-                                      // :
-                                      const Row(
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Text(
-                                                "10",
-                                                style: TextStyle(
-                                                  color: Color(0x7F1A1F26),
-                                                  fontSize: 14,
-                                                  fontFamily: 'Outfit',
-                                                  fontWeight: FontWeight.w500,
-                                                  letterSpacing: -0.21,
-                                                ),
-                                              ),
-                                              Text(
-                                                ' Sets',
-                                                style: TextStyle(
-                                                  color: Color(0x7F1A1F26),
-                                                  fontSize: 14,
-                                                  fontFamily: 'Outfit',
-                                                  fontWeight: FontWeight.w500,
-                                                  letterSpacing: -0.21,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          kwidth10,
-                                          Row(
-                                            children: [
-                                              Text(
-                                                "10",
-                                                style: TextStyle(
-                                                  color: Color(0x7F1A1F26),
-                                                  fontSize: 14,
-                                                  fontFamily: 'Outfit',
-                                                  fontWeight: FontWeight.w500,
-                                                  letterSpacing: -0.21,
-                                                ),
-                                              ),
-                                              Text(
-                                                ' Reps',
-                                                style: TextStyle(
-                                                  color: Color(0x7F1A1F26),
-                                                  fontSize: 14,
-                                                  fontFamily: 'Outfit',
-                                                  fontWeight: FontWeight.w500,
-                                                  letterSpacing: -0.21,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      )
-                                    ],
-                                  )
-                                ],
-                              ),
-                              IconButton(
-                                onPressed: () {},
-                                icon: const Icon(
-                                  Icons.close,
-                                ),
-                              )
-                            ],
-                          ),
-                        );
-                      },
-                    );
-                  }),
-                ],
-              ),
+                  );
+                }),
+              ],
             ),
           ),
         ),

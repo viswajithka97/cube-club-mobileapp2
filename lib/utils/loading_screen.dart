@@ -28,9 +28,9 @@ class _LoadingScreenState extends State<LoadingScreen>
     var status = storage.read('isLoggedin');
     String jwt = storage.read('jwt') ?? '';
     log("status $status");
-    Future.delayed(const Duration(milliseconds: 500), () {
+    Future.delayed(const Duration(milliseconds: 500), () async {
       if (jwt.isNotEmpty) {
-        userController.getUserDetails();
+        await userController.getUserDetails();
         Get.offAll(() => const RootPage());
         // Get.offAll(() => const CollectUserDetailsPage());
       } else {
