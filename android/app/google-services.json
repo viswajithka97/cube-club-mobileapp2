@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "580673275911",
+    "project_id": "dopamine-fit-prod",
+    "storage_bucket": "dopamine-fit-prod.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:580673275911:android:4148114ab9d070be25c2a2",
+        "android_client_info": {
+          "package_name": "fit.dopamine.business"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "580673275911-q6jd0dh253cqkbcr172414eu76o38flt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDBI44l10ctxMYAyns4Hpn74gKpaFiMskQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "580673275911-q6jd0dh253cqkbcr172414eu76o38flt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

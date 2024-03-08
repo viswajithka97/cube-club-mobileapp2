@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="facebook_app_id">602080698784877</string>
+    <string name="facebook_client_token">021f678f8252fd3be796286780ce1e59</string>
+    <string name="fb_login_protocol_scheme">fb602080698784877</string>
+    <string name="app_name">dopamine</string>
+</resources>
