@@ -2,5 +2,5 @@
 
 class EnvConfig {
   // env = dev or prod
-  static const String ENV = 'dev';
+  static const String ENV = 'prod';
 }
