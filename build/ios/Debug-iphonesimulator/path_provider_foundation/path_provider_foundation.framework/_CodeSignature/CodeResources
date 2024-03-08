@@ -14,7 +14,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		tz0hatRQ6HNQ5SWVvcCwulBO/oY=
+		Mz12lyt2SPahgOucTELJcilQZDI=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -22,11 +22,11 @@
 		</data>
 		<key>Modules/path_provider_foundation.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		prtZOQ/7oc6jzgV9ld0X6V57Onw=
+		rYKjNgLhIKoGaMyFltexE0Pjuqg=
 		</data>
 		<key>Modules/path_provider_foundation.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		gYcLKfMX10HXphANGz4/md193PQ=
+		DdAJBpn+N/zQnX6GTgLVJ0cKS9E=
 		</data>
 		<key>Modules/path_provider_foundation.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -34,11 +34,11 @@
 		</data>
 		<key>Modules/path_provider_foundation.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		fLujLvNCKsjnqWf7arHIEWpsbtM=
+		8pKGk4YOpVxFtrhJNr0AqNpPq6c=
 		</data>
 		<key>Modules/path_provider_foundation.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		/MBXCUU+t8WJnuKonv9nQu80XU8=
+		QwbHsVmHgrFS0dOuAE74Com2WZ4=
 		</data>
 		<key>Modules/path_provider_foundation.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -46,15 +46,15 @@
 		</data>
 		<key>Modules/path_provider_foundation.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		4ze081aklSyw9QjqQy4WaAq24dw=
+		whey/77FFPrzwv+7SnIe/8wyAqs=
 		</data>
 		<key>Modules/path_provider_foundation.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		aowF60C1qWLkyPmWlw1GcYBU9LQ=
+		dTFnFhUgZ65G4XXrAmSdfs3ubgk=
 		</data>
 		<key>path_provider_foundation_privacy.bundle/Info.plist</key>
 		<data>
-		bWh8otQVfUII0QmkHpM78eLytlI=
+		/PXxbkumEqZ3gqN87rmES1iQV0g=
 		</data>
 		<key>path_provider_foundation_privacy.bundle/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -88,14 +88,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			oK/aJm971IYrHcLJps1TUt33Q+OMS7svpMya3iTj2zw=
+			uMrk1pJ/J204GNZv41boKuX2tasrOiex+Tfy0j/0yas=
 			</data>
 		</dict>
 		<key>Modules/path_provider_foundation.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			f4f6Zp/a0pp1zstv1jrzspzmXLOSZTHWq8Ct+ms2ooI=
+			VBgS5d1v0M8TMTJEjr75wAEv/axaEvJASI26+yo2KPc=
 			</data>
 		</dict>
 		<key>Modules/path_provider_foundation.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
@@ -109,14 +109,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZVuFkrsv0SBeqX+mAQDk+R2Dujbs2WZ550TH5m5DN0Y=
+			kTRtoVLFmG5wSrpYiOEmtPdqVbYZx15JK583H/a98S0=
 			</data>
 		</dict>
 		<key>Modules/path_provider_foundation.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			/pKXvf3t3fSLaMT/yaVDvPDdTzukSH9dKv09s28vidQ=
+			0EUd+Hipzcw+lTVzhHFB1RZhy1MobpzrGibyZJeQ7oE=
 			</data>
 		</dict>
 		<key>Modules/path_provider_foundation.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
@@ -130,21 +130,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			NM/WrsrDvfc+M9wMeczZgWKyzFVTh1NiS43a1J3J4ZM=
+			f1Kgt68I/Z9KsItFgRKpX67mcVdF13rJX/V+PsIjBCM=
 			</data>
 		</dict>
 		<key>Modules/path_provider_foundation.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JfXSoMghNOKcdxtdAvf1r0ExqfHp1Zu21GEfd5pyyHU=
+			hkt9cxMzv56LZQaPW7Ii6GiN/jKNHABK9Myv+HlyAwA=
 			</data>
 		</dict>
 		<key>path_provider_foundation_privacy.bundle/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			eBGhaZ+TQVmbeTtmeepEFFDLCAzGEQem+u0sjp8zvzs=
+			WGh2fvzmQWp1ntidQZ965YGNvgTeQfstsyHKVhf92vE=
 			</data>
 		</dict>
 		<key>path_provider_foundation_privacy.bundle/PrivacyInfo.xcprivacy</key>

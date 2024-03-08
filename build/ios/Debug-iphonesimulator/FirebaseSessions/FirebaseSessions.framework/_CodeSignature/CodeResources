@@ -22,15 +22,15 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		jJy6Nj4dqsbpWuT664+jGefzRLQ=
+		mmuLyvLoHPBjTQ9LeDYzMhEL39U=
 		</data>
 		<key>Modules/FirebaseSessions.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		kM6UYqA3x/X/7Ese8ei1DKmPie0=
+		JhjPZHCMfTtxgSrMF0KL/o9HVYA=
 		</data>
 		<key>Modules/FirebaseSessions.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		zqlLVheIythruz4QEG7xS+uecps=
+		K81Ad+Yz/ZuKlATX5HsRaqy9+SE=
 		</data>
 		<key>Modules/FirebaseSessions.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -38,11 +38,11 @@
 		</data>
 		<key>Modules/FirebaseSessions.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		cbhrtXRzU7TwcHn8KKwSDggS2PM=
+		UKnZ6OcxnkKH1F8rzkX7Ux5V2+Q=
 		</data>
 		<key>Modules/FirebaseSessions.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		m+UDTLiu+dG6AV6MDDypqKRhVzc=
+		CMrT900FRv+AKTatkGYzyVjZkPA=
 		</data>
 		<key>Modules/FirebaseSessions.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -50,11 +50,11 @@
 		</data>
 		<key>Modules/FirebaseSessions.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		K6+Y0QpzBiuQ4W8RO/qRwiWOKUo=
+		/gf2tc3jrsEdRXZmz+GFx0hECzY=
 		</data>
 		<key>Modules/FirebaseSessions.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		kzrNU+vyiH5kYlFFQN8RGxHdq/I=
+		bgihtX4FRr37LA/fJ0Xyivg57aA=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -95,14 +95,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			fYqzJ25mFsYe3Rbtip2BpVQslHgy9JmdyPH0hruswx8=
+			i6ek4qOP7N3831T1dg1ukMw51BOnXz1EYwkUxKPzdgo=
 			</data>
 		</dict>
 		<key>Modules/FirebaseSessions.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			xa1jJIJhqfqJgshGFTj7uknSSJYZ+//qXsY1MYwogD8=
+			JoPgQpu7HHi2zQ7GaPuO3xW08Ca7tpvDedIwNsRUD28=
 			</data>
 		</dict>
 		<key>Modules/FirebaseSessions.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
@@ -116,14 +116,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			r5KTbXHfqbE2GBINv+Qu1AfEy0saUTk+sNgm1LBz5Wc=
+			Z3xjeVt3s2XIctuz+PmKQfcZkHaWWMydIYofpfzONXU=
 			</data>
 		</dict>
 		<key>Modules/FirebaseSessions.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			nddUusPYrRKHeI3OOvW0znp6Vfqv0FKXcNbjPm4KT80=
+			gIfSuruBRQWMBb4ndff7un2de/EzA34yvsXwHVDAs04=
 			</data>
 		</dict>
 		<key>Modules/FirebaseSessions.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
@@ -137,14 +137,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			bAQhynaHfAJHWSJ+DN38c6Sa8CuTYluKY8v/Xgduppw=
+			K5eWF2yUo59yRwXSSrnB3oceTf8EN+LUvCsBlgVqd0k=
 			</data>
 		</dict>
 		<key>Modules/FirebaseSessions.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			6H81OJ6Z56A4QtuiF4waCptGSqbNmVci8V02J93tDAU=
+			paMinQzHTIRLPnz3Z1y1RYAaRcqfT+oK1oLuv4YV8Qs=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

@@ -14,15 +14,15 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		kwiC7b9xzW1Hkwb2DpM92rhigEg=
+		nW3BXPSBa1Ha0uvuWFu40d1y4hc=
 		</data>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		6Hs250++1oSA6/dhMGqT+vffzPM=
+		b3eQ30bdghyLjda5w1ukBzW1n+g=
 		</data>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		1Oi6fkzxDI6e8pj9aegGxQRZwfA=
+		6oqff5evUB1U0SLlYoz+fbi9MFQ=
 		</data>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -30,11 +30,11 @@
 		</data>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		gMT4zTz3O6anevO9GPHCb9IgVE4=
+		l3G1YIbB3p1FxNwfHRL8bJa84kM=
 		</data>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		xzF3GKK1Vdnk+5gGvKyTMZiCNm0=
+		dUuIMAWGhlslVUuDVP4hnfyj5FY=
 		</data>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -42,11 +42,11 @@
 		</data>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		mpFK78pvKKa0Eo+khmquqPlR0Ws=
+		oEohavps8yEGvcKQxhKfecWXXR0=
 		</data>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		qMLP2CY0t0wEL8m6Utpc0o/GjaU=
+		VmUcgf5MQWfmXj3SaG5MZ41WYSY=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -73,14 +73,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			z0hyb3cYRlFeWezrhbZ7yMMYyZLfnkdjQj14DKWCs5o=
+			6nm20hm0Pi6FnhB+37m+fqhFSCOZJ51dZNCLuwsrI+k=
 			</data>
 		</dict>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			BMjObh238nJ9qnqKNi0b0Xz00fH0IJoDKyTOCKhDQZk=
+			EFN4Q+dgFo2m+oq7bLm9HP12Q2QMrZRl0TV0iGiLzLs=
 			</data>
 		</dict>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
@@ -94,14 +94,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			BndsMicLJv3ufoD9wvqUZMF4gUk4ZGhIYE4TWoLFgxE=
+			SHhs7fJCrA/y2HTVzZmAnSIORFQuHAj8+QO+kyM+oWY=
 			</data>
 		</dict>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			coz+oLMglWMFY2fszntXrN4TEZqdNVzybMXmTGGs7f8=
+			RzgY72iwOk7omnNLdGUoZpmjE3QytoGPjSdSBXnBSVU=
 			</data>
 		</dict>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
@@ -115,14 +115,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			FLwpPVXYCihlpGw7ZbPM0+txagpglo+E4k9Qg8HTgZ0=
+			g6uXfivlVnPcMvOkY97lcSvZV36ouqipmWuhUNl0FU8=
 			</data>
 		</dict>
 		<key>Modules/FirebaseSharedSwift.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			jNJeNjRyss80E0Y7DkOax3vKQBBmDI6mhyAKzkaXeuc=
+			syK53wwGBs0LnCG02tA/PcZxdjUWlHLN+68whkDZlxo=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

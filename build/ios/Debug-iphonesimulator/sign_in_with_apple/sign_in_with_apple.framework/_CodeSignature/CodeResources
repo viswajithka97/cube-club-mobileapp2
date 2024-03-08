@@ -18,7 +18,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		4/pzxqIMmFT+Pib7SydaDT5GFeA=
+		pnoTR1kgNxEXMMoLEND0IZw34/Q=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -26,11 +26,11 @@
 		</data>
 		<key>Modules/sign_in_with_apple.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		pqi6qeqAeWwStuIfM1QSd3/KRCo=
+		fD9jhCLIbrsK/UISdvQflUVrjO0=
 		</data>
 		<key>Modules/sign_in_with_apple.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		Jfkl7gIkeTz2083Pe8FXeO+HIM0=
+		4tjU4NlOh4RBbNmCovOu1j1Tmoo=
 		</data>
 		<key>Modules/sign_in_with_apple.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -38,11 +38,11 @@
 		</data>
 		<key>Modules/sign_in_with_apple.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		LzaXj2H7BJr7sRaon9nNBsqzCkA=
+		etLGMmXhfSbnGN7V9Vm4DsM+Jvs=
 		</data>
 		<key>Modules/sign_in_with_apple.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		76mVtd9h020Cac1PxHYM6rj8ppU=
+		73TjvHCTzhc6ErLjciKapJHfWX0=
 		</data>
 		<key>Modules/sign_in_with_apple.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -50,11 +50,11 @@
 		</data>
 		<key>Modules/sign_in_with_apple.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		WZyj7nlNhrhHcaX5Po1+KPSmVyU=
+		cnq8oOSEWQyvl2Rj1rqaKmGPvfU=
 		</data>
 		<key>Modules/sign_in_with_apple.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		GTmHJydnBz4KWtCt4ccoY5qscnA=
+		VVyKIxQ1xjs1LT8BcOQyQRrGaFw=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -91,14 +91,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			n3eR7QgaQQ3Z7YLL913UTkg3emT3ENRRIvg3zO318ec=
+			1nfTk3WntCxIwf3r6rQ/G+TN+o4d7sf9WcQm+gVRMNw=
 			</data>
 		</dict>
 		<key>Modules/sign_in_with_apple.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			KAiDDi8zGqwupOn7LMcrZla6zZZOoigEUwT7jKG8UXM=
+			Zt1Tz8KPRWvxWFkgKTlStAJx4sEaKRo028iFmuUCyfw=
 			</data>
 		</dict>
 		<key>Modules/sign_in_with_apple.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
@@ -112,14 +112,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			sglKlU/85AqBDZGhsybwkyR7beVNGxfPEpRd+GRoIDc=
+			YUxuHBTEObuKf9v8CVmgjJNNtKrCbzaOJzdD1vyRPrk=
 			</data>
 		</dict>
 		<key>Modules/sign_in_with_apple.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			UdKxK0hIevWJK+KimPPKR0+pmAN9MSH5MPXIXrWxR6E=
+			tf39tb2e+uXdPq6vAU+C19f1kl8inXoSDXatPBejhbQ=
 			</data>
 		</dict>
 		<key>Modules/sign_in_with_apple.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
@@ -133,14 +133,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			GkyEW7toV6aIUnicitOFmTvwBXBCJLEVLcl83t6M35I=
+			LU/keDUj6zxSOpp3yEAQsBVBKZjuWWhhNSImTmZkwmU=
 			</data>
 		</dict>
 		<key>Modules/sign_in_with_apple.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			UhskJ0fpfqosAn/ME5U6AkGBQHuvwSybl5UGR60uiFI=
+			bTDRsNk3+EAEkOy24Enw9fghr1nPtYh8nDKDYoSD76g=
 			</data>
 		</dict>
 	</dict>
