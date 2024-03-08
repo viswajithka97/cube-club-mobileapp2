@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>580673275911-3dlr4g4n6kraoqet2hjj7am0t389juf3.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.580673275911-3dlr4g4n6kraoqet2hjj7am0t389juf3</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCCRGbhaAdrb3g5JwxR2JQMnDTvBxjlLog</string>
+	<key>GCM_SENDER_ID</key>
+	<string>580673275911</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>fit.dopamine.app</string>
+	<key>PROJECT_ID</key>
+	<string>dopamine-fit-prod</string>
+	<key>STORAGE_BUCKET</key>
+	<string>dopamine-fit-prod.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:580673275911:ios:7eb75a6ccd47157125c2a2</string>
+</dict>
+</plist>

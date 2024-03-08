@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<dict>
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
+		<key>BGTaskSchedulerPermittedIdentifiers</key>
+		<array>
+			<string>com.transistorsoft.customtask</string>
+			<string>com.transistorsoft.fetch</string>
+		</array>
+		<key>NSHealthShareUsageDescription</key>
+		<string>We will use your health information to better track workouts.</string>
+		<key>NSHealthUpdateUsageDescription</key>
+		<string>We will update your health information to better track workouts.</string>
+		<key>CADisableMinimumFrameDurationOnPhone</key>
+		<true/>
+		<key>CFBundleDevelopmentRegion</key>
+		<string>$(DEVELOPMENT_LANGUAGE)</string>
+		<key>CFBundleDisplayName</key>
+		<string>Dopamine Fit</string>
+		<key>CFBundleExecutable</key>
+		<string>$(EXECUTABLE_NAME)</string>
+		<key>CFBundleIdentifier</key>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+		<key>CFBundleInfoDictionaryVersion</key>
+		<string>6.0</string>
+		<key>CFBundleName</key>
+		<string>Dopamine.fit</string>
+		<key>CFBundlePackageType</key>
+		<string>APPL</string>
+		<key>CFBundleShortVersionString</key>
+		<string>$(MARKETING_VERSION)</string>
+		<key>CFBundleSignature</key>
+		<string>????</string>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>Dopamine</string>
+					<string>com.googleusercontent.apps.580673275911-3dlr4g4n6kraoqet2hjj7am0t389juf3</string>
+					<string>fb602080698784877</string>
+				</array>
+			</dict>
+		</array>
+		<key>CFBundleVersion</key>
+		<string>$(CURRENT_PROJECT_VERSION)</string>
+		<key>FLTEnableImpeller</key>
+		<false/>
+		<key>FacebookAdvertiserIDCollectionEnabled</key>
+		<false/>
+		<key>FacebookAppID</key>
+		<string>602080698784877</string>
+		<key>FacebookAutoInitEnabled</key>
+		<false/>
+		<key>FacebookAutoLogAppEventsEnabled</key>
+		<true/>
+		<key>FacebookClientToken</key>
+		<string>021f678f8252fd3be796286780ce1e59</string>
+		<key>FacebookDisplayName</key>
+		<string>dopamine</string>
+		<key>FirebaseAutomaticScreenReportingEnabled</key>
+		<false/>
+		<key>LSApplicationQueriesSchemes</key>
+		<array>
+			<string>instagram-stories</string>
+			<string>facebook-stories</string>
+			<string>itms-beta</string>
+			<string>itms</string>
+			<string>facebook</string>
+			<string>instagram</string>
+			<string>twitter</string>
+			<string>whatsapp</string>
+			<string>spotify</string>
+			<string>tg</string>
+		</array>
+		<key>LSRequiresIPhoneOS</key>
+		<true/>
+		<key>NSAppTransportSecurity</key>
+		<dict>
+			<key>NSAllowsArbitraryLoads</key>
+			<true/>
+		</dict>
+		<key>NSCameraUsageDescription</key>
+		<string>App requires to access your camera to allow you to take a photo of your id to process your request</string>
+		<key>NSContactsUsageDescription</key>
+		<string>This app requires contacts access to function properly.</string>
+		<key>NSLocalNetworkUsageDescription</key>
+		<string>App wants to use your local network</string>
+		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+		<string>"We use your location to provide real-time tracking and suggestions for nearby fitness events and workout locations."</string>
+		<key>NSLocationAlwaysUsageDescription</key>
+		<string>Continuous location access allows us to offer personalized fitness recommendations and track your workouts accurately.</string>
+		<key>NSMotionUsageDescription</key>
+		<string>Motion always</string>
+		<key>NSLocationUsageDescription</key>
+		<string>Your location is needed for comprehensive tracking and recommendations on older devices.</string>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>Access your location when using the app to track your workouts and suggest nearby fitness activities.</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>App wants to use your microphone</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>App requires to access your photo library to allow you to take a photo of your id to process your request</string>
+		<key>NSSupportsLiveActivities</key>
+		<true/>
+		<key>UIApplicationSupportsIndirectInputEvents</key>
+		<true/>
+		<key>UIBackgroundModes</key>
+		<array>
+			<string>audio</string>
+			<string>fetch</string>
+			<string>processing</string>
+			<string>location</string>
+			<string>remote-notification</string>
+		</array>
+		<key>UIFileSharingEnabled</key>
+		<true/>
+		<key>UILaunchStoryboardName</key>
+		<string>LaunchScreen</string>
+		<key>UIMainStoryboardFile</key>
+		<string>Main</string>
+		<key>UIStatusBarHidden</key>
+		<false/>
+		<key>UISupportedInterfaceOrientations</key>
+		<array>
+			<string>UIInterfaceOrientationPortrait</string>
+		</array>
+		<key>UISupportedInterfaceOrientations~ipad</key>
+		<array>
+			<string>UIInterfaceOrientationPortrait</string>
+			<string>UIInterfaceOrientationPortraitUpsideDown</string>
+			<string>UIInterfaceOrientationLandscapeLeft</string>
+			<string>UIInterfaceOrientationLandscapeRight</string>
+		</array>
+		<key>UIViewControllerBasedStatusBarAppearance</key>
+		<true/>
+	</dict>
+</plist>

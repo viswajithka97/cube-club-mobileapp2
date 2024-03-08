@@ -1,0 +1,8 @@
+app_identifier("fit.dopamine.app") # The bundle identifier of your app
+apple_id("viswajith@dopamine.fit") # Your Apple email address
+
+itc_team_id("122444363") # App Store Connect Team ID
+team_id("R3BM3373DH") # Developer Portal Team ID
+
+# For more information about the Appfile, see:
+#     https://docs.fastlane.tools/advanced/#appfile

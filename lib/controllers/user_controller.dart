@@ -1,0 +1,282 @@
+// ignore_for_file: avoid_print
+
+import 'dart:convert';
+import 'dart:developer';
+import 'dart:io';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
+import '../core/api_end_points/category_end_points.dart';
+import '../core/api_end_points/user_end_points.dart';
+import '../core/constants.dart';
+import '../models/category_list_model.dart';
+import '../models/user_model.dart';
+import '../onboarding/pages/collect_user_details_page.dart';
+import '../onboarding/pages/login_page.dart';
+import '../root_page/pages/root_page.dart';
+import '../utils/api_services.dart';
+
+class UserController extends GetxController {
+  var otp = ''.obs;
+  var fullName = ''.obs;
+  var isLoading = false.obs;
+  var categoryIds = <int>[].obs;
+  var user = UserModel().obs;
+  var categoryList = <CategoryListModel>[].obs;
+
+  // var userConfig = UserConfig().obs;
+
+  var deviceType = 'android';
+
+  int lastIndex = 0;
+  int selectedIndex = 0;
+
+  String appVersion = '1.0.0';
+
+  // verify otp api
+  Future<void> verifyOTP(params) async {
+    try {
+      var response = await ApiServices()
+          .apiPostMethod(apiUrl: UserEndPoints.verifyOtp, params: params);
+      final jsonMap = json.decode(response);
+      user.value = UserModel.fromJson(jsonMap["data"]);
+      if (user.value.userId != null) {
+        GetStorage storage = GetStorage();
+        storage.write('jwt', user.value.token.toString());
+        storage.write('user_id', user.value.userId.toString());
+        storage.write('isLoggedin', true);
+        getDeviceDetails();
+
+        if (kDebugMode) {
+          print("customerId ${user.value.customerId}");
+        }
+
+        if (user.value.isNewuser == 1) {
+          Get.off(() => const CollectUserDetailsPage());
+        } else {
+          Get.offAll(() => const RootPage());
+        }
+      } else {
+        Get.offAll(() => const LoginPage());
+      }
+    } catch (e, stackTrace) {
+      print('Error in verifyOtp =>:: $e  \nStackTrace: $stackTrace');
+    }
+  }
+
+  void getDeviceDetails() async {
+    if (Platform.isAndroid) {
+      deviceType = 'android';
+    } else {
+      deviceType = 'iOS';
+    }
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    appVersion = '${packageInfo.version}+${packageInfo.buildNumber}';
+    FirebaseMessaging.instance.getToken().then((value) => {
+          if (value != null)
+            {saveDeviceFirebaseToken(value, deviceType, appVersion)}
+          else
+            {print('token not found')}
+        });
+  }
+
+  Future getUserDetails() async {
+    try {
+      // if (isNotFirstTime == false) {
+      // }
+      GetStorage getStorage = GetStorage();
+      var userId = getStorage.read('user_id');
+      print("UserId ::=> ${userId.toString()}");
+
+      var payload = {
+        "user_id": userId,
+        "api_name": "getUserDetails",
+        "type": "customer",
+      };
+      log("user details payload $payload");
+
+      final response = await ApiServices()
+          .apiPostMethod(apiUrl: UserEndPoints.getUserDetails, params: payload);
+      // var response = await UserServices.getUserDetailsAPI(payload);
+
+      if (response != null) {
+        final jsonMap = json.decode(response);
+        if (jsonMap['success'] == true) {
+          user.value = UserModel.fromJson(jsonMap['data']);
+        }
+
+        return true;
+      }
+    } catch (e, stackTrace) {
+      print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    }
+  }
+
+  Future addUserDetails(Map<String, Object?> payload) async {
+    try {
+      final response = await ApiServices().apiPostMethod(
+          apiUrl: UserEndPoints.editUserDetails, params: payload);
+      log(response);
+    } catch (e) {
+      log("$e");
+    }
+  }
+
+  Future getUserConfig() async {
+    // try {
+    //   GetStorage storage = GetStorage();
+    //   var payload = {
+    //     "api_name": "getUserConfig",
+    //     "user_id": storage.read('user_id'),
+    //   };
+    //   log("value3$payload");
+
+    //   var response = await UserServices.getUserConfigAPI(payload);
+    //   log("payload$response");
+    //   if (response != null) {
+    //     userConfig.value = response;
+    //     log("value3 ${response.toJson()}");
+
+    //     return true;
+    //   } else {
+    //     return false;
+    //   }
+    // } catch (e, stackTrace) {
+    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    // }
+  }
+
+  void saveDeviceFirebaseToken(
+      String token, String platform, String appVersion) async {
+    try {
+      var payload = {
+        "user_id": user.value.userId,
+        "api_name": "updateFirebaseID",
+        "firebase_id": token,
+        "platform": platform,
+        "app_version": appVersion
+      };
+      print(payload);
+      var response = await ApiServices().apiPostMethod(
+        apiUrl: UserEndPoints.verifyOtp,
+        params: payload,
+      );
+      if (response == true) {
+        print('token added');
+      } else {
+        print('token saving error');
+      }
+    } catch (e, stackTrace) {
+      print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    }
+  }
+
+  Future deleteUserAccount(payload) async {
+    // try {
+    //   var response = await UserServices.disableUserAccount(payload);
+    //   if (response != null) {
+    //     return response;
+    //   }
+    // } catch (e, stackTrace) {
+    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    // }
+  }
+
+  void doCategoryMultiSelection(int exp) async {
+    if (categoryIds.contains(exp)) {
+      categoryIds.remove(exp);
+      update();
+    } else {
+      if (categoryIds.length < 3) {
+        categoryIds.add(exp);
+        update();
+      } else {
+        createSnackBar("Maximum 3 Selections are allowed");
+      }
+    }
+  }
+
+  Future<void> getCategoryList() async {
+    try {
+      var payload = {
+        "admin_type_id": 1,
+        "api_name": "getCategoryList",
+        "key": "JWT",
+        "secret": "DOPAMINE"
+      };
+      isLoading(true);
+      var response = await ApiServices().apiPostMethod(
+        apiUrl: CategoryEndPoins.getCategoryList,
+        params: payload,
+      );
+      if (response != null) {
+        final jsonMap = json.decode(response);
+
+        categoryList.value = List<CategoryListModel>.from(
+          jsonMap["data"].map(
+            (x) => CategoryListModel.fromJson(x),
+          ),
+        );
+      }
+      log(response.toString());
+      isLoading(false);
+    } catch (e, stackTrace) {
+      print(e);
+      print(stackTrace);
+    } finally {
+      isLoading(false);
+    }
+  }
+
+  Future cancelDeleteRequest() async {
+    // try {
+    //   var payload = {
+    //     "user_id": user.value.userId,
+    //     "api_name": "cancelDeleteAccountRequest",
+    //   };
+    //   log(payload.toString());
+    //   isLoading(true);
+    //   var response = await UserServices.cancelDeleteRequest(payload);
+    //   if (response != null) {
+    //     return response;
+    //   }
+    // } catch (e, stackTrace) {
+    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    // } finally {
+    //   isLoading(false);
+    // }
+  }
+
+  Future createEventlog(payload, isJwts) async {
+    try {
+      var response = await ApiServices().apiPostMethod(
+          apiUrl: "/api/v1/dopamine/createEventlog", params: payload);
+      if (response != null) {
+        return true;
+      }
+    } catch (e, stackTrace) {
+      print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    } finally {}
+  }
+
+  void createSnackBar(String message) {
+    final snackBar = SnackBar(
+      behavior: SnackBarBehavior.floating,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      duration: const Duration(milliseconds: 800),
+      content: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(message),
+        ],
+      ),
+      backgroundColor: primaryBGBlack,
+    );
+    ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
+  }
+}
