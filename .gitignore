@@ -74,3 +74,4 @@ pubspec.lock
 **/ios/Flutter/ephemeral/
 **/ios/Flutter/.last_build_id
 /ios/DerivedData/
+.dart_tool/package_config.json

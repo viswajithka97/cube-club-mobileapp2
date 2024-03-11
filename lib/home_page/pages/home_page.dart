@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 
 import '../../core/constants.dart';
+import '../../cube_bot/pages/cube_bot_page.dart';
 import 'club_post_view.dart';
 import 'experts_post_view.dart';
 import 'leaderboard_page.dart';
@@ -56,7 +58,12 @@ class _HomePageState extends State<HomePage>
                   ),
                   actions: [
                     GestureDetector(
-                      onTap: () {},
+                      onTap: () {
+                        Get.to(
+                          () => CubeBotPage(),
+                          transition: Transition.cupertino,
+                        );
+                      },
                       child: Container(
                         margin: const EdgeInsets.only(right: 16),
                         child: Image.asset(
