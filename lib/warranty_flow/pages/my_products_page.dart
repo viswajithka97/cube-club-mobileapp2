@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:Dopamine.fit/warranty_flow/pages/widgets/add_product_popup.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
@@ -10,6 +11,7 @@ import '../../core/constants.dart';
 import '../../utils/bottom_sheet.dart';
 import '../controller/cube_warranty_controller.dart';
 import '../model/my_products_model.dart';
+import 'product_detailed_view.dart';
 
 // import 'qr_scan_page.dart';
 bool isproductsEmpty = true;
@@ -67,225 +69,11 @@ class _MyProductsPageState extends State<MyProductsPage> {
                 selectedValue = "Select Products";
 
                 productController.invoicepath.value = "";
-                showDialog<String>(
-                  context: context,
-                  builder: (BuildContext context) => AlertDialog(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    content: Container(
-                      height: Get.height / 2.5,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          SvgPicture.asset(
-                            "images/cube_warranty_icon.svg",
-                          ),
-                          kheight10,
-                          Text(
-                            "Claim Warranty",
-                            style: TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: -0.48,
-                            ),
-                          ),
-                          kheight25,
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Flexible(
-                                  child: GestureDetector(
-                                onTap: () {
-                                  _selectProductSheet();
-                                },
-                                child: GetBuilder<CubeWarrantyController>(
-                                    id: "viewProducts",
-                                    builder: (controller) {
-                                      return Container(
-                                        // width: 237,
-                                        height: 62,
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 16),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          color: Color(0xFFF4F4F4),
-                                        ),
-                                        alignment: Alignment.center,
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            SizedBox(
-                                              width: Get.width / 2.5,
-                                              child: Text(
-                                                selectedValue,
-                                                style: TextStyle(
-                                                  color: selectedValue !=
-                                                          "Select Products"
-                                                      ? primaryBGBlack
-                                                      : Color(0xFFBDBFC1),
-                                                  fontSize: 18,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                            ),
-                                            const Icon(
-                                              Icons.keyboard_arrow_down_sharp,
-                                              color: Color(0xFFBDBFC1),
-                                              size: 20,
-                                            ),
-                                          ],
-                                        ),
-                                      );
-                                    }),
-                              )),
-                              // kwidth20,
-                              // GestureDetector(
-                              //   onTap: () {
-                              //     Get.to(() => QrScanPage(),
-                              //         transition: Transition.cupertino);
-                              //   },
-                              //   child: SvgPicture.asset(
-                              //     "images/cube_qr_icon.svg",
-                              //   ),
-                              // ),
-                            ],
-                          ),
-                          kheight16,
-                          GetBuilder<CubeWarrantyController>(
-                            id: "id",
-                            builder: (controller) {
-                              return GestureDetector(
-                                onTap: () {
-                                  _uploadWidget(
-                                    ean_code: ean_code,
-                                    productId: 0,
-                                    skuCode: categorySkuCode,
-                                  );
-                                },
-                                child: Container(
-                                  width: Get.width,
-                                  height: 48,
-                                  padding: EdgeInsets.symmetric(horizontal: 12),
-                                  decoration: BoxDecoration(
-                                    color: Color(0xFFFFF3EF),
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      SvgPicture.asset(
-                                        "images/cube-upload-icon.svg",
-                                      ),
-                                      kwidth6,
-                                      productController.invoicepath.value != ""
-                                          ? Flexible(
-                                              child: Text(
-                                                productController.invoiceType
-                                                    .toString(),
-                                                style: TextStyle(
-                                                  fontSize: 12,
-                                                ),
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                            )
-                                          : Text.rich(
-                                              TextSpan(
-                                                children: [
-                                                  TextSpan(
-                                                    text: 'Upload your',
-                                                    style: TextStyle(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                  ),
-                                                  TextSpan(
-                                                    text: ' ',
-                                                    style: TextStyle(
-                                                      color: Color(0xFF1B1B1B),
-                                                      fontSize: 14,
-                                                      fontFamily: 'Outfit',
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                  ),
-                                                  TextSpan(
-                                                    text: 'Invoice',
-                                                    style: TextStyle(
-                                                      color: Color(0xFFFF4A01),
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                          kheight16,
-                          GetBuilder<CubeWarrantyController>(
-                            id: "id",
-                            builder: (control) {
-                              return GestureDetector(
-                                onTap: () {
-                                  log("category " + selectedValue.toString());
-                                  log("path " +
-                                      control.invoicepath.value.toString());
-                                  if (selectedValue != "Select Products" &&
-                                      control.invoicepath.value != "") {
-                                    log("Success" +
-                                        control.invoicepath.value.toString());
-                                    control.uploadInvoice(
-                                        file: control.invoicepath.value,
-                                        skuCode: categorySkuCode,
-                                        eanCode: ean_code);
-
-                                    Get.back();
-                                  }
-                                },
-                                child: Container(
-                                  height: 60,
-                                  width: Get.width,
-                                  decoration: BoxDecoration(
-                                    color: selectedValue != "Select Products" &&
-                                            control.invoicepath.value != ""
-                                        ? primaryColor
-                                        : Color(0xFFAAB1BC),
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: Text(
-                                    'Submit',
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            },
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                );
+                addProductPopup(context);
               },
               child: Icon(
                 Icons.add,
-                color: Colors.black,
+                color: kblack,
               ),
             ),
           )
@@ -317,12 +105,11 @@ class _MyProductsPageState extends State<MyProductsPage> {
                                     children: [
                                       Bounceable(
                                         onTap: () {
-                                          // Get.to(
-                                          //   () => ProductDetailedView(
-                                          //       productDetail: model,
-                                          //       isOnboard: false),
-                                          //   transition: Transition.cupertino,
-                                          // );
+                                          Get.to(
+                                            () => ProductDetailedView(
+                                                index: index),
+                                            transition: Transition.cupertino,
+                                          );
                                         },
                                         child: _productCardWidget(model),
                                       )
@@ -368,9 +155,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
                     contentPadding: EdgeInsets.symmetric(horizontal: 24),
                     suffixIcon: Padding(
                       padding: const EdgeInsets.all(15.0),
-                      child: SvgPicture.asset(
-                        "images/search-normal.svg",
-                      ),
+                      child: Icon(Icons.search),
                     ),
                     border: OutlineInputBorder(
                       borderSide: BorderSide.none,
@@ -442,20 +227,22 @@ class _MyProductsPageState extends State<MyProductsPage> {
                                 children: [
                                   Padding(
                                     padding: const EdgeInsets.only(left: 16),
-                                    child: model.imgUrl == ""
-                                        ? SvgPicture.asset(
-                                            "images/proof-emptystate.svg",
-                                            height: 35,
-                                            width: 35,
-                                            fit: BoxFit.cover,
-                                          )
-                                        : SizedBox(
-                                            height: 60,
-                                            width: 60,
-                                            child: Image.network(
-                                              model.imgUrl.toString(),
-                                            ),
-                                          ),
+                                    child:
+                                        //  model.imgUrl == ""
+                                        //     ? SvgPicture.asset(
+                                        //         "images/proof-emptystate.svg",
+                                        //         height: 35,
+                                        //         width: 35,
+                                        //         fit: BoxFit.cover,
+                                        //       )
+                                        //     :
+                                        SizedBox(
+                                      height: 60,
+                                      width: 60,
+                                      child: Image.network(
+                                        model.imgUrl.toString(),
+                                      ),
+                                    ),
                                   ),
                                   Flexible(
                                     child: Padding(
@@ -482,19 +269,6 @@ class _MyProductsPageState extends State<MyProductsPage> {
                     );
                   }),
             ),
-            // Expanded(
-            //   flex: 1,
-            //   child: Padding(
-            //     padding:
-            //         const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            //     child: PrimaryButton(
-            //         title: "Done",
-            //         onTap: () {
-            //           myWorkoutJourneyController.activityType.value = "";
-            //           Get.back();
-            //         }),
-            //   ),
-            // ),
             kheight10,
           ],
         ),
@@ -505,7 +279,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
   Container _productCardWidget(MyproductsModel model) {
     return Container(
       width: Get.width,
-      height: 103,
+      height: 100,
       decoration: BoxDecoration(
         color: kwhite,
         borderRadius: BorderRadius.circular(
@@ -518,22 +292,6 @@ class _MyProductsPageState extends State<MyProductsPage> {
           Flexible(
             child: Row(
               children: [
-                Container(
-                  height: 103,
-                  width: 25,
-                  padding: EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    color: kblack,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(12),
-                      bottomLeft: Radius.circular(12),
-                    ),
-                  ),
-                  child: Image.asset(
-                    "images/cube_logo.png",
-                  ),
-                ),
-                kwidth10,
                 model.imgUrl == ""
                     ? SvgPicture.asset(
                         "images/proof-emptystate.svg",
@@ -555,8 +313,9 @@ class _MyProductsPageState extends State<MyProductsPage> {
                         child: Text(
                           model.productName.toString(),
                           style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 17,
+                            color: kblack,
+                            fontSize: 16,
+                            letterSpacing: -0.4,
                             fontWeight: FontWeight.w700,
                           ),
                           overflow: TextOverflow.fade,
@@ -564,28 +323,14 @@ class _MyProductsPageState extends State<MyProductsPage> {
                       ),
                     ),
                     kheight5,
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: 'Warranty status : ',
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          TextSpan(
-                            text: model.status_details,
-                            style: TextStyle(
-                              color: model.status_details == "In Warranty"
-                                  ? Color(0xff19B500)
-                                  : Color(0xFFFF0000),
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
+                    Text(
+                      model.status_details,
+                      style: TextStyle(
+                        color: model.status_details == "In Warranty"
+                            ? Color(0xff19B500)
+                            : Color(0xFFFF0000),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
                       ),
                       textAlign: TextAlign.center,
                     )
@@ -598,7 +343,9 @@ class _MyProductsPageState extends State<MyProductsPage> {
           model.status_details == "In Warranty"
               ? Align(
                   alignment: Alignment.centerRight,
-                  child: SvgPicture.asset("images/product-back-icon.svg"),
+                  child: Icon(
+                    Icons.chevron_right_outlined,
+                  ),
                 )
               : SizedBox()
         ],
@@ -630,7 +377,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
               SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3),
           children: [
             _uploadOptionsWidget(
-              image: "images/gallery_icon.svg",
+              image: "assets/icons/gallery_icon.svg",
               ontap: () {
                 productController.getFile(
                     filetype: "images",
@@ -644,7 +391,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
               text: 'Gallery',
             ),
             _uploadOptionsWidget(
-              image: "images/files_icon.svg",
+              image: "assets/icons/files_icon.svg",
               ontap: () {
                 productController.getFile(
                     filetype: "pdf",
@@ -658,7 +405,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
               text: 'Files',
             ),
             _uploadOptionsWidget(
-              image: "images/video_icon.svg",
+              image: "assets/icons/cam_icon.svg",
               ontap: () {
                 productController.getFile(
                     filetype: "camera",

@@ -71,7 +71,9 @@ class SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   final TabBar tabBar;
   final double height;
 
-  SliverAppBarDelegate(this.tabBar, {this.height = kToolbarHeight});
+  final bool isUnderlined;
+  SliverAppBarDelegate(this.tabBar,
+      {this.height = kToolbarHeight, this.isUnderlined = false});
 
   @override
   double get minExtent => height;
@@ -84,7 +86,11 @@ class SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
     return Container(
       alignment: Alignment.bottomCenter,
       height: height,
-      color: Colors.white,
+      decoration: BoxDecoration(
+          color: Colors.white,
+          border: isUnderlined
+              ? Border(bottom: BorderSide(color: scaffoldColor1))
+              : null),
       child: tabBar,
     );
   }

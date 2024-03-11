@@ -27,7 +27,6 @@ class ApiServices {
       final response = await client.post(apiUrl,
           data: json.encode(params), options: Options(headers: headers));
       log("Status Code: ${response.statusCode}");
-      log("response ${response.data}");
       if (response.statusCode == 200) {
         return response.data.toString();
       } else {
