@@ -30,6 +30,12 @@
 .pub-cache/
 .pub/
 /build/
+build/ios/Debug-iphonesimulator
+build/ios/
+
+# .dart_tool
+.dart_tool
+/build/ios/Pods.build
 
 
 # Web related
@@ -68,9 +74,3 @@ pubspec.lock
 **/ios/Flutter/ephemeral/
 **/ios/Flutter/.last_build_id
 /ios/DerivedData/
-build/ios/Debug-iphonesimulator
-build/ios/Pods
-
-# .dart_tool
-.dart_tool
-/build/ios/Pods.build
