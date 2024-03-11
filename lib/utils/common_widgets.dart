@@ -1,3 +1,4 @@
+import 'package:animations/animations.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -1151,4 +1152,92 @@ enum InputType {
   password,
   date,
   time,
+}
+
+class LoadingHelper {
+  static void showLoading(
+      [String title = '',
+      String description = '',
+      String isTextEnabled = "",
+      bool isRive = false]) {
+    Get.isSnackbarOpen ? Get.closeAllSnackbars() : null;
+    Future.delayed(const Duration(milliseconds: 0)).then((_) {
+      Get.dialog(
+        Dialog(
+          elevation: 0,
+          backgroundColor: kwhite,
+          alignment: Alignment.center,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: OpenContainer(
+              closedElevation: 20,
+              tappable: false,
+              closedColor: Colors.transparent,
+              closedBuilder: (context, _) {
+                return Container(
+                  height: 200, //210
+                  width: 100,
+                  decoration: BoxDecoration(
+                    color: kwhite,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      title.isNotEmpty
+                          ? Text(title,
+                              style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                                color: primaryBGCharcoal,
+                              ))
+                          : const SizedBox(),
+                      // const SizedBox(height: 20),
+
+                      const SizedBox(height: 20),
+                      description.isNotEmpty
+                          ? Text(description,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w400,
+                                color: primaryBGBlack,
+                              ))
+                          : const SizedBox(),
+                      // const SizedBox(height: 20),
+                      isTextEnabled == ""
+                          ? SizedBox()
+                          : Text(
+                              "It will take approximately 12 seconds, please wait...",
+                              style: TextStyle(
+                                  fontSize: 14, color: primaryBGCharcoal),
+                              textAlign: TextAlign.center,
+                            ).paddingSymmetric(horizontal: 16)
+                    ],
+                  ),
+                );
+              },
+              openBuilder: (context, _) {
+                return const SizedBox();
+              },
+            ),
+          ),
+        ),
+        // barrierDismissible: false,
+        // transitionCurve: Curves.fastOutSlowIn,
+        // barrierColor: kblack.withOpacity(0.5),
+      );
+    });
+  }
+
+  static void hideLoading() {
+    if (Get.isDialogOpen == true) {
+      Get.back();
+    }
+  }
 }

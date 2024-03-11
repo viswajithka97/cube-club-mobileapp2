@@ -1,3 +1,4 @@
+import 'package:Dopamine.fit/warranty_flow/pages/my_products_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:gap/gap.dart';
@@ -104,7 +105,12 @@ class _ProfilePageState extends State<ProfilePage> {
               subtitle: "Warranty and more",
               image: "",
               ontap: () {
-                buttonOntapDelayMethod(ontap: () {});
+                buttonOntapDelayMethod(ontap: () {
+                  Get.to(
+                    () => MyProductsPage(),
+                    transition: Transition.cupertino,
+                  );
+                });
               },
             ),
             kheight16,
@@ -112,7 +118,9 @@ class _ProfilePageState extends State<ProfilePage> {
               title: "My Activities",
               subtitle: "Your workout logs and progress",
               image: "",
-              ontap: () {},
+              ontap: () {
+                buttonOntapDelayMethod(ontap: () {});
+              },
             ),
             const Gap(24),
             Text(
