@@ -65,7 +65,8 @@ class WarrantyAssets {
 
   static const String warrantyActivatedIcon =
       "assets/icons/warranty_activated_icon.png";
-  static const String warrantyActivatedIcon =
+
+  static const String add_product_popup_icon =
       "assets/icons/add_product_popup_icon.svg";
 }
 
