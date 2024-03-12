@@ -10,6 +10,7 @@ import '../../core/constants.dart';
 import '../../home_page/pages/widgets/sliver_custom_widget.dart';
 import '../../utils/common_widgets.dart';
 import '../controller/cube_warranty_controller.dart';
+import 'warranty_activated_page.dart';
 
 class ProductDetailedView extends StatefulWidget {
   final int index;
@@ -116,7 +117,14 @@ class _ProductDetailedViewState extends State<ProductDetailedView>
             Flexible(
               child: PrimaryButton(
                 title: "Download Warranty Doc",
-                onTap: () {},
+                onTap: () {
+                  Get.to(
+                      () => WarrantyActivatedPage(
+                            model:
+                                productController.myproductsModel[widget.index],
+                          ),
+                      transition: Transition.cupertino);
+                },
               ),
             ),
             kwidth10,
