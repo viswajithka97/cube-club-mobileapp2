@@ -1,0 +1,24 @@
+<svg width="178" height="78" viewBox="0 0 178 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 26086780">
+<g id="Ellipse 1010" filter="url(#filter0_i_4859_15042)">
+<circle cx="89.5" cy="53.5" r="24.5" fill="black"/>
+</g>
+<rect id="Rectangle 300661464" x="1.61719" width="182" height="4" transform="rotate(15 1.61719 0)" fill="url(#paint0_linear_4859_15042)"/>
+</g>
+<defs>
+<filter id="filter0_i_4859_15042" x="61.7869" y="25.7869" width="52.2131" height="52.2131" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-3.21311" dy="-3.21311"/>
+<feGaussianBlur stdDeviation="2.04836"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_4859_15042"/>
+</filter>
+<linearGradient id="paint0_linear_4859_15042" x1="144.127" y1="0.59434" x2="144.021" y2="5.69713" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDF00"/>
+<stop offset="1" stop-color="#F4C430"/>
+</linearGradient>
+</defs>
+</svg>

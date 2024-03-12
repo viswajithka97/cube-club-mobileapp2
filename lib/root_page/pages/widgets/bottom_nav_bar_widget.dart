@@ -17,13 +17,13 @@ class CustomBottomNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 150,
+      height: 120,
       child: Stack(
         alignment: Alignment.bottomCenter,
         children: [
           const BottomNavigationWidget(),
           Padding(
-            padding: const EdgeInsets.only(bottom: 18.0),
+            padding: const EdgeInsets.only(bottom: 24.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,7 +105,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
             ),
           ),
           Positioned(
-            bottom: 64,
+            bottom: 60,
             child: KContainer(
               ontap: () {
                 openPostBottomSheet(context, rootPageController);
@@ -123,28 +123,13 @@ class CustomBottomNavigationBar extends StatelessWidget {
   }
 }
 
-class BottomNavigationWidget extends StatefulWidget {
+class BottomNavigationWidget extends StatelessWidget {
   const BottomNavigationWidget({super.key});
-
-  @override
-  _BottomNavigationWidgetState createState() => _BottomNavigationWidgetState();
-}
-
-class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
-  @override
-  void dispose() {
-    super.dispose();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      size: Size(MediaQuery.of(context).size.width, 94),
+      size: Size(MediaQuery.of(context).size.width, 85),
       painter: RPSCustomPainter(),
     );
   }
