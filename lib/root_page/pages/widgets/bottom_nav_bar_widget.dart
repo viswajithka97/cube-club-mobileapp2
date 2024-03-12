@@ -1,3 +1,4 @@
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -34,8 +35,8 @@ class CustomBottomNavigationBar extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   child: SvgPicture.asset(
                     rootPageController.bottomBarSelectedIndex.value == 0
-                        ? "assets/icons/home_icon_active.svg"
-                        : "assets/icons/home_icon_inactive.svg",
+                        ? BottomNavIcons.home_icon_active
+                        : BottomNavIcons.home_icon_inactive,
                   ),
                   ontap: () {
                     HapticFeedback.mediumImpact();
@@ -49,8 +50,8 @@ class CustomBottomNavigationBar extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   child: SvgPicture.asset(
                     rootPageController.bottomBarSelectedIndex.value == 1
-                        ? "assets/icons/connect_icon_active.svg"
-                        : "assets/icons/connect_icon_inactive.svg",
+                        ? BottomNavIcons.connect_sdk_active
+                        : BottomNavIcons.connect_sdk_inactive,
                   ),
                   ontap: () {
                     // homePageController.resetColor();
@@ -71,8 +72,8 @@ class CustomBottomNavigationBar extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   child: SvgPicture.asset(
                     rootPageController.bottomBarSelectedIndex.value == 2
-                        ? "assets/icons/store_icon_active.svg"
-                        : "assets/icons/store_icon_inactive.svg",
+                        ? BottomNavIcons.store_icon_active
+                        : BottomNavIcons.store_icon_inactive,
                     height: 34,
                     width: 34,
                   ),
@@ -89,8 +90,8 @@ class CustomBottomNavigationBar extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   child: SvgPicture.asset(
                     rootPageController.bottomBarSelectedIndex.value == 3
-                        ? "assets/icons/profile_icon_active.svg"
-                        : "assets/icons/profile_icon_inactive.svg",
+                        ? BottomNavIcons.profile_icon_active
+                        : BottomNavIcons.profile_icon_inactive,
                     height: 34,
                     width: 34,
                   ),
@@ -113,7 +114,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
               height: 50,
               width: 50,
               child: SvgPicture.asset(
-                "assets/icons/activity_icon.svg",
+                BottomNavIcons.post_activity_icon,
               ),
             ),
           ),

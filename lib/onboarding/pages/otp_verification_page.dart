@@ -9,6 +9,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../controllers/user_controller.dart';
+import '../../core/asset_images.dart';
 import '../../core/constants.dart';
 import '../../utils/common_widgets.dart';
 import '../controller/login_controller.dart';
@@ -64,7 +65,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SvgPicture.asset("assets/icons/logo_icon.svg"),
+          SvgPicture.asset(AssetImages.cubeLogoIcon),
           kheight10,
           Text(
             loginController.isEmailLogin == false
@@ -95,8 +96,8 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                 WidgetSpan(
                   child: SvgPicture.asset(
                     loginController.isEmailLogin == false
-                        ? 'assets/icons/whatsapp.svg'
-                        : 'assets/icons/email_icon.svg',
+                        ? LoginAssets.whatsAppIcon
+                        : LoginAssets.mailIcon,
                     height: 25,
                   ),
                 ),

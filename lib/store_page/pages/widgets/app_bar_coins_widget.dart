@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 
 import '../../../controllers/user_controller.dart';
+import '../../../core/asset_images.dart';
 import '../../../core/constants.dart';
 import 'coupon_list_bottom_sheet.dart';
 
@@ -35,7 +36,7 @@ class AppBarCoinsWidget extends StatelessWidget {
         child: Row(
           children: [
             Image.asset(
-              "assets/icons/cube_coins.png",
+              AssetImages.coinsIcon,
               height: 24,
               width: 24,
             ),

@@ -2,6 +2,7 @@
 
 import 'dart:developer';
 
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
@@ -47,7 +48,7 @@ void aiWorkoutPopup(BuildContext context, RootPageController controller) {
               //   ),
               // ),
               SvgPicture.asset(
-                "assets/icons/generate_ai_workout_icon.svg",
+                WorkoutAssets.ai_workout_icon,
                 height: 28,
                 width: 28,
               ),

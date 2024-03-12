@@ -1,3 +1,4 @@
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -43,16 +44,21 @@ class _HomePageState extends State<HomePage>
                   centerTitle: false,
                   title: Row(
                     children: [
-                      SvgPicture.asset("assets/icons/logo_icon.svg"),
+                      SvgPicture.asset(
+                        AssetImages.cubeLogoIcon,
+                        height: 30,
+                        width: 30,
+                      ),
                       kwidth4,
                       const Text(
                         "Cube Club",
                         style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 24,
-                            color: kblack,
-                            letterSpacing: -0.4,
-                            fontFamily: "poppins"),
+                          fontWeight: FontWeight.w700,
+                          fontSize: 20,
+                          color: kblack,
+                          letterSpacing: -0.4,
+                          fontFamily: "poppins",
+                        ),
                       )
                     ],
                   ),
@@ -67,7 +73,7 @@ class _HomePageState extends State<HomePage>
                       child: Container(
                         margin: const EdgeInsets.only(right: 16),
                         child: Image.asset(
-                          "assets/icons/dopamine_bot.png",
+                          AssetImages.ai_assistant,
                           height: 38,
                           width: 38,
                         ),

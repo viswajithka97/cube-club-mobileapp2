@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:after_layout/after_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -47,7 +48,7 @@ class _LoadingScreenState extends State<LoadingScreen>
         color: primaryColor,
       ),
       child: Center(
-        child: Image.asset("assets/icons/logo_icon.png"),
+        child: Image.asset(AssetImages.cubeLogoIcon),
       ),
     );
   }

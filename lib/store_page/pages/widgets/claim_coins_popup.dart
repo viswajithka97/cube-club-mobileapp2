@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/asset_images.dart';
 import '../../../core/constants.dart';
 
 claimCoinPopup({
@@ -56,14 +57,15 @@ class ClaimCoinsPopup extends StatelessWidget {
           Stack(
             children: [
               Align(
-                  alignment: Alignment.center,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 30.0),
-                    child: Image.asset(
-                      "assets/icons/claim_coin.png",
-                      height: 137,
-                    ),
-                  )),
+                alignment: Alignment.center,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 30.0),
+                  child: Image.asset(
+                    CouponAssets.claimCoin,
+                    height: 137,
+                  ),
+                ),
+              ),
               Align(
                 alignment: Alignment.topRight,
                 child: IconButton(
@@ -120,7 +122,7 @@ class ClaimCoinsPopup extends StatelessWidget {
                         ),
                         kwidth4,
                         Image.asset(
-                          "assets/icons/cube_coins.png",
+                          AssetImages.coinsIcon,
                           height: 14,
                         ),
                         kwidth4,

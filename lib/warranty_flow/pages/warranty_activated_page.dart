@@ -1,4 +1,5 @@
 import 'package:Dopamine.fit/controllers/user_controller.dart';
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/utils/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -67,7 +68,7 @@ class _WarrantyActivatedPageState extends State<WarrantyActivatedPage> {
           child: Column(
             children: [
               Image.asset(
-                "assets/icons/warranty_activated_icon.png",
+                WarrantyAssets.warrantyActivatedIcon,
                 height: 120,
               ),
               kheight25,

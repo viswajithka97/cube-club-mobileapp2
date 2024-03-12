@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -70,7 +71,7 @@ class _LoginPageState extends State<LoginPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     kheight40,
-                    SvgPicture.asset("assets/icons/logo_icon.svg"),
+                    SvgPicture.asset(AssetImages.cubeLogoIcon),
                     kheight10,
                     const Text(
                       'Login Details',
@@ -349,10 +350,10 @@ class _LoginPageState extends State<LoginPage> {
                               ),
                               child: loginController.isEmailLogin.value == true
                                   ? SvgPicture.asset(
-                                      "assets/icons/intro_whatsapp_icon.svg",
+                                      LoginAssets.intro_whatsapp,
                                     )
                                   : SvgPicture.asset(
-                                      "assets/icons/email_icon.svg",
+                                      LoginAssets.mailIcon,
                                     ),
                             ),
                           ),
@@ -373,7 +374,7 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                 ),
                                 child: SvgPicture.asset(
-                                  "assets/icons/google-icon.svg",
+                                  LoginAssets.googleIcon,
                                 ),
                               ),
                             ),
@@ -396,7 +397,7 @@ class _LoginPageState extends State<LoginPage> {
                                         ),
                                       ),
                                       child: Image.asset(
-                                        "assets/icons/apple-icon.png",
+                                        LoginAssets.appleIcon,
                                         color: kblack,
                                         height: 32,
                                       ),

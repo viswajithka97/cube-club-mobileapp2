@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:Dopamine.fit/controllers/user_controller.dart';
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -130,7 +131,7 @@ class _CubeBotPageState extends State<CubeBotPage> {
           children: [
             CircleAvatar(
               backgroundColor: kblack,
-              backgroundImage: AssetImage("assets/icons/cube_bot_icon.png"),
+              backgroundImage: AssetImage(AssetImages.cubeBotIcon),
             ),
             kwidth10,
             Text(
@@ -311,7 +312,7 @@ class _CubeBotPageState extends State<CubeBotPage> {
                                 sendMessages(type: "text");
                               },
                               icon: SvgPicture.asset(
-                                "assets/icons/forward_icon.svg",
+                                AssetImages.messageForwardIcon,
                               ),
                             )
                           ],

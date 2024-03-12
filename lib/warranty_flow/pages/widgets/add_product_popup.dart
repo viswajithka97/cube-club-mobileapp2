@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -44,7 +45,7 @@ void addProductPopup(
               ),
               // kheight10,
               SvgPicture.asset(
-                "assets/icons/add_product_popup_icon.svg",
+                WarrantyAssets.add_product_popup_icon,
                 height: 42,
                 width: 42,
               ),

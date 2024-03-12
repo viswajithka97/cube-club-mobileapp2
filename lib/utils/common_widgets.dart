@@ -1,3 +1,4 @@
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:animations/animations.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/cupertino.dart';
@@ -207,7 +208,7 @@ class WarningDialog extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min, // To make the card compact
         children: [
-          SvgPicture.asset("assets/icons/ic_warning.svg"),
+          SvgPicture.asset(AssetImages.ic_warning),
           kheight10,
           Text(
             isOops == true ? "Oops!" : "Warning!",

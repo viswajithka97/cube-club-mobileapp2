@@ -1,3 +1,4 @@
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/warranty_flow/model/my_products_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -142,7 +143,7 @@ class _ProductDetailedViewState extends State<ProductDetailedView>
                 ),
                 padding: EdgeInsets.all(10),
                 child: SvgPicture.asset(
-                  "assets/icons/support_icon.svg",
+                  AssetImages.supportIcon,
                   height: 25,
                   width: 25,
                 ),

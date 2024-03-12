@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/warranty_flow/pages/widgets/add_product_popup.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
@@ -377,7 +378,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
               SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3),
           children: [
             _uploadOptionsWidget(
-              image: "assets/icons/gallery_icon.svg",
+              image: UploadAssets.gallery_icon,
               ontap: () {
                 productController.getFile(
                     filetype: "images",
@@ -391,7 +392,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
               text: 'Gallery',
             ),
             _uploadOptionsWidget(
-              image: "assets/icons/files_icon.svg",
+              image: UploadAssets.filesIcon,
               ontap: () {
                 productController.getFile(
                     filetype: "pdf",
@@ -405,7 +406,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
               text: 'Files',
             ),
             _uploadOptionsWidget(
-              image: "assets/icons/cam_icon.svg",
+              image: UploadAssets.cameraIcon,
               ontap: () {
                 productController.getFile(
                     filetype: "camera",

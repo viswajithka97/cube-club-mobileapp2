@@ -1,3 +1,4 @@
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
@@ -37,7 +38,7 @@ openPostBottomSheet(BuildContext context, RootPageController controller) {
             child: Column(
               children: [
                 _ImageTextWidget(
-                  icon: "assets/icons/post_activity_icon.svg",
+                  icon: WorkoutAssets.post_activity_icon,
                   text: "Post your activity",
                   ontap: () {
                     buttonOntapDelayMethod(
@@ -53,7 +54,7 @@ openPostBottomSheet(BuildContext context, RootPageController controller) {
                 ),
                 kheight30,
                 _ImageTextWidget(
-                  icon: "assets/icons/generate_ai_workout_icon.svg",
+                  icon: WorkoutAssets.ai_workout_icon,
                   text: "Generate AI workout",
                   ontap: () {
                     buttonOntapDelayMethod(

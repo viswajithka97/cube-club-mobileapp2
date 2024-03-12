@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -36,7 +37,7 @@ class ClaimedCouponsWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Image.asset(
-                    "assets/images/coupon_empty.png",
+                    CouponAssets.couponEmptyState,
                     height: 140,
                   ),
                   kheight10,
@@ -160,7 +161,7 @@ class ClaimedCouponsWidget extends StatelessWidget {
                                   color: primaryBGG.withOpacity(0.5),
                                 ),
                                 child: SvgPicture.asset(
-                                  "assets/icons/copy_icon.svg",
+                                  AssetImages.copyIcon,
                                   color: kblack,
                                 ),
                               ),

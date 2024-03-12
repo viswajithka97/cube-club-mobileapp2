@@ -1,3 +1,4 @@
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -49,7 +50,7 @@ class InsufficientCoinsPopup extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.only(top: 30.0),
                   child: SvgPicture.asset(
-                    "assets/images/insufficient_coupons.svg",
+                    WarrantyAssets.insufficientCoins,
                   ),
                 ),
               ),

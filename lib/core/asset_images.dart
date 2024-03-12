@@ -1,0 +1,75 @@
+class AssetImages {
+  static const String ai_assistant = "assets/icons/ai_assistant.png";
+  static const String coinsIcon = "assets/icons/cube_coins.png";
+  static const String cubeBotIcon = "assets/icons/cube_bot_icon.png";
+  static const String cubeLogoIcon = "assets/icons/logo_icon.svg";
+  static const String messageForwardIcon = "assets/icons/forward_icon.svg";
+  static const String supportIcon = "assets/icons/support_icon.svg";
+  static const String copyIcon = "assets/icons/copy_icon.svg";
+  static const String ic_warning = "assets/icons/ic_warning.svg";
+  static const String totalActivitesIcon =
+      "assets/icons/total_activities_icon.png";
+
+  static const String verifiedIcon = "assets/icons/verified_icon.png";
+  static const String profilePlaceHolder =
+      "assets/images/profile_pic_placeholder.png";
+  static const String editIcon = "assets/icons/edit_icon.svg";
+}
+
+class LoginAssets {
+  static const String intro_whatsapp = "assets/icons/intro_whatsapp_icon.svg";
+  static const String mailIcon = "assets/icons/email_icon.svg";
+  static const String googleIcon = "assets/icons/google-icon.svg";
+  static const String appleIcon = "assets/icons/apple-icon.png";
+  static const String whatsAppIcon = "assets/icons/whatsapp.svg";
+}
+
+class BottomNavIcons {
+  static const String home_icon_active = "assets/icons/home_icon_active.svg";
+  static const String home_icon_inactive =
+      "assets/icons/home_icon_inactive.svg";
+  static const String connect_sdk_active =
+      "assets/icons/connect_icon_active.svg";
+  static const String connect_sdk_inactive =
+      "assets/icons/connect_icon_inactive.svg";
+  static const String store_icon_active = "assets/icons/store_icon_active.svg";
+  static const String store_icon_inactive =
+      "assets/icons/store_icon_inactive.svg";
+  static const String profile_icon_active =
+      "assets/icons/profile_icon_active.svg";
+  static const String profile_icon_inactive =
+      "assets/icons/profile_icon_inactive.svg";
+  static const String post_activity_icon = "assets/icons/activity_icon.svg";
+}
+
+class WorkoutAssets {
+  static const String log_icon = "assets/icons/workout_log_icon.svg";
+  static const String dose_placeHolder =
+      "assets/images/dose_image_placeholder.svg";
+  static const String post_activity_icon =
+      "assets/icons/post_activity_icon.svg";
+  static const String ai_workout_icon =
+      "assets/icons/generate_ai_workout_icon.svg";
+}
+
+class UploadAssets {
+  static const String cameraGridLine = "assets/images/grid_image.png";
+  static const String cameraIcon = "assets/icons/cam_icon.svg";
+  static const String filesIcon = "assets/icons/files_icon.svg";
+  static const String gallery_icon = "assets/icons/gallery_icon.svg";
+}
+
+class WarrantyAssets {
+  static const String insufficientCoins =
+      "assets/images/insufficient_coupons.svg";
+
+  static const String warrantyActivatedIcon =
+      "assets/icons/warranty_activated_icon.png";
+  static const String warrantyActivatedIcon =
+      "assets/icons/add_product_popup_icon.svg";
+}
+
+class CouponAssets {
+  static const String claimCoin = "assets/icons/claim_coin.png";
+  static const String couponEmptyState = "images/coupon_empty.png";
+}

@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -254,7 +255,7 @@ class _ProfileImageUploadWidget extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             Image.asset(
-              "assets/images/profile_pic_placeholder.png",
+              AssetImages.profilePlaceHolder,
               height: 72,
             ),
             Align(
@@ -272,7 +273,7 @@ class _ProfileImageUploadWidget extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   padding: const EdgeInsets.all(4),
-                  child: SvgPicture.asset("assets/icons/edit_icon.svg"),
+                  child: SvgPicture.asset(AssetImages.editIcon),
                 ),
               ),
             )

@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -189,7 +190,7 @@ class _CameraVideoPageState extends State<CameraVideoPage>
           return activityController.isVideoSelected.value == false
               ? Padding(
                   padding: const EdgeInsets.only(bottom: 140),
-                  child: Image.asset("assets/images/grid_image.png"),
+                  child: Image.asset(UploadAssets.cameraGridLine),
                 )
               : const SizedBox();
         },

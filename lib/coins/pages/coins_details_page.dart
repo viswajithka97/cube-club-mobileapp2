@@ -1,5 +1,5 @@
 import 'package:Dopamine.fit/controllers/user_controller.dart';
-import 'package:Dopamine.fit/core/asset_image_path.dart';
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/core/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -9,6 +9,7 @@ class CoinsDetailPage extends StatelessWidget {
   CoinsDetailPage({super.key});
 
   final userController = Get.find<UserController>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -43,7 +44,7 @@ class CoinsDetailPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Image.asset(
-                      "assets/icons/cube_coins.png",
+                      AssetImages.coinsIcon,
                       height: 56,
                       width: 56,
                     ),
@@ -142,7 +143,7 @@ class CoinsDetailPage extends StatelessWidget {
                       ),
                       kwidth4,
                       Image.asset(
-                        AssetImages.coinsPath,
+                        AssetImages.coinsIcon,
                         height: 24,
                         width: 24,
                       )

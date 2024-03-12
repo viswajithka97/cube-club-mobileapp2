@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
@@ -240,7 +241,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     SvgPicture.asset(
-                                      "assets/images/dose_image_placeholder.svg",
+                                      WorkoutAssets.dose_placeHolder,
                                       height: 24,
                                     ),
                                     const Text(
@@ -361,7 +362,8 @@ class _PostActivityPageState extends State<PostActivityPage> {
                             Row(
                               children: [
                                 SvgPicture.asset(
-                                    "assets/icons/workout_log_icon.svg"),
+                                  WorkoutAssets.log_icon,
+                                ),
                                 kwidth16,
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -552,7 +554,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SvgPicture.asset("assets/icons/cam_icon.svg"),
+                    SvgPicture.asset(UploadAssets.cameraIcon),
                     kwidth4,
                     const Text(
                       "Camera",
@@ -582,7 +584,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SvgPicture.asset("assets/icons/gallery_icon.svg"),
+                    SvgPicture.asset(UploadAssets.filesIcon),
                     kwidth4,
                     const Text(
                       "Gallery",

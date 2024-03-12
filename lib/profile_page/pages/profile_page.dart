@@ -7,6 +7,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../coins/pages/coins_details_page.dart';
 import '../../controllers/user_controller.dart';
+import '../../core/asset_images.dart';
 import '../../core/constants.dart';
 import '../../utils/button_delay.dart';
 import '../../utils/common_widgets.dart';
@@ -61,7 +62,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                   kwidth10,
                   Image.asset(
-                    "assets/icons/verified_icon.png",
+                    AssetImages.verifiedIcon,
                     height: 27,
                     width: 24,
                   ),
@@ -78,14 +79,14 @@ class _ProfilePageState extends State<ProfilePage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _AppbarTilesWidget(
-                    image: "assets/icons/total_activities_icon.png",
+                    image: AssetImages.totalActivitesIcon,
                     count: "24",
                     title: "Activities",
                     ontap: () {},
                   ),
                   const Gap(24),
                   _AppbarTilesWidget(
-                    image: "assets/icons/cube_coins.png",
+                    image: AssetImages.coinsIcon,
                     count: userController.user.value.totalCoins.toString(),
                     title: "Cube Coins",
                     ontap: () {
