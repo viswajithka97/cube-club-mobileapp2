@@ -5,6 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../../coins/pages/coins_details_page.dart';
 import '../../controllers/user_controller.dart';
 import '../../core/constants.dart';
 import '../../utils/button_delay.dart';
@@ -85,9 +86,16 @@ class _ProfilePageState extends State<ProfilePage> {
                   const Gap(24),
                   _AppbarTilesWidget(
                     image: "assets/icons/cube_coins.png",
-                    count: "740",
+                    count: userController.user.value.totalCoins.toString(),
                     title: "Cube Coins",
-                    ontap: () {},
+                    ontap: () {
+                      buttonOntapDelayMethod(ontap: () {
+                        Get.to(
+                          () => CoinsDetailPage(),
+                          transition: Transition.cupertino,
+                        );
+                      });
+                    },
                   ),
                 ],
               ),
