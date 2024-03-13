@@ -5,8 +5,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../utils/env_config.dart';
-
 // const Color primaryLogoColor = Color(0xffFF4A01);
 const Color primaryBGCharcoal = Color(0xff6F7379);
 const Color primaryBGBlack = Color(0xff222831);
@@ -50,30 +48,12 @@ String spotifyRedirectUrl = "Dopamine://";
 String spotifySongUri =
     "https://open.spotify.com/playlist/50uVfYwOg301GbCEPi7Lqv?si=1b43abed3ba74350";
 
-String BASE_URL = EnvConfig.ENV.toLowerCase() == 'dev'
-    ? 'https://stag.dopamine.fit'
-    : 'https://api.dopamine.fit';
+String BASE_URL =
+    "http://cubeclub-stag-api.eba-umag6muz.ap-south-1.elasticbeanstalk.com";
 
-String BASE_URLWebApp = EnvConfig.ENV.toLowerCase() == 'dev'
-    ? 'https://staging.dopamine.fit'
-    : 'https://dopamine.fit';
-
-String PROFILE_SHARE_URL = EnvConfig.ENV.toLowerCase() == 'dev'
-    ? 'staging.dopamine.fit'
-    : 'dopamine.fit';
-
-const String CHAT_URL = 'https://stark-sea-51727.herokuapp.com/';
-
-const String CHAT_ROOM_NAME = 'app';
-const String SECRATEKEY = 'uI2ooxtwHeI6q69PS98fx9SWVGbpQohO';
-
-//100ms
-const String hostMeetingUrl =
-    'https://sessions.dopamine.fit/preview/fjt-qqt-tfj';
-// fjt-qqt-tfj
-const String guestMeetingUrl =
-    'https://sessions.dopamine.fit/preview/bzv-wup-mxn';
-// bzv-wup-mxn
+//  EnvConfig.ENV.toLowerCase() == 'dev'
+//     ? 'https://stag.dopamine.fit'
+//     : 'https://api.dopamine.fit';
 
 // overlay style
 

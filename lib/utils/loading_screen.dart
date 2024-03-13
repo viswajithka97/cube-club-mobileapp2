@@ -48,7 +48,7 @@ class _LoadingScreenState extends State<LoadingScreen>
         color: primaryColor,
       ),
       child: Center(
-        child: Image.asset(AssetImages.cubeLogoIcon),
+        child: Image.asset(AssetImages.cubeLogoPng),
       ),
     );
   }

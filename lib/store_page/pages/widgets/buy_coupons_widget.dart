@@ -53,7 +53,7 @@ class BuyCouponWidget extends StatelessWidget {
                   itemBuilder: (context, index) => Bounceable(
                     onTap: () {
                       buttonOntapDelayMethod(ontap: () {
-                        if (userController.user.value.totalCoins <
+                        if (userController.user.value.totalCoins! <
                             cont.couponsModelList[index].redeemValue!) {
                           log("less coins");
                           insufficientCoinsPopup(context: context);

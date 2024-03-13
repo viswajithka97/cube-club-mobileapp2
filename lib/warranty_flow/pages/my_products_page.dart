@@ -295,7 +295,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
               children: [
                 model.imgUrl == ""
                     ? SvgPicture.asset(
-                        "images/proof-emptystate.svg",
+                        WarrantyAssets.product_image_empty,
                       )
                     : Flexible(
                         child: Image.network(

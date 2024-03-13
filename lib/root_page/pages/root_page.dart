@@ -27,7 +27,7 @@ class _RootPageState extends State<RootPage> {
   void initState() {
     super.initState();
     getCameras();
-    userController.getUserDetails();
+    // userController.getUserDetails();
   }
 
   getCameras() async {

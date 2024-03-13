@@ -17,6 +17,7 @@ class ApiServices {
     required String apiUrl,
     required Map<String, dynamic> params,
   }) async {
+    log("api url + $BASE_URL$apiUrl");
     GetStorage storage = GetStorage();
     String jwt = storage.read('jwt') ?? "";
     Map<String, String> headers = {

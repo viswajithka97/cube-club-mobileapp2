@@ -5,7 +5,6 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -39,22 +38,21 @@ class UserController extends GetxController {
   String appVersion = '1.0.0';
 
   // verify otp api
-  Future<void> verifyOTP(params) async {
+  Future verifyOTP(params) async {
     try {
-      var response = await ApiServices()
+      final response = await ApiServices()
           .apiPostMethod(apiUrl: UserEndPoints.verifyOtp, params: params);
       final jsonMap = json.decode(response);
-      user.value = UserModel.fromJson(jsonMap["data"]);
-      if (user.value.userId != null) {
+      log(jsonMap["data"].toString());
+      final value = await UserModel.fromJson(jsonMap["data"]);
+
+      user.value = value;
+      if (value.userId != null) {
         GetStorage storage = GetStorage();
-        storage.write('jwt', user.value.token.toString());
-        storage.write('user_id', user.value.userId.toString());
+        storage.write('jwt', value.token.toString());
+        storage.write('user_id', value.userId.toString());
         storage.write('isLoggedin', true);
         getDeviceDetails();
-
-        if (kDebugMode) {
-          print("customerId ${user.value.customerId}");
-        }
 
         if (user.value.isNewuser == 1) {
           Get.off(() => const CollectUserDetailsPage());
@@ -64,6 +62,7 @@ class UserController extends GetxController {
       } else {
         Get.offAll(() => const LoginPage());
       }
+      return user.value;
     } catch (e, stackTrace) {
       print('Error in verifyOtp =>:: $e  \nStackTrace: $stackTrace');
     }
@@ -106,14 +105,13 @@ class UserController extends GetxController {
 
       if (response != null) {
         final jsonMap = json.decode(response);
-        if (jsonMap['success'] == true) {
-          user.value = UserModel.fromJson(jsonMap['data']);
-        }
-
-        return true;
+        // if (jsonMap['success'] == true) {
+        user.value = UserModel.fromJson(jsonMap['data']);
+        // }
+        return user.value;
       }
     } catch (e, stackTrace) {
-      print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+      print('Error in get User Detatils =>:: $e  \nStackTrace: $stackTrace');
     }
   }
 
@@ -253,15 +251,15 @@ class UserController extends GetxController {
   }
 
   Future createEventlog(payload, isJwts) async {
-    try {
-      var response = await ApiServices().apiPostMethod(
-          apiUrl: "/api/v1/dopamine/createEventlog", params: payload);
-      if (response != null) {
-        return true;
-      }
-    } catch (e, stackTrace) {
-      print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
-    } finally {}
+    // try {
+    //   var response = await ApiServices().apiPostMethod(
+    //       apiUrl: "/api/v1/dopamine/createEventlog", params: payload);
+    //   if (response != null) {
+    //     return true;
+    //   }
+    // } catch (e, stackTrace) {
+    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+    // } finally {}
   }
 
   void createSnackBar(String message) {

@@ -45,7 +45,7 @@ class _HomePageState extends State<HomePage>
                   title: Row(
                     children: [
                       SvgPicture.asset(
-                        AssetImages.cubeLogoIcon,
+                        AssetImages.cubeLogoSvg,
                         height: 30,
                         width: 30,
                       ),

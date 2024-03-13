@@ -2,7 +2,8 @@ class AssetImages {
   static const String ai_assistant = "assets/icons/ai_assistant.png";
   static const String coinsIcon = "assets/icons/cube_coins.png";
   static const String cubeBotIcon = "assets/icons/cube_bot_icon.png";
-  static const String cubeLogoIcon = "assets/icons/logo_icon.svg";
+  static const String cubeLogoSvg = "assets/icons/logo_icon.svg";
+  static const String cubeLogoPng = "assets/icons/logo_icon.png";
   static const String messageForwardIcon = "assets/icons/forward_icon.svg";
   static const String supportIcon = "assets/icons/support_icon.svg";
   static const String copyIcon = "assets/icons/copy_icon.svg";
@@ -68,6 +69,8 @@ class WarrantyAssets {
 
   static const String add_product_popup_icon =
       "assets/icons/add_product_popup_icon.svg";
+  static const String product_image_empty =
+      "assets/images/proof-emptystate.svg";
 }
 
 class CouponAssets {

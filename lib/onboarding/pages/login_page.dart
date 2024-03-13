@@ -71,7 +71,7 @@ class _LoginPageState extends State<LoginPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     kheight40,
-                    SvgPicture.asset(AssetImages.cubeLogoIcon),
+                    SvgPicture.asset(AssetImages.cubeLogoSvg),
                     kheight10,
                     const Text(
                       'Login Details',

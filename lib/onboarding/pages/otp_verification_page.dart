@@ -65,7 +65,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SvgPicture.asset(AssetImages.cubeLogoIcon),
+          SvgPicture.asset(AssetImages.cubeLogoSvg),
           kheight10,
           Text(
             loginController.isEmailLogin == false
