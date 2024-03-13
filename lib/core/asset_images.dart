@@ -43,7 +43,7 @@ class BottomNavIcons {
   static const String post_activity_icon = "assets/icons/activity_icon.svg";
 }
 
-class WorkoutAssets {
+class ActivityAssets {
   static const String log_icon = "assets/icons/workout_log_icon.svg";
   static const String dose_placeHolder =
       "assets/images/dose_image_placeholder.svg";
@@ -51,6 +51,18 @@ class WorkoutAssets {
       "assets/icons/post_activity_icon.svg";
   static const String ai_workout_icon =
       "assets/icons/generate_ai_workout_icon.svg";
+  static const String trashIcon = "assets/icons/trash_icon.svg";
+  static const String swipe_increase = "assets/icons/swipe_increase.svg";
+  static const String swipe_decrease = "assets/icons/swipe_decrease.svg";
+  static const String step1 = "assets/icons/step1.svg";
+  static const String step2 = "assets/icons/step2.svg";
+  static const String step3 = "assets/icons/step3.svg";
+  static const String step4 = "assets/icons/step4.svg";
+  static const String step5 = "assets/icons/step5.svg";
+  static const String search_icon = "assets/icons/search-normal.svg";
+  static const String remove_icon = "assets/icons/remove_icon.svg";
+  static const String activityCameraIcon =
+      "assets/icons/acitivity_camera_icon.svg";
 }
 
 class UploadAssets {

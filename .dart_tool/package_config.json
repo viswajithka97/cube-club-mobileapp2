@@ -44,6 +44,12 @@
       "languageVersion": "2.18"
     },
     {
+      "name": "better_player_plus",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/better_player_plus-1.0.5",
+      "packageUri": "lib/",
+      "languageVersion": "3.1"
+    },
+    {
       "name": "boolean_selector",
       "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/boolean_selector-2.1.1",
       "packageUri": "lib/",
@@ -380,6 +386,12 @@
       "languageVersion": "2.17"
     },
     {
+      "name": "flutter_localizations",
+      "rootUri": "file:///Users/viswajithka/flutter/packages/flutter_localizations",
+      "packageUri": "lib/",
+      "languageVersion": "3.2"
+    },
+    {
       "name": "flutter_native_splash",
       "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/flutter_native_splash-2.3.10",
       "packageUri": "lib/",
@@ -414,6 +426,12 @@
       "rootUri": "file:///Users/viswajithka/flutter/packages/flutter_web_plugins",
       "packageUri": "lib/",
       "languageVersion": "3.2"
+    },
+    {
+      "name": "flutter_widget_from_html_core",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/flutter_widget_from_html_core-0.10.6",
+      "packageUri": "lib/",
+      "languageVersion": "2.19"
     },
     {
       "name": "gap",
@@ -572,10 +590,16 @@
       "languageVersion": "2.19"
     },
     {
-      "name": "intl",
-      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/intl-0.19.0",
+      "name": "infinite_listview",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/infinite_listview-1.1.0",
       "packageUri": "lib/",
-      "languageVersion": "3.0"
+      "languageVersion": "2.12"
+    },
+    {
+      "name": "intl",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/intl-0.18.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
     },
     {
       "name": "js",
@@ -648,6 +672,12 @@
       "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/modal_bottom_sheet-3.0.0-pre",
       "packageUri": "lib/",
       "languageVersion": "2.17"
+    },
+    {
+      "name": "numberpicker",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/numberpicker-2.1.2",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
     },
     {
       "name": "octo_image",
@@ -986,10 +1016,28 @@
       "languageVersion": "3.3"
     },
     {
+      "name": "visibility_detector",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/visibility_detector-0.4.0+2",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "vm_service",
       "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/vm_service-13.0.0",
       "packageUri": "lib/",
       "languageVersion": "3.0"
+    },
+    {
+      "name": "wakelock_plus",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/wakelock_plus-1.1.4",
+      "packageUri": "lib/",
+      "languageVersion": "2.18"
+    },
+    {
+      "name": "wakelock_plus_platform_interface",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/wakelock_plus_platform_interface-1.1.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.18"
     },
     {
       "name": "web",
@@ -1052,7 +1100,7 @@
       "languageVersion": "2.18"
     }
   ],
-  "generated": "2024-03-13T05:52:23.612444Z",
+  "generated": "2024-03-13T09:56:36.388987Z",
   "generator": "pub",
   "generatorVersion": "3.3.1"
 }

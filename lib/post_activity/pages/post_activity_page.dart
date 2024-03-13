@@ -1,6 +1,10 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:Dopamine.fit/core/asset_images.dart';
+import 'package:Dopamine.fit/post_activity/controller/activity_controller.dart';
+import 'package:Dopamine.fit/post_activity/pages/widgets/select_activity_category_widget.dart';
+import 'package:Dopamine.fit/post_activity/pages/widgets/select_activity_widget.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
@@ -12,6 +16,7 @@ import '../../controllers/user_controller.dart';
 import '../../core/constants.dart';
 import '../../utils/common_widgets.dart';
 import 'camera_video_page.dart';
+import 'widgets/video_player.dart';
 
 class PostActivityPage extends StatefulWidget {
   final bool isWorkout;
@@ -33,12 +38,16 @@ class _PostActivityPageState extends State<PostActivityPage> {
   TextEditingController textController = TextEditingController();
   final _editformKey = GlobalKey<FormState>();
 
-  int proofCount = 0;
+  final activityController = Get.isRegistered<ActivityController>()
+      ? Get.find<ActivityController>()
+      : Get.put(ActivityController());
+  final int proofCount = 0;
   // int workOutId = 0;
 
   @override
   void initState() {
     super.initState();
+    activityController.getCategory();
   }
 
   @override
@@ -107,158 +116,150 @@ class _PostActivityPageState extends State<PostActivityPage> {
                       decoration: const BoxDecoration(
                         color: kwhite,
                       ),
-                      child:
-                          // workoutController
-                          //         .overallProofModelList.isNotEmpty
-                          //     ? SizedBox(
-                          //         height: Get.height / 3,
-                          //         child: Stack(
-                          //           children: [
-                          //             PageView.builder(
-                          //               itemCount: workoutController
-                          //                   .overallProofModelList.length,
-                          //               onPageChanged: (value) {
-                          //                 workoutController.proofIndex.value =
-                          //                     value;
-                          //                 workoutController.update();
-                          //               },
-                          //               scrollDirection: Axis.horizontal,
-                          //               itemBuilder: (context, index) {
-                          //                 final model = workoutController
-                          //                     .overallProofModelList[index];
-
-                          //                 //     ;
-                          //                 // myWorkoutJourneyController
-                          //                 //     .proofIndex.value = index;
-                          //                 return model.type == "video"
-                          //                     ? ChatVideoPlayerPreview(
-                          //                         videoUrl: model.proof,
-                          //                         isPortrait: true,
-                          //                         isFeedPage: false,
-                          //                       )
-                          //                     : CachedNetworkImage(
-                          //                         placeholder: (context, url) =>
-                          //                             const Center(
-                          //                           child:
-                          //                               CircularProgressIndicator
-                          //                                   .adaptive(),
-                          //                         ),
-                          //                         errorWidget:
-                          //                             (context, url, error) =>
-                          //                                 const Icon(Icons.error),
-                          //                         imageUrl: model.proof,
-                          //                         imageBuilder:
-                          //                             (context, imageProvider) {
-                          //                           return Container(
-                          //                             width: Get.width,
-                          //                             height: 300,
-                          //                             decoration: BoxDecoration(
-                          //                                 image: DecorationImage(
-                          //                                   image: NetworkImage(
-                          //                                     model.proof,
-                          //                                   ),
-                          //                                   fit: BoxFit.cover,
-                          //                                 ),
-                          //                                 borderRadius:
-                          //                                     BorderRadius
-                          //                                         .circular(10)),
-                          //                           );
-                          //                         },
-                          //                       );
-                          //               },
-                          //             ),
-                          //             Align(
-                          //               alignment: Alignment.bottomCenter,
-                          //               child: Row(
-                          //                 mainAxisAlignment:
-                          //                     MainAxisAlignment.spaceBetween,
-                          //                 children: [
-                          //                   GestureDetector(
-                          //                     onTap: () {},
-                          //                     child: Container(
-                          //                       margin: const EdgeInsets.only(
-                          //                           left: 8, bottom: 10),
-                          //                       width: 38,
-                          //                       height: 38,
-                          //                       padding: const EdgeInsets.all(10),
-                          //                       decoration: BoxDecoration(
-                          //                         shape: BoxShape.circle,
-                          //                         color: const Color(0x991C1C1C)
-                          //                             .withOpacity(0.30),
-                          //                       ),
-                          //                       child: SvgPicture.asset(
-                          //                         "images/Trash.svg",
-                          //                       ),
-                          //                     ),
-                          //                   ),
-                          //                   GestureDetector(
-                          //                     onTap: () async {
-                          //                       _showProofPickupOptions();
-                          //                     },
-                          //                     child: Container(
-                          //                       width: 38,
-                          //                       height: 38,
-                          //                       margin: const EdgeInsets.only(
-                          //                         right: 8,
-                          //                         bottom: 10,
-                          //                       ),
-                          //                       padding: const EdgeInsets.all(10),
-                          //                       decoration: BoxDecoration(
-                          //                         shape: BoxShape.circle,
-                          //                         color: const Color(0x991C1C1C)
-                          //                             .withOpacity(0.30),
-                          //                       ),
-                          //                       child: SvgPicture.asset(
-                          //                         "images/workout_camera_icon.svg",
-                          //                       ),
-                          //                     ),
-                          //                   )
-                          //                 ],
-                          //               ),
-                          //             ),
-                          //           ],
-                          //         ),
-                          //       )
-                          //     :
-                          Column(
-                        children: [
-                          GestureDetector(
-                            onTap: () async {
-                              _showProofPickupOptions();
-                            },
-                            child: DottedBorder(
-                              dashPattern: const [6, 6],
-                              color: const Color(0xffF1F1F0),
-                              strokeWidth: 2,
-                              radius: const Radius.circular(8),
-                              child: Container(
-                                width: 327,
-                                height: 100,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    SvgPicture.asset(
-                                      WorkoutAssets.dose_placeHolder,
-                                      height: 24,
+                      child: activityController.proofsClicked.isNotEmpty
+                          ? SizedBox(
+                              height: Get.height / 3,
+                              child: Stack(
+                                children: [
+                                  PageView.builder(
+                                    itemCount:
+                                        activityController.proofsClicked.length,
+                                    onPageChanged: (value) {
+                                      // workoutController.proofIndex.value =
+                                      //     value;
+                                      // workoutController.update();
+                                    },
+                                    scrollDirection: Axis.horizontal,
+                                    itemBuilder: (context, index) {
+                                      final model = activityController
+                                          .proofsClicked[index];
+                                      return model.type == "video"
+                                          ? VideoPreviewWidget(
+                                              videoUrl: model.path,
+                                              isPortrait: true,
+                                            )
+                                          : CachedNetworkImage(
+                                              placeholder: (context, url) =>
+                                                  const Center(
+                                                child: CircularProgressIndicator
+                                                    .adaptive(),
+                                              ),
+                                              errorWidget:
+                                                  (context, url, error) =>
+                                                      const Icon(Icons.error),
+                                              imageUrl: model.path,
+                                              imageBuilder:
+                                                  (context, imageProvider) {
+                                                return Container(
+                                                  width: Get.width,
+                                                  height: 300,
+                                                  decoration: BoxDecoration(
+                                                      image: DecorationImage(
+                                                        image: NetworkImage(
+                                                          model.path,
+                                                        ),
+                                                        fit: BoxFit.cover,
+                                                      ),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              10)),
+                                                );
+                                              },
+                                            );
+                                    },
+                                  ),
+                                  Align(
+                                    alignment: Alignment.bottomCenter,
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        GestureDetector(
+                                          onTap: () {},
+                                          child: Container(
+                                            margin: const EdgeInsets.only(
+                                                left: 8, bottom: 10),
+                                            width: 38,
+                                            height: 38,
+                                            padding: const EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              color: const Color(0x991C1C1C)
+                                                  .withOpacity(0.30),
+                                            ),
+                                            child: SvgPicture.asset(
+                                              ActivityAssets.trashIcon,
+                                            ),
+                                          ),
+                                        ),
+                                        GestureDetector(
+                                          onTap: () async {
+                                            _showProofPickupOptions();
+                                          },
+                                          child: Container(
+                                            width: 38,
+                                            height: 38,
+                                            margin: const EdgeInsets.only(
+                                              right: 8,
+                                              bottom: 10,
+                                            ),
+                                            padding: const EdgeInsets.all(10),
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              color: const Color(0x991C1C1C)
+                                                  .withOpacity(0.30),
+                                            ),
+                                            child: SvgPicture.asset(
+                                              ActivityAssets.activityCameraIcon,
+                                            ),
+                                          ),
+                                        )
+                                      ],
                                     ),
-                                    const Text(
-                                      "Add Images or Videos",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w500,
-                                        color: Color(0xff2b2b4d),
-                                      ),
-                                    )
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
+                            )
+                          : Column(
+                              children: [
+                                GestureDetector(
+                                  onTap: () async {
+                                    _showProofPickupOptions();
+                                  },
+                                  child: DottedBorder(
+                                    dashPattern: const [6, 6],
+                                    color: const Color(0xffF1F1F0),
+                                    strokeWidth: 2,
+                                    radius: const Radius.circular(8),
+                                    child: Container(
+                                      width: 327,
+                                      height: 100,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          SvgPicture.asset(
+                                            ActivityAssets.dose_placeHolder,
+                                            height: 24,
+                                          ),
+                                          const Text(
+                                            "Add Images or Videos",
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w500,
+                                              color: Color(0xff2b2b4d),
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                        ],
-                      ),
                     );
                   },
                 ),
@@ -325,7 +326,14 @@ class _PostActivityPageState extends State<PostActivityPage> {
                         ),
                       ),
                       Bounceable(
-                        onTap: () {},
+                        onTap: () {
+                          if (activityController.selectedCategoryId.value ==
+                              0) {
+                            selectCategorySheet();
+                          } else {
+                            selectActivityWidget([], []);
+                          }
+                        },
                         child: Container(
                           width: 20,
                           height: 20.333333492279053,
@@ -340,165 +348,204 @@ class _PostActivityPageState extends State<PostActivityPage> {
                     ],
                   ),
                 ),
-                GetBuilder<UserController>(builder: (context) {
-                  return ListView.separated(
-                    physics: const NeverScrollableScrollPhysics(),
-                    separatorBuilder: (context, index) => kheight8,
-                    shrinkWrap: true,
-                    itemCount: 10,
-                    itemBuilder: (context, index) {
-                      // final model =
-                      //     workoutController.selectedActivityModelList[index];
-                      return Container(
-                        padding: const EdgeInsets.all(16),
-                        // margin: const EdgeInsets.symmetric(horizontal: 16),
-                        decoration: BoxDecoration(
-                          color: kwhite,
-                          borderRadius: kradius8,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              children: [
-                                SvgPicture.asset(
-                                  WorkoutAssets.log_icon,
-                                ),
-                                kwidth16,
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    SizedBox(
-                                      width: Get.width / 1.9,
-                                      child: const Text(
-                                        "Bench Press",
-                                        style: TextStyle(
-                                          color: Color(0xFF1A1F26),
-                                          fontSize: 16,
-                                          fontFamily: 'Outfit',
-                                          fontWeight: FontWeight.w500,
-                                          letterSpacing: -0.24,
-                                        ),
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                    kheight8,
-                                    // model.trackingType == "Time"
-                                    //     ? Row(
-                                    //         children: [
-                                    //           Text(
-                                    //             model.timeFormat == "Hr"
-                                    //                 ? "Hour"
-                                    //                 : 'Minutes',
-                                    //             style: const TextStyle(
-                                    //               color: Color(0x7F1A1F26),
-                                    //               fontSize: 14,
-                                    //               fontFamily: 'Outfit',
-                                    //               fontWeight: FontWeight.w500,
-                                    //               letterSpacing: -0.21,
-                                    //             ),
-                                    //           ),
-                                    //           Text(
-                                    //             workoutController.returnTime(
-                                    //               model.selectedTime
-                                    //                   .toString(),
-                                    //             ),
-                                    //             style: const TextStyle(
-                                    //               color: Color(0x7F1A1F26),
-                                    //               fontSize: 14,
-                                    //               fontFamily: 'Outfit',
-                                    //               fontWeight: FontWeight.w500,
-                                    //               letterSpacing: -0.21,
-                                    //             ),
-                                    //           )
-                                    //         ],
-                                    //       )
+                GetBuilder<ActivityController>(
+                    id: "activities",
+                    builder: (controller) {
+                      return controller.selectedActivityModelList.isEmpty
+                          ? SizedBox()
+                          : ListView.separated(
+                              physics: const NeverScrollableScrollPhysics(),
+                              separatorBuilder: (context, index) => kheight8,
+                              shrinkWrap: true,
+                              itemCount:
+                                  controller.selectedActivityModelList.length,
+                              itemBuilder: (context, index) {
+                                final model = activityController
+                                    .selectedActivityModelList[index];
+                                return Container(
+                                  padding: const EdgeInsets.all(16),
+                                  // margin: const EdgeInsets.symmetric(horizontal: 16),
+                                  decoration: BoxDecoration(
+                                    color: kwhite,
+                                    borderRadius: kradius8,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          SvgPicture.asset(
+                                            ActivityAssets.log_icon,
+                                          ),
+                                          kwidth16,
+                                          Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              SizedBox(
+                                                width: Get.width / 1.9,
+                                                child: const Text(
+                                                  "Bench Press",
+                                                  style: TextStyle(
+                                                    color: Color(0xFF1A1F26),
+                                                    fontSize: 16,
+                                                    fontFamily: 'Outfit',
+                                                    fontWeight: FontWeight.w500,
+                                                    letterSpacing: -0.24,
+                                                  ),
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                              kheight8,
+                                              model.trackingType == "Time"
+                                                  ? Row(
+                                                      children: [
+                                                        Text(
+                                                          model.timeFormat ==
+                                                                  "Hr"
+                                                              ? "Hour"
+                                                              : 'Minutes',
+                                                          style:
+                                                              const TextStyle(
+                                                            color: Color(
+                                                                0x7F1A1F26),
+                                                            fontSize: 14,
+                                                            fontFamily:
+                                                                'Outfit',
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            letterSpacing:
+                                                                -0.21,
+                                                          ),
+                                                        ),
+                                                        Text(
+                                                          activityController
+                                                              .returnTime(
+                                                            model.selectedTime
+                                                                .toString(),
+                                                          ),
+                                                          style:
+                                                              const TextStyle(
+                                                            color: Color(
+                                                                0x7F1A1F26),
+                                                            fontSize: 14,
+                                                            fontFamily:
+                                                                'Outfit',
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            letterSpacing:
+                                                                -0.21,
+                                                          ),
+                                                        )
+                                                      ],
+                                                    )
 
-                                    //     Text(
-                                    //       model.mealCount
-                                    //           .toString(),
-                                    //       style: const TextStyle(
-                                    //         color:
-                                    //             Color(0x7F1A1F26),
-                                    //         fontSize: 14,
-                                    //         fontFamily: 'Outfit',
-                                    //         fontWeight:
-                                    //             FontWeight.w500,
-                                    //         letterSpacing: -0.21,
-                                    //       ),
-                                    //     )
-                                    //   ],
-                                    // )
-                                    // :
-                                    const Row(
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Text(
-                                              "10",
-                                              style: TextStyle(
-                                                color: Color(0x7F1A1F26),
-                                                fontSize: 14,
-                                                fontFamily: 'Outfit',
-                                                fontWeight: FontWeight.w500,
-                                                letterSpacing: -0.21,
-                                              ),
-                                            ),
-                                            Text(
-                                              ' Sets',
-                                              style: TextStyle(
-                                                color: Color(0x7F1A1F26),
-                                                fontSize: 14,
-                                                fontFamily: 'Outfit',
-                                                fontWeight: FontWeight.w500,
-                                                letterSpacing: -0.21,
-                                              ),
-                                            ),
-                                          ],
+                                                  //     Text(
+                                                  //       model.mealCount
+                                                  //           .toString(),
+                                                  //       style: const TextStyle(
+                                                  //         color:
+                                                  //             Color(0x7F1A1F26),
+                                                  //         fontSize: 14,
+                                                  //         fontFamily: 'Outfit',
+                                                  //         fontWeight:
+                                                  //             FontWeight.w500,
+                                                  //         letterSpacing: -0.21,
+                                                  //       ),
+                                                  //     )
+                                                  //   ],
+                                                  // )
+                                                  : const Row(
+                                                      children: [
+                                                        Row(
+                                                          children: [
+                                                            Text(
+                                                              "10",
+                                                              style: TextStyle(
+                                                                color: Color(
+                                                                    0x7F1A1F26),
+                                                                fontSize: 14,
+                                                                fontFamily:
+                                                                    'Outfit',
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                letterSpacing:
+                                                                    -0.21,
+                                                              ),
+                                                            ),
+                                                            Text(
+                                                              ' Sets',
+                                                              style: TextStyle(
+                                                                color: Color(
+                                                                    0x7F1A1F26),
+                                                                fontSize: 14,
+                                                                fontFamily:
+                                                                    'Outfit',
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                letterSpacing:
+                                                                    -0.21,
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                        kwidth10,
+                                                        Row(
+                                                          children: [
+                                                            Text(
+                                                              "10",
+                                                              style: TextStyle(
+                                                                color: Color(
+                                                                    0x7F1A1F26),
+                                                                fontSize: 14,
+                                                                fontFamily:
+                                                                    'Outfit',
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                letterSpacing:
+                                                                    -0.21,
+                                                              ),
+                                                            ),
+                                                            Text(
+                                                              ' Reps',
+                                                              style: TextStyle(
+                                                                color: Color(
+                                                                    0x7F1A1F26),
+                                                                fontSize: 14,
+                                                                fontFamily:
+                                                                    'Outfit',
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                letterSpacing:
+                                                                    -0.21,
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ],
+                                                    )
+                                            ],
+                                          )
+                                        ],
+                                      ),
+                                      IconButton(
+                                        onPressed: () {},
+                                        icon: const Icon(
+                                          Icons.close,
                                         ),
-                                        kwidth10,
-                                        Row(
-                                          children: [
-                                            Text(
-                                              "10",
-                                              style: TextStyle(
-                                                color: Color(0x7F1A1F26),
-                                                fontSize: 14,
-                                                fontFamily: 'Outfit',
-                                                fontWeight: FontWeight.w500,
-                                                letterSpacing: -0.21,
-                                              ),
-                                            ),
-                                            Text(
-                                              ' Reps',
-                                              style: TextStyle(
-                                                color: Color(0x7F1A1F26),
-                                                fontSize: 14,
-                                                fontFamily: 'Outfit',
-                                                fontWeight: FontWeight.w500,
-                                                letterSpacing: -0.21,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ],
-                                    )
-                                  ],
-                                )
-                              ],
-                            ),
-                            IconButton(
-                              onPressed: () {},
-                              icon: const Icon(
-                                Icons.close,
-                              ),
-                            )
-                          ],
-                        ),
-                      );
-                    },
-                  );
-                }),
+                                      )
+                                    ],
+                                  ),
+                                );
+                              },
+                            );
+                    }),
               ],
             ),
           ),
@@ -573,7 +620,6 @@ class _PostActivityPageState extends State<PostActivityPage> {
             GestureDetector(
               onTap: () {
                 Navigator.pop(context);
-                // workoutController.pickWorkoutProof(context);
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -584,7 +630,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SvgPicture.asset(UploadAssets.filesIcon),
+                    SvgPicture.asset(UploadAssets.gallery_icon),
                     kwidth4,
                     const Text(
                       "Gallery",

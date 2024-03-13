@@ -38,7 +38,7 @@ openPostBottomSheet(BuildContext context, RootPageController controller) {
             child: Column(
               children: [
                 _ImageTextWidget(
-                  icon: WorkoutAssets.post_activity_icon,
+                  icon: ActivityAssets.post_activity_icon,
                   text: "Post your activity",
                   ontap: () {
                     buttonOntapDelayMethod(
@@ -54,7 +54,7 @@ openPostBottomSheet(BuildContext context, RootPageController controller) {
                 ),
                 kheight30,
                 _ImageTextWidget(
-                  icon: WorkoutAssets.ai_workout_icon,
+                  icon: ActivityAssets.ai_workout_icon,
                   text: "Generate AI workout",
                   ontap: () {
                     buttonOntapDelayMethod(

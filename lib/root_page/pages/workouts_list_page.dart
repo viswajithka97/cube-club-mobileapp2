@@ -69,7 +69,7 @@ class WorkoutsListPage extends StatelessWidget {
                         Row(
                           children: [
                             SvgPicture.asset(
-                              WorkoutAssets.log_icon,
+                              ActivityAssets.log_icon,
                             ),
                             kwidth16,
                             Column(

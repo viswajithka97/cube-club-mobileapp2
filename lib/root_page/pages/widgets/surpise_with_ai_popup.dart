@@ -48,7 +48,7 @@ void aiWorkoutPopup(BuildContext context, RootPageController controller) {
               //   ),
               // ),
               SvgPicture.asset(
-                WorkoutAssets.ai_workout_icon,
+                ActivityAssets.ai_workout_icon,
                 height: 28,
                 width: 28,
               ),
