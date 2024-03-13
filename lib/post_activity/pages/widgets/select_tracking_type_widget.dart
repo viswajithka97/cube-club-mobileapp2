@@ -236,30 +236,7 @@ Future<dynamic> getTrackingTypeSheet(
                           activityController.repsCount.value = value;
                         },
                       )),
-                  Row(
-                    children: [
-                      SvgPicture.asset(
-                        ActivityAssets.step1,
-                      ),
-                      SizedBox(width: 24),
-                      SvgPicture.asset(
-                        ActivityAssets.step2,
-                      ),
-                      SizedBox(width: 24),
-                      SvgPicture.asset(
-                        ActivityAssets.step3,
-                        color: kblack,
-                      ),
-                      SizedBox(width: 24),
-                      SvgPicture.asset(
-                        ActivityAssets.step4,
-                      ),
-                      SizedBox(width: 24),
-                      SvgPicture.asset(
-                        ActivityAssets.step5,
-                      )
-                    ],
-                  )
+                  _StepsWidget()
                 ],
               ),
               SizedBox(width: 60),
@@ -292,30 +269,7 @@ Future<dynamic> getTrackingTypeSheet(
                           activityController.setsCount.value = value;
                         },
                       )),
-                  Row(
-                    children: [
-                      SvgPicture.asset(
-                        "images/sets1.svg",
-                      ),
-                      SizedBox(width: 24),
-                      SvgPicture.asset(
-                        "images/sets2.svg",
-                      ),
-                      SizedBox(width: 24),
-                      SvgPicture.asset(
-                        "images/sets3.svg",
-                        color: kblack,
-                      ),
-                      SizedBox(width: 24),
-                      SvgPicture.asset(
-                        "images/sets2.svg",
-                      ),
-                      SizedBox(width: 24),
-                      SvgPicture.asset(
-                        "images/sets1.svg",
-                      )
-                    ],
-                  )
+                  _StepsWidget()
                 ],
               ),
             ],
@@ -442,7 +396,7 @@ Future<dynamic> getTrackingTypeSheet(
                         } else {
                           log("Model already exists");
                         }
-                        activityController.update();
+                        activityController.update(["activities"]);
                         Get.back();
                       }
                     }),
@@ -453,4 +407,38 @@ Future<dynamic> getTrackingTypeSheet(
       ),
     ),
   );
+}
+
+class _StepsWidget extends StatelessWidget {
+  const _StepsWidget({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        SvgPicture.asset(
+          ActivityAssets.set1,
+        ),
+        SizedBox(width: 24),
+        SvgPicture.asset(
+          ActivityAssets.set2,
+        ),
+        SizedBox(width: 24),
+        SvgPicture.asset(
+          ActivityAssets.set3,
+          color: kblack,
+        ),
+        SizedBox(width: 24),
+        SvgPicture.asset(
+          ActivityAssets.set1,
+        ),
+        SizedBox(width: 24),
+        SvgPicture.asset(
+          ActivityAssets.set2,
+        )
+      ],
+    );
+  }
 }

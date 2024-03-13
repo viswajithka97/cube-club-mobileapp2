@@ -16,19 +16,27 @@ class VideoPreviewWidget extends StatefulWidget {
     required this.isPortrait,
     this.autoplay = false,
   }) : super(key: key);
-  final String videoUrl;
-  final bool isPortrait;
+
   final bool autoplay;
+  final bool isPortrait;
+  final String videoUrl;
 
   @override
   State<VideoPreviewWidget> createState() => _VideoPreviewWidgetState();
 }
 
 class _VideoPreviewWidgetState extends State<VideoPreviewWidget> {
+  var defaultVideo = "";
   late VideoPlayerController videoPlayerController;
+
   BetterPlayerController? _betterPlayerController;
 
-  var defaultVideo = "";
+  @override
+  void dispose() {
+    _betterPlayerController!.dispose();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -56,12 +64,6 @@ class _VideoPreviewWidgetState extends State<VideoPreviewWidget> {
       );
       setState(() {});
     }
-  }
-
-  @override
-  void dispose() {
-    _betterPlayerController!.dispose();
-    super.dispose();
   }
 
   @override
@@ -109,21 +111,30 @@ class _VideoPreviewWidgetState extends State<VideoPreviewWidget> {
 }
 
 class VideoFullScreen extends StatefulWidget {
-  final String path;
   const VideoFullScreen({
     super.key,
     required this.path,
   });
+
+  final String path;
 
   @override
   State<VideoFullScreen> createState() => _VideoFullScreenState();
 }
 
 class _VideoFullScreenState extends State<VideoFullScreen> {
+  var defaultVideo = "";
+  bool is_muted = false;
   late VideoPlayerController videoPlayerController;
+
   BetterPlayerController? _betterPlayerController;
 
-  var defaultVideo = "";
+  @override
+  void dispose() {
+    _betterPlayerController!.dispose();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -161,14 +172,6 @@ class _VideoFullScreenState extends State<VideoFullScreen> {
       setState(() {});
     }
   }
-
-  @override
-  void dispose() {
-    _betterPlayerController!.dispose();
-    super.dispose();
-  }
-
-  bool is_muted = false;
 
   @override
   Widget build(BuildContext context) {
