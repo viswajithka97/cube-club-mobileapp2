@@ -3,7 +3,6 @@ import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/utils/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 
 import '../../core/constants.dart';
 import '../model/my_products_model.dart';
@@ -161,15 +160,6 @@ class _WarrantyActivatedPageState extends State<WarrantyActivatedPage> {
         ),
       ),
     );
-  }
-
-  String _convertToDesiredFormat(String timestamp) {
-    DateTime parsedDate = DateTime.parse(timestamp);
-
-    // Set the desired format
-    String formattedDate = DateFormat('dd MMM, yyyy hh:mma').format(parsedDate);
-
-    return formattedDate;
   }
 
   Container _productDetailsCard(

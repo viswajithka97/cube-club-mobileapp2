@@ -393,6 +393,15 @@ Future<dynamic> getTrackingTypeSheet(
                         if (!modelAlreadyExists) {
                           activityController.selectedActivityModelList
                               .add(newModel);
+
+                          activityController.addActivityLog(
+                            activityId: newModel.activityId,
+                            repsCount: newModel.reps,
+                            setsCount: newModel.sets,
+                            selectedTime: newModel.selectedTime,
+                            timeFormat: newModel.timeFormat,
+                            trackingType: newModel.trackingType,
+                          );
                         } else {
                           log("Model already exists");
                         }
@@ -410,9 +419,7 @@ Future<dynamic> getTrackingTypeSheet(
 }
 
 class _StepsWidget extends StatelessWidget {
-  const _StepsWidget({
-    super.key,
-  });
+  const _StepsWidget();
 
   @override
   Widget build(BuildContext context) {

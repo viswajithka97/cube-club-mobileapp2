@@ -2,13 +2,13 @@
 
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/post_activity/controller/activity_controller.dart';
-import 'package:Dopamine.fit/post_activity/pages/widgets/select_activity_category_widget.dart';
 import 'package:Dopamine.fit/post_activity/pages/widgets/select_activity_widget.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 import '../../core/constants.dart';
@@ -40,7 +40,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
   final int proofCount = 0;
   TextEditingController textController = TextEditingController();
 
-  final _editformKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
@@ -52,7 +52,8 @@ class _PostActivityPageState extends State<PostActivityPage> {
   @override
   void initState() {
     super.initState();
-    activityController.getCategory();
+    // activityController.getCategory();
+    activityController.getPostId(categoryId: 2);
   }
 
   Future<dynamic> _showProofPickupOptions() {
@@ -160,7 +161,11 @@ class _PostActivityPageState extends State<PostActivityPage> {
         backgroundColor: kwhite,
         actions: [
           Bounceable(
-            onTap: () {},
+            onTap: () {
+              if (_formKey.currentState!.validate()) {
+                activityController.sharePost(feedback: textController.text);
+              }
+            },
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 27),
               decoration: BoxDecoration(
@@ -184,7 +189,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
           ),
         ],
         title: const Text(
-          "Daily Dose",
+          "Activity Post",
           style: TextStyle(
             fontSize: 20,
             color: kblack,
@@ -195,7 +200,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Form(
-          key: _editformKey,
+          key: _formKey,
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -215,7 +220,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                         color: kwhite,
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: activityController.proofsClicked.isNotEmpty
+                      child: activityController.uploadedProofs.isNotEmpty
                           ? SizedBox(
                               height: Get.height / 3,
                               child: Stack(
@@ -404,6 +409,8 @@ class _PostActivityPageState extends State<PostActivityPage> {
                   },
                 ),
                 kheight12,
+                _TotalDurationWidget(activityController: activityController),
+                kheight12,
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -425,12 +432,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                           ),
                           Bounceable(
                             onTap: () {
-                              if (activityController.selectedCategoryId.value ==
-                                  0) {
-                                selectCategorySheet();
-                              } else {
-                                selectActivityWidget([], []);
-                              }
+                              selectActivityWidget([], []);
                             },
                             child: Container(
                               width: 20,
@@ -665,6 +667,11 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                                   .removeAt(index);
 
                                               activityController
+                                                  .deleteIndividualActivity(
+                                                      id: activityController
+                                                              .individualActivityIds[
+                                                          index]);
+                                              activityController
                                                   .update(["activites"]);
                                             },
                                             icon: const Icon(
@@ -685,6 +692,108 @@ class _PostActivityPageState extends State<PostActivityPage> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _TotalDurationWidget extends StatelessWidget {
+  const _TotalDurationWidget({
+    required this.activityController,
+  });
+
+  final ActivityController activityController;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: kwhite,
+      ),
+      child: Column(
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                "Time spent",
+                style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 18,
+                    letterSpacing: -0.4,
+                    fontFamily: poppinsFont),
+              ),
+              Gap(4),
+              Text(
+                "(hrs)",
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                  color: Color(0xffB2B2B0),
+                  letterSpacing: -0.4,
+                  fontFamily: poppinsFont,
+                ),
+              ).paddingOnly(bottom: 2),
+            ],
+          ),
+          kheight16,
+          Row(
+            children: [
+              GestureDetector(
+                onTap: () {
+                  activityController.decreaseTotalTime();
+                },
+                child: Container(
+                  height: 30,
+                  width: 30,
+                  padding: EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: Color(0xffE4F0FF),
+                    shape: BoxShape.circle,
+                  ),
+                  child: SvgPicture.asset(
+                    ActivityAssets.remove_icon,
+                    color: Color(0xff2988F6),
+                  ),
+                ),
+              ),
+              kwidth16,
+              Obx(() {
+                return Text(
+                  "${activityController.activityTotalHour.value}:${activityController.activityTotalMinute.value == 0 ? "00" : activityController.activityTotalMinute.value}",
+                  style: TextStyle(
+                    color: kblack,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
+                );
+              }),
+              kwidth16,
+              GestureDetector(
+                onTap: () {
+                  activityController.increaseTotalTime();
+                },
+                child: Container(
+                  height: 30,
+                  width: 30,
+                  // padding: EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: Color(0xffE4F0FF),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: Icon(
+                      Icons.add,
+                      color: Color(0xff2988F6),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          )
+        ],
       ),
     );
   }

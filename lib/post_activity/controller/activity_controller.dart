@@ -1,8 +1,13 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
+import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/core/api_end_points/activity_end_points.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:video_compress/video_compress.dart';
 
 import '../../utils/api_services.dart';
 import '../models/activity_list_model.dart';
@@ -11,30 +16,171 @@ import '../models/selected_activity_model.dart';
 import '../models/sub_category_model.dart';
 
 class ActivityController extends GetxController {
-  var isVideoSelected = false.obs;
-  var isVideoRecording = false.obs;
-  List<CategoryListModel> categoryList = [];
-  List<CategoryListModel> searchCategoryList = [];
+  var activityHourTime = "00".obs;
   List<ActivityListModel> activityListModel = [];
-  List<ActivityListModel> searchActivityListModel = [];
-  List<SubCatData> subCatModel = [];
+  var activityMinuteTime = 10.obs;
+  var activityTotalHour = "00".obs;
+  var activityTotalMinute = 10.obs;
+  List<CategoryListModel> categoryList = [];
+  int count = 0;
   List<int> filteredSubCatIdList = [];
+  // individual activity
 
-  List<SelectedActivityModel> selectedActivityModelList = [];
+  List<int> individualActivityIds = [];
 
+  var isVideoRecording = false.obs;
+// for camera / video
+  var isVideoSelected = false.obs;
+
+// post id
+
+  var post_id = 0.obs;
+
+  var proofIndex = 0.obs;
+// for uploading files
   List<ProofClicked> proofsClicked = [];
 
 // for tracking sets/reps/time
   var repsCount = 10.obs;
-  var setsCount = 3.obs;
-  var activityHourTime = "00".obs;
-  var trackingType = "".obs;
-  var activityMinuteTime = 10.obs;
-  int count = 0;
 
+  List<ActivityListModel> searchActivityListModel = [];
+  List<CategoryListModel> searchCategoryList = [];
+  List<SelectedActivityModel> selectedActivityModelList = [];
   // selected category id and name
   var selectedCategoryId = 0.obs;
+
   var selectedCategoryName = "".obs;
+  var setsCount = 3.obs;
+  List<SubCatData> subCatModel = [];
+  var trackingType = "".obs;
+  var uploadedProofs = <UploadedProofModel>[].obs;
+  final userController = Get.find<UserController>();
+
+  Future getPostId({required int categoryId}) async {
+    try {
+      final payload = {
+        "api_name": "sharePost",
+        "user_id": userController.user.value.userId,
+        // "category": selectedCategoryId.value,
+        "category": categoryId,
+      };
+
+      log("sharePost" + payload.toString());
+
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: ActivityApiEndPoints.getPostId,
+        params: payload,
+      );
+
+      if (response != null) {
+        final jsonMap = json.decode(response);
+        log("sharePost response \n" + response);
+
+        post_id.value = jsonMap["data"][0]["post_id"];
+        getActivityList(category_id: categoryId);
+        getSubCategoryData(category_id: categoryId);
+        return true;
+      }
+    } catch (e, stackTrace) {
+      log("error in get post id $e", stackTrace: stackTrace);
+    }
+  }
+
+  Future sharePost({
+    required String feedback,
+  }) async {
+    final payload = {
+      "api_name": "sharePost",
+      "user_id": userController.user.value.userId,
+      "post_id": post_id.value,
+      "feedback": feedback,
+      "duration":
+          "${activityTotalHour.value}:${activityTotalMinute.value == 0 ? "00" : activityTotalMinute.value}",
+    };
+
+    print("share post payload " + payload.toString());
+
+    try {
+      var response = await ApiServices().apiPostMethod(
+        apiUrl: ActivityApiEndPoints.sharePost,
+        params: payload,
+      );
+
+      if (response != null) {
+        log("share post response \n $response");
+      }
+    } catch (e, stackTrace) {
+      log("error in share post $e \n", stackTrace: stackTrace);
+    }
+  }
+
+  Future addActivityLog({
+    required int activityId,
+    required int repsCount,
+    required int setsCount,
+    required String selectedTime,
+    required String timeFormat,
+    required String trackingType,
+  }) async {
+    final payload = {
+      "api_name": "sharePost",
+      "user_id": userController.user.value.userId,
+      "workout_stats": 1,
+      "post_id": post_id.value,
+      "activity_id": activityId,
+      "reps": repsCount,
+      "sets": setsCount,
+      "selected_time": selectedTime,
+      "time_format": timeFormat,
+      "tracking_type": trackingType,
+    };
+
+    print("add log paylod " + payload.toString());
+
+    try {
+      var response = await ApiServices().apiPostMethod(
+        apiUrl: ActivityApiEndPoints.addLog,
+        params: payload,
+      );
+
+      if (response != null) {
+        log("add log response \n $response");
+        final jsonMap = json.decode(response);
+        final id = jsonMap["data"][0]["individual_workout_stats_id"];
+        individualActivityIds.add(id);
+      }
+    } catch (e, stackTrace) {
+      log("error in add log $e \n", stackTrace: stackTrace);
+    }
+  }
+
+  Future deleteIndividualActivity({
+    required int id,
+  }) async {
+    final payload = {
+      "api_name": "sharePost",
+      "user_id": userController.user.value.userId,
+      "workout_stats": 1,
+      "post_id": post_id.value,
+      "individual_workout_stats_id": id,
+    };
+
+    print("delete log paylod " + payload.toString());
+
+    try {
+      var response = await ApiServices().apiPostMethod(
+        apiUrl: ActivityApiEndPoints.addLog,
+        params: payload,
+      );
+
+      if (response != null) {
+        log("delete log response \n $response");
+        log(response.toString());
+      }
+    } catch (e, stackTrace) {
+      log("error in delete log $e \n", stackTrace: stackTrace);
+    }
+  }
 
   Future getCategory() async {
     try {
@@ -152,6 +298,8 @@ class ActivityController extends GetxController {
     }
   }
 
+  // for selecting each activity time
+
   increaseActivityTime() {
     if (activityMinuteTime.value != 50 && count < 2) {
       activityMinuteTime.value = activityMinuteTime.value + 10;
@@ -175,6 +323,33 @@ class ActivityController extends GetxController {
       count = count - 1;
       activityHourTime.value = "0${count}";
       activityMinuteTime.value = 50;
+    }
+  }
+
+// selecting total time spend
+  increaseTotalTime() {
+    if (activityTotalMinute.value != 50 && count < 2) {
+      activityTotalMinute.value = activityTotalMinute.value + 10;
+    } else if (count < 2) {
+      count = count + 1;
+      activityTotalHour.value = "0${count}";
+      activityTotalMinute.value = 00;
+    } else {
+      activityTotalMinute.value = 00;
+    }
+  }
+
+  decreaseTotalTime() {
+    if (activityTotalMinute.value != 0 && count >= 0) {
+      if (count == 0 && activityTotalMinute.value == 10) {
+        // not going less that 00:10
+      } else {
+        activityTotalMinute.value = activityTotalMinute.value - 10;
+      }
+    } else if (count != 0) {
+      count = count - 1;
+      activityTotalHour.value = "0${count}";
+      activityTotalMinute.value = 50;
     }
   }
 
@@ -204,14 +379,120 @@ class ActivityController extends GetxController {
       return timeString;
     }
   }
+
+  // compressing files
+
+  Future<XFile> compressImage(String path, String targetPath) async {
+    try {
+      final tmpDir = (await getTemporaryDirectory()).path;
+
+      final target =
+          '$tmpDir/${DateTime.now().millisecondsSinceEpoch}.${path.split(".").last}';
+
+      var result = await FlutterImageCompress.compressAndGetFile(path, target,
+          quality: 88, format: CompressFormat.jpeg
+          // rotate: 180,
+          );
+
+      final fileeee = await getFileSize(result!.path);
+
+      log("file size after compression $fileeee");
+
+      print(path);
+      print(result.path);
+
+      return result;
+    } catch (e) {
+      log("eeee $e");
+    }
+
+    return XFile(path);
+  }
+
+  Future<String> compressVideo({required String path}) async {
+    final beforeCompression = await getFileSize(path);
+
+    log("before compression " + beforeCompression.toString());
+
+    var mediaInfo = await VideoCompress.compressVideo(
+      path,
+      quality: VideoQuality.Res1280x720Quality,
+      deleteOrigin: true,
+      frameRate: 60,
+    );
+
+    log("video compress path ${mediaInfo!.path.toString()}");
+
+    final size = await getFileSize(mediaInfo.path!);
+
+    log("after compression " + size.toString());
+
+    return mediaInfo.path.toString();
+  }
+
+  Future<int> getFileSize(String path) async {
+    File file = File(path);
+    int size = await file.length();
+    return size;
+  }
+
+// upload workout proof
+
+  Future uploadProof({
+    required String path,
+    required int postId,
+    required int index,
+    required String extension,
+    required String type,
+  }) async {
+    var payload = {
+      "api_name": "uploadWorkoutProofs",
+      "user_id": userController.user.value.userId.toString(),
+      "post_id": postId.toString(),
+      "category": "proof",
+      "index": index.toString(),
+      "fileExtension": extension,
+      "proof_type": type,
+    };
+    print("uploadproof" + payload.toString());
+    try {
+      final response = await ApiServices.uploadImage(
+        apiUrl: ActivityApiEndPoints.uploadProof,
+        path: path,
+        payload: payload,
+        isFiles: true,
+      );
+      if (response != null) {
+        log(response.toString());
+        final jsonRes = json.decode(response);
+        final img = jsonRes["data"];
+        print(img.toString());
+        // log("" + uploadedProofImageList.toString());
+
+        uploadedProofs.add(UploadedProofModel(url: img, proofType: extension));
+
+        proofIndex + 1;
+        update(["proof"]);
+      }
+    } catch (e) {
+      log("ERRRR" + e.toString());
+    }
+  }
 }
 
 class ProofClicked {
-  final String path;
-  final String type;
-
   ProofClicked({
     required this.path,
     required this.type,
   });
+
+  final String path;
+  final String type;
+}
+
+class UploadedProofModel {
+  UploadedProofModel({required this.url, required this.proofType});
+
+  final String proofType;
+  final String url;
 }

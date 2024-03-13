@@ -58,6 +58,8 @@ class ActivityAssets {
   static const String set2 = "assets/icons/sets2.svg";
   static const String set3 = "assets/icons/sets3.svg";
   static const String routine_log_icon = "assets/icons/routine_log_icon.svg";
+  static const String camera_switch_icon =
+      "assets/icons/camera-switch-icon.svg";
 
   static const String search_icon = "assets/icons/search-normal.svg";
   static const String remove_icon = "assets/icons/remove_icon.svg";

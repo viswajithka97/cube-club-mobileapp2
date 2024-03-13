@@ -362,6 +362,36 @@
       "languageVersion": "2.12"
     },
     {
+      "name": "flutter_image_compress",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/flutter_image_compress-2.1.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
+      "name": "flutter_image_compress_common",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/flutter_image_compress_common-1.0.4",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
+      "name": "flutter_image_compress_macos",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/flutter_image_compress_macos-1.0.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
+      "name": "flutter_image_compress_platform_interface",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/flutter_image_compress_platform_interface-1.0.4",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
+      "name": "flutter_image_compress_web",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/flutter_image_compress_web-0.1.4",
+      "packageUri": "lib/",
+      "languageVersion": "2.16"
+    },
+    {
       "name": "flutter_lints",
       "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/flutter_lints-3.0.1",
       "packageUri": "lib/",
@@ -986,6 +1016,12 @@
       "languageVersion": "2.14"
     },
     {
+      "name": "video_compress",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/video_compress-3.1.2",
+      "packageUri": "lib/",
+      "languageVersion": "2.16"
+    },
+    {
       "name": "video_player",
       "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/video_player-2.8.3",
       "packageUri": "lib/",
@@ -1100,7 +1136,7 @@
       "languageVersion": "2.18"
     }
   ],
-  "generated": "2024-03-13T09:56:36.388987Z",
+  "generated": "2024-03-13T11:39:29.365706Z",
   "generator": "pub",
   "generatorVersion": "3.3.1"
 }

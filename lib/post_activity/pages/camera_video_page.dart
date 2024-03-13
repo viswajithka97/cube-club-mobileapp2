@@ -12,6 +12,7 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:image/image.dart' as img;
+import 'package:image_cropper/image_cropper.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
 
@@ -157,73 +158,60 @@ class _CameraVideoPageState extends State<CameraVideoPage>
 
         if (path != "") {
           // showInSnackBar('Picture saved to ${file.path}');
-          // final CroppedFile? croppedFile = await ImageCropper().cropImage(
-          //   sourcePath: path,
-          //   aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1),
-          //   aspectRatioPresets: [
-          //     CropAspectRatioPreset.square,
-          //     CropAspectRatioPreset.ratio3x2,
-          //     CropAspectRatioPreset.original,
-          //     CropAspectRatioPreset.ratio4x3,
-          //     CropAspectRatioPreset.ratio16x9
-          //   ],
-          //   uiSettings: [
-          //     AndroidUiSettings(
-          //         toolbarTitle: 'Crop',
-          //         toolbarColor: Colors.deepOrange,
-          //         toolbarWidgetColor: Colors.white,
-          //         initAspectRatio: CropAspectRatioPreset.square,
-          //         lockAspectRatio: false),
-          //     IOSUiSettings(
-          //       title: 'Crop',
-          //       cancelButtonTitle: "Delete",
-          //       rotateClockwiseButtonHidden: false,
-          //     ),
-          //   ],
-          // );
-          // log("crop_image${croppedFile!.path}");
-          // final Directory extDir = await getTemporaryDirectory();
-          // final testDir = await Directory(
-          //   '${extDir.path}/dopamine/camera',
-          // ).create(recursive: true);
+          final CroppedFile? croppedFile = await ImageCropper().cropImage(
+            sourcePath: path,
+            aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1),
+            aspectRatioPresets: [
+              CropAspectRatioPreset.square,
+              CropAspectRatioPreset.ratio3x2,
+              CropAspectRatioPreset.original,
+              CropAspectRatioPreset.ratio4x3,
+              CropAspectRatioPreset.ratio16x9
+            ],
+            uiSettings: [
+              AndroidUiSettings(
+                  toolbarTitle: 'Crop',
+                  toolbarColor: Colors.deepOrange,
+                  toolbarWidgetColor: Colors.white,
+                  initAspectRatio: CropAspectRatioPreset.square,
+                  lockAspectRatio: false),
+              IOSUiSettings(
+                title: 'Crop',
+                cancelButtonTitle: "Delete",
+                rotateClockwiseButtonHidden: false,
+              ),
+            ],
+          );
+          log("crop_image${croppedFile!.path}");
+          final Directory extDir = await getTemporaryDirectory();
+          final testDir = await Directory(
+            '${extDir.path}/dopamine/camera',
+          ).create(recursive: true);
 
-          // final String newPath =
-          //     '${testDir.path}/${ActivityController.individualWorkOutId.value}/${DateTime.now().millisecondsSinceEpoch}.jpg';
+          final String newPath =
+              '${testDir.path}/${activityController.post_id.value}/${DateTime.now().millisecondsSinceEpoch}.jpg';
 
-          // final size = await ActivityController.getFileSize(croppedFile.path);
-          // log("file size before compression $size");
-          // final file = await ActivityController.compressImage(
-          //   croppedFile.path,
-          //   newPath,
-          // );
+          final size = await activityController.getFileSize(croppedFile.path);
+          log("file size before compression $size");
+          final file = await activityController.compressImage(
+            croppedFile.path,
+            newPath,
+          );
 
-          // log(file.path);
+          log(file.path);
 
-          // ActivityController.proofsClicked
-          //     .add(ProofClicked(path: file.path, type: "image"));
-          // ActivityController.update(["proofs"]);
-          // await ActivityController.uploadWorkOutproof(
-          //     path: file.path,
-          //     workoutId: ActivityController.individualWorkOutId.value,
-          //     index: ActivityController.proofIndex.value,
-          //     activityId: ActivityController.selectedActivityModelList.isNotEmpty
-          //         ? ActivityController
-          //             .selectedActivityModelList[
-          //                 ActivityController.activityCount]
-          //             .activityId
-          //         : 0,
-          //     extension: path.split(".").last,
-          //     type: "image");
-          // print("Isssss${widget.isFromActivityDose}");
-          // if (widget.isFromActivityDose == true) {
-          //   ActivityController.getCompletedWorkOutProof(
-          //       workOutId: ActivityController.individualWorkOutId.value);
-
-          //   ActivityController.getOngoingWorkoutStats(
-          //       workOutId: ActivityController.individualWorkOutId.value);
-
-          //   ActivityController.update();
-          // }
+          activityController.proofsClicked
+              .add(ProofClicked(path: file.path, type: "image"));
+          activityController.update(["proofs"]);
+          await activityController.uploadProof(
+            path: file.path,
+            postId: activityController.post_id.value,
+            index: activityController.proofIndex.value,
+            extension: path.split(".").last,
+            type: "image",
+          );
+          print("Isssss${widget.isFromActivityDose}");
+          activityController.update(["proofs"]);
         }
       }
     });
@@ -352,23 +340,18 @@ class _CameraVideoPageState extends State<CameraVideoPage>
         setState(() {});
       }
       if (file != null) {
-        // final compressedPath =
-        //     await ActivityController.compressVideo(path: file.path);
-        // ActivityController.proofsClicked
-        //     .add(ProofClicked(path: compressedPath, type: "video"));
-        // ActivityController.update(["proofs"]);
-        // await ActivityController.uploadWorkOutproof(
-        //   path: compressedPath,
-        //   workoutId: ActivityController.individualWorkOutId.value,
-        //   index: ActivityController.proofIndex.value,
-        //   activityId: ActivityController.selectedActivityModelList.isNotEmpty
-        //       ? ActivityController
-        //           .selectedActivityModelList[ActivityController.activityCount]
-        //           .activityId
-        //       : 0,
-        //   type: "video",
-        //   extension: file.path.split(".").last,
-        // );
+        final compressedPath =
+            await activityController.compressVideo(path: file.path);
+        activityController.proofsClicked
+            .add(ProofClicked(path: compressedPath, type: "video"));
+        activityController.update(["proofs"]);
+        await activityController.uploadProof(
+          path: compressedPath,
+          postId: activityController.post_id.value,
+          index: activityController.proofIndex.value,
+          type: "video",
+          extension: file.path.split(".").last,
+        );
 
         videoFile = file;
       }
@@ -645,48 +628,6 @@ class _CameraVideoPageState extends State<CameraVideoPage>
     await controller!.setZoomLevel(_currentScale);
   }
 
-  /// Display the thumbnail of the captured image or video.
-  Widget _thumbnailWidget() {
-    final VideoPlayerController? localVideoController = videoController;
-
-    return Expanded(
-      child: Align(
-        alignment: Alignment.centerRight,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            if (localVideoController == null && imageFile == null)
-              Container()
-            else
-              SizedBox(
-                width: 64.0,
-                height: 64.0,
-                child: (localVideoController == null)
-                    ? (
-                        // The captured image on the web contains a network-accessible URL
-                        // pointing to a location within the browser. It may be displayed
-                        // either with Image.network or Image.memory after loading the image
-                        // bytes to memory.
-                        kIsWeb
-                            ? Image.network(imageFile!.path)
-                            : Image.file(File(imageFile!.path)))
-                    : Container(
-                        decoration: BoxDecoration(
-                            border: Border.all(color: Colors.pink)),
-                        child: Center(
-                          child: AspectRatio(
-                              aspectRatio:
-                                  localVideoController.value.aspectRatio,
-                              child: VideoPlayer(localVideoController)),
-                        ),
-                      ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
   /// Display the control bar with buttons to take pictures and record videos.
   Widget _captureControlRowWidget() {
     final CameraController? cameraController = controller;
@@ -694,119 +635,121 @@ class _CameraVideoPageState extends State<CameraVideoPage>
     return Obx(() {
       return Column(
         children: [
-          // ActivityController.isVideoSelected.value == false
-          //     ? Padding(
-          //         padding: const EdgeInsets.symmetric(horizontal: 16),
-          //         child: Row(
-          //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //           children: [
-          //             GestureDetector(
-          //               onTap: () {
-          //                 _switchCamera(cameraController);
-          //               },
-          //               child: Container(
-          //                 height: 50,
-          //                 width: 50,
-          //                 padding: const EdgeInsets.all(6),
-          //                 decoration: BoxDecoration(
-          //                     color: kwhite.withOpacity(0.2),
-          //                     // borderRadius: kradius8,
-          //                     shape: BoxShape.circle),
-          //                 child:
-          //                     SvgPicture.asset("images/camera-switch-icon.svg"),
-          //               ),
-          //             ),
-          //             Container(
-          //               height: 75,
-          //               width: 75,
-          //               padding: const EdgeInsets.all(8),
-          //               decoration: BoxDecoration(
-          //                   color: kwhite.withOpacity(0.2),
-          //                   shape: BoxShape.circle),
-          //               child: Bounceable(
-          //                 onTap: cameraController != null &&
-          //                         cameraController.value.isInitialized &&
-          //                         !cameraController.value.isRecordingVideo
-          //                     ? onTakePictureButtonPressed
-          //                     : null,
-          //                 child: Container(
-          //                   decoration: BoxDecoration(
-          //                     color: kwhite,
-          //                     shape: BoxShape.circle,
-          //                     border: Border.all(color: kwhite, width: 2),
-          //                   ),
-          //                 ),
-          //               ),
-          //             ),
-          //             const SizedBox(
-          //               height: 50,
-          //               width: 50,
-          //             )
-          //           ],
-          //         ),
-          //       )
-          //     :
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    _switchCamera(cameraController);
-                  },
-                  child: Container(
-                    height: 50,
-                    width: 50,
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                        color: kwhite.withOpacity(0.2),
-                        // borderRadius: kradius8,
-                        shape: BoxShape.circle),
-                    child: SvgPicture.asset("images/camera-switch-icon.svg"),
-                  ),
-                ),
-                Container(
-                  height: 70,
-                  width: 70,
-                  padding: EdgeInsets.all(
-                      cameraController!.value.isRecordingVideo ? 8 : 20),
-                  decoration: BoxDecoration(
-                      color: cameraController.value.isRecordingVideo == false
-                          ? kwhite
-                          : Colors.red.withOpacity(0.2),
-                      shape: BoxShape.circle),
-                  child: Bounceable(
-                    onTap: () {
-                      // if (cameraController.value.isRecordingVideo ==
-                      //     false) {
-                      if (cameraController.value.isInitialized &&
-                          !cameraController.value.isRecordingVideo) {
-                        onVideoRecordButtonPressed();
-                      } else if (cameraController.value.isInitialized &&
-                          cameraController.value.isRecordingVideo == true) {
-                        log("pressed stop");
-                        onStopButtonPressed();
-                        // }
-                      }
-                      setState(() {});
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.red,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: kwhite, width: 2),
+          activityController.isVideoSelected.value == false
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          _switchCamera(cameraController);
+                        },
+                        child: Container(
+                          height: 50,
+                          width: 50,
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                              color: kwhite.withOpacity(0.2),
+                              // borderRadius: kradius8,
+                              shape: BoxShape.circle),
+                          child: SvgPicture.asset(
+                              ActivityAssets.camera_switch_icon),
+                        ),
                       ),
-                    ),
+                      Container(
+                        height: 75,
+                        width: 75,
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                            color: kwhite.withOpacity(0.2),
+                            shape: BoxShape.circle),
+                        child: Bounceable(
+                          onTap: cameraController != null &&
+                                  cameraController.value.isInitialized &&
+                                  !cameraController.value.isRecordingVideo
+                              ? onTakePictureButtonPressed
+                              : null,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: kwhite,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: kwhite, width: 2),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 50,
+                        width: 50,
+                      )
+                    ],
+                  ),
+                )
+              : Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          _switchCamera(cameraController);
+                        },
+                        child: Container(
+                          height: 50,
+                          width: 50,
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                              color: kwhite.withOpacity(0.2),
+                              // borderRadius: kradius8,
+                              shape: BoxShape.circle),
+                          child: SvgPicture.asset(
+                              ActivityAssets.camera_switch_icon),
+                        ),
+                      ),
+                      Container(
+                        height: 70,
+                        width: 70,
+                        padding: EdgeInsets.all(
+                            cameraController!.value.isRecordingVideo ? 8 : 20),
+                        decoration: BoxDecoration(
+                            color:
+                                cameraController.value.isRecordingVideo == false
+                                    ? kwhite
+                                    : Colors.red.withOpacity(0.2),
+                            shape: BoxShape.circle),
+                        child: Bounceable(
+                          onTap: () {
+                            // if (cameraController.value.isRecordingVideo ==
+                            //     false) {
+                            if (cameraController.value.isInitialized &&
+                                !cameraController.value.isRecordingVideo) {
+                              onVideoRecordButtonPressed();
+                            } else if (cameraController.value.isInitialized &&
+                                cameraController.value.isRecordingVideo ==
+                                    true) {
+                              log("pressed stop");
+                              onStopButtonPressed();
+                              // }
+                            }
+                            setState(() {});
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Colors.red,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: kwhite, width: 2),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 50,
+                        width: 50,
+                      )
+                    ],
                   ),
                 ),
-                const SizedBox(
-                  height: 50,
-                  width: 50,
-                )
-              ],
-            ),
-          ),
         ],
       );
     });

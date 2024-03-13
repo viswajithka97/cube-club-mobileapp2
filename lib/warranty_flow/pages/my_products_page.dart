@@ -9,7 +9,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import '../../core/constants.dart';
-import '../../utils/bottom_sheet.dart';
 import '../controller/cube_warranty_controller.dart';
 import '../model/my_products_model.dart';
 import 'product_detailed_view.dart';
@@ -349,108 +348,6 @@ class _MyProductsPageState extends State<MyProductsPage> {
                   ),
                 )
               : SizedBox()
-        ],
-      ),
-    );
-  }
-
-  void _uploadWidget({
-    required String skuCode,
-    required int productId,
-    required String ean_code,
-  }) {
-    showFloatingModalBottomSheet(
-      context: Get.context!,
-      builder: (context) => Container(
-        height: 180,
-        padding: EdgeInsets.symmetric(
-          horizontal: 26,
-          vertical: 15,
-        ),
-        decoration: BoxDecoration(
-          color: kwhite,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        alignment: Alignment.center,
-        child: GridView(
-          shrinkWrap: true,
-          gridDelegate:
-              SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3),
-          children: [
-            _uploadOptionsWidget(
-              image: UploadAssets.gallery_icon,
-              ontap: () {
-                productController.getFile(
-                    filetype: "images",
-                    skuCode: skuCode,
-                    eanCode: ean_code,
-                    productId: productId);
-                productController.update();
-
-                Get.back();
-              },
-              text: 'Gallery',
-            ),
-            _uploadOptionsWidget(
-              image: UploadAssets.filesIcon,
-              ontap: () {
-                productController.getFile(
-                    filetype: "pdf",
-                    skuCode: skuCode,
-                    eanCode: ean_code,
-                    productId: productId);
-                productController.update();
-
-                Get.back();
-              },
-              text: 'Files',
-            ),
-            _uploadOptionsWidget(
-              image: UploadAssets.cameraIcon,
-              ontap: () {
-                productController.getFile(
-                    filetype: "camera",
-                    skuCode: skuCode,
-                    eanCode: ean_code,
-                    productId: productId);
-                productController.update();
-
-                Get.back();
-              },
-              text: 'Scan',
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  GestureDetector _uploadOptionsWidget({
-    required String image,
-    required String text,
-    required VoidCallback ontap,
-  }) {
-    return GestureDetector(
-      onTap: ontap,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            padding: EdgeInsets.all(17),
-            decoration: BoxDecoration(
-              color: primaryBGG,
-              shape: BoxShape.circle,
-            ),
-            child: SvgPicture.asset(image, height: 30),
-          ),
-          kheight5,
-          Text(
-            text,
-            style: TextStyle(
-              fontWeight: FontWeight.w500,
-              fontSize: 12,
-            ),
-          )
         ],
       ),
     );

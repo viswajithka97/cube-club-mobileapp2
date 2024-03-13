@@ -1,3 +1,7 @@
 class ActivityApiEndPoints {
   static const getActivitesList = "/api/v1/circle/getActivityList";
+  static const uploadProof = "/api/v1/upload/uploadWorkoutProofs";
+  static const getPostId = "/api/v1/circle/sharePost";
+  static const addLog = "/api/v1/circle/sharePost";
+  static const sharePost = "/api/v1/circle/sharePost";
 }

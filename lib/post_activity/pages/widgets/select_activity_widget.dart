@@ -1,12 +1,8 @@
-import 'dart:convert';
-import 'dart:developer';
-
 import 'package:Dopamine.fit/post_activity/controller/activity_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 import '../../../core/asset_images.dart';
 import '../../../core/constants.dart';
@@ -107,54 +103,57 @@ Future<dynamic> selectActivityWidget(
               itemCount: activityController.subCatModel.length,
               itemBuilder: (context, index) {
                 final model = activityController.subCatModel[index];
-                return GetBuilder<ActivityController>(builder: (controller) {
-                  return Bounceable(
-                    onTap: () {
-                      print("object" + model.subCatId.toString());
-                      if (activityController.filteredSubCatIdList
-                          .contains(model.subCatId)) {
-                        print("true");
-                        activityController.filteredSubCatIdList
-                            .remove(model.subCatId);
-                        activityController.getActivityList(
-                            // category_id:
-                            //     activityController.selectedCategoryId.value,
+                return GetBuilder<ActivityController>(
+                    id: "activities",
+                    builder: (controller) {
+                      return Bounceable(
+                        onTap: () {
+                          print("object" + model.subCatId.toString());
+                          if (activityController.filteredSubCatIdList
+                              .contains(model.subCatId)) {
+                            print("true");
+                            activityController.filteredSubCatIdList
+                                .remove(model.subCatId);
+                            activityController.getActivityList(
+                                // category_id:
+                                //     activityController.selectedCategoryId.value,
+                                );
+                            activityController.update();
+                          } else {
+                            print("false");
+                            activityController.filteredSubCatIdList
+                                .add(model.subCatId);
+                            activityController.filterActivityList(
+                              category_id:
+                                  activityController.selectedCategoryId.value,
                             );
-                        activityController.update();
-                      } else {
-                        print("false");
-                        activityController.filteredSubCatIdList
-                            .add(model.subCatId);
-                        activityController.filterActivityList(
-                          category_id:
-                              activityController.selectedCategoryId.value,
-                        );
-                        activityController.update();
-                      }
-                    },
-                    child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: activityController.filteredSubCatIdList
-                                .contains(model.subCatId)
-                            ? primaryColor
-                            : Color(0xffCACACA),
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      child: Text(
-                        model.subCatName,
-                        style: TextStyle(
-                          color: activityController.filteredSubCatIdList
-                                  .contains(model.subCatId)
-                              ? kwhite
-                              : primaryBGBlack,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
+                            activityController.update();
+                          }
+                        },
+                        child: Container(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: activityController.filteredSubCatIdList
+                                    .contains(model.subCatId)
+                                ? primaryColor
+                                : Color(0xffCACACA),
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          child: Text(
+                            model.subCatName,
+                            style: TextStyle(
+                              color: activityController.filteredSubCatIdList
+                                      .contains(model.subCatId)
+                                  ? kwhite
+                                  : primaryBGBlack,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                  );
-                });
+                      );
+                    });
               },
             ),
           ),
@@ -276,19 +275,6 @@ Future<dynamic> selectActivityWidget(
               child: PrimaryButton(
                   title: "Add",
                   onTap: () async {
-                    if (isFromLogPage == true) {
-                      log("isFromLogPage");
-                      final storage = GetStorage();
-                      final jsonString = jsonEncode(
-                        activityController.selectedActivityModelList
-                            .map((model) => model.toJson())
-                            .toList(),
-                      );
-                      await storage.write(
-                          "selectedActivityModelList", jsonString);
-
-                      log("added workout data to storage");
-                    }
                     // activityController.lastWorkoutIndex.value =
                     //     activityController.selectedActivityModelList.length - 1;
                     // activityController.activityType.value = "";
