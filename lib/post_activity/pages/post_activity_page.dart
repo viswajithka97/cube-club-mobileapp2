@@ -663,6 +663,9 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                               activityController
                                                   .selectedActivityModelList
                                                   .removeAt(index);
+
+                                              activityController
+                                                  .update(["activites"]);
                                             },
                                             icon: const Icon(
                                               Icons.close,
