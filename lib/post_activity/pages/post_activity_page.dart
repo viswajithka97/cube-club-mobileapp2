@@ -2,10 +2,12 @@
 
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/post_activity/controller/activity_controller.dart';
+import 'package:Dopamine.fit/post_activity/pages/widgets/select_activity_category_widget.dart';
 import 'package:Dopamine.fit/post_activity/pages/widgets/select_activity_widget.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
@@ -52,8 +54,11 @@ class _PostActivityPageState extends State<PostActivityPage> {
   @override
   void initState() {
     super.initState();
-    // activityController.getCategory();
-    activityController.getPostId(categoryName: "Strength", categoryId: 1);
+    activityController.getCategory();
+
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      selectCategorySheet();
+    });
   }
 
   Future<dynamic> _showProofPickupOptions() {
@@ -225,6 +230,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           activityController.uploadedProofs.isNotEmpty
                               ? SizedBox(
@@ -233,7 +239,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                     children: [
                                       PageView.builder(
                                         itemCount: activityController
-                                            .proofsClicked.length,
+                                            .uploadedProofs.length,
                                         onPageChanged: (value) {
                                           // workoutController.proofIndex.value =
                                           //     value;
@@ -242,10 +248,10 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                         scrollDirection: Axis.horizontal,
                                         itemBuilder: (context, index) {
                                           final model = activityController
-                                              .proofsClicked[index];
-                                          return model.type == "video"
+                                              .uploadedProofs[index];
+                                          return model.proofType == "video"
                                               ? VideoPreviewWidget(
-                                                  videoUrl: model.path,
+                                                  videoUrl: model.url,
                                                   isPortrait: true,
                                                 )
                                               : CachedNetworkImage(
@@ -258,7 +264,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                                   errorWidget: (context, url,
                                                           error) =>
                                                       const Icon(Icons.error),
-                                                  imageUrl: model.path,
+                                                  imageUrl: model.url,
                                                   imageBuilder:
                                                       (context, imageProvider) {
                                                     return Container(
@@ -268,7 +274,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                                           image:
                                                               DecorationImage(
                                                             image: NetworkImage(
-                                                              model.path,
+                                                              model.url,
                                                             ),
                                                             fit: BoxFit.cover,
                                                           ),
@@ -403,6 +409,38 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                     kheight12,
                                   ],
                                 ),
+                          Obx(() => GestureDetector(
+                                onTap: () {
+                                  // selectCategorySheet(is_selected: true);
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(horizontal: 12),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(35),
+                                    color: Color(0xffE4F0FF),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        activityController
+                                            .selectedCategoryName.value,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 12,
+                                          letterSpacing: -0.2,
+                                          color: primaryBlue,
+                                        ),
+                                      ),
+                                      kwidth4,
+                                      Icon(
+                                        Icons.keyboard_arrow_down_outlined,
+                                        color: primaryBlue,
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              )),
                           Container(
                             color: kwhite,
                             child: NewInputBoxWdiget(
@@ -427,283 +465,283 @@ class _PostActivityPageState extends State<PostActivityPage> {
                 kheight12,
                 _TotalDurationWidget(activityController: activityController),
                 kheight12,
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: kwhite,
-                  ),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Text(
-                            "• Routine Plan Log",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          Bounceable(
-                            onTap: () {
-                              selectActivityWidget([], []);
-                            },
-                            child: Container(
-                              width: 20,
-                              height: 20,
+                GetBuilder<ActivityController>(
+                    id: "activities",
+                    builder: (controller) {
+                      return controller.activityListModel.isEmpty
+                          ? SizedBox()
+                          : Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 16),
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(6),
-                                color: const Color(0xff1114040f),
+                                borderRadius: BorderRadius.circular(8),
+                                color: kwhite,
                               ),
-                              alignment: Alignment.center,
-                              child: const Icon(Icons.add, size: 19),
-                            ),
-                          )
-                        ],
-                      ),
-                      kheight16,
-                      GetBuilder<ActivityController>(
-                        id: "activities",
-                        builder: (controller) {
-                          return controller.selectedActivityModelList.isEmpty
-                              ? SizedBox()
-                              : ListView.separated(
-                                  padding: EdgeInsets.zero,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  separatorBuilder: (context, index) =>
-                                      kheight8,
-                                  shrinkWrap: true,
-                                  itemCount: controller
-                                      .selectedActivityModelList.length,
-                                  itemBuilder: (context, index) {
-                                    final model = activityController
-                                        .selectedActivityModelList[index];
-                                    return Container(
-                                      decoration: BoxDecoration(
-                                        color: kwhite,
-                                        borderRadius: kradius8,
+                              child: Column(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      const Text(
+                                        "• Routine Plan Log",
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w600,
+                                        ),
                                       ),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Container(
-                                                height: 36,
-                                                width: 36,
-                                                padding: EdgeInsets.all(6),
-                                                decoration: BoxDecoration(
-                                                  color: Color(0xffF1F1F0),
-                                                  borderRadius: kradius4,
-                                                ),
-                                                child: SvgPicture.asset(
-                                                  ActivityAssets
-                                                      .routine_log_icon,
-                                                ),
-                                              ),
-                                              kwidth16,
-                                              Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  SizedBox(
-                                                    width: Get.width / 1.9,
-                                                    child: Text(
-                                                      model.activityName,
-                                                      style: TextStyle(
-                                                        color:
-                                                            Color(0xFF1A1F26),
-                                                        fontSize: 14,
-                                                        fontFamily: poppinsFont,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        letterSpacing: -0.24,
-                                                      ),
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                    ),
-                                                  ),
-                                                  kheight4,
-                                                  model.trackingType == "Time"
-                                                      ? Row(
-                                                          children: [
-                                                            Text(
-                                                              model.timeFormat ==
-                                                                      "Hr"
-                                                                  ? "Hour"
-                                                                  : 'Minutes',
-                                                              style:
-                                                                  const TextStyle(
-                                                                color: Color(
-                                                                    0x7F1A1F26),
-                                                                fontSize: 12,
-                                                                fontFamily:
-                                                                    poppinsFont,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                letterSpacing:
-                                                                    -0.21,
-                                                              ),
-                                                            ),
-                                                            Text(
-                                                              activityController
-                                                                  .returnTime(
-                                                                model
-                                                                    .selectedTime
-                                                                    .toString(),
-                                                              ),
-                                                              style:
-                                                                  const TextStyle(
-                                                                color: Color(
-                                                                    0x7F1A1F26),
-                                                                fontSize: 12,
-                                                                fontFamily:
-                                                                    poppinsFont,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                letterSpacing:
-                                                                    -0.21,
-                                                              ),
-                                                            )
-                                                          ],
-                                                        )
-
-                                                      //     Text(
-                                                      //       model.mealCount
-                                                      //           .toString(),
-                                                      //       style: const TextStyle(
-                                                      //         color:
-                                                      //             Color(0x7F1A1F26),
-                                                      //         fontSize: 14,
-                                                      //         fontFamily: 'Outfit',
-                                                      //         fontWeight:
-                                                      //             FontWeight.w500,
-                                                      //         letterSpacing: -0.21,
-                                                      //       ),
-                                                      //     )
-                                                      //   ],
-                                                      // )
-                                                      : Row(
-                                                          children: [
-                                                            Row(
-                                                              children: [
-                                                                Text(
-                                                                  model.sets
-                                                                      .toString(),
-                                                                  style:
-                                                                      TextStyle(
-                                                                    color: Color(
-                                                                        0x7F1A1F26),
-                                                                    fontSize:
-                                                                        12,
-                                                                    fontFamily:
-                                                                        poppinsFont,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w500,
-                                                                    letterSpacing:
-                                                                        -0.21,
-                                                                  ),
-                                                                ),
-                                                                Text(
-                                                                  ' Sets',
-                                                                  style:
-                                                                      TextStyle(
-                                                                    color: Color(
-                                                                        0x7F1A1F26),
-                                                                    fontSize:
-                                                                        12,
-                                                                    fontFamily:
-                                                                        poppinsFont,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w500,
-                                                                    letterSpacing:
-                                                                        -0.21,
-                                                                  ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                            kwidth10,
-                                                            Row(
-                                                              children: [
-                                                                Text(
-                                                                  model.reps
-                                                                      .toString(),
-                                                                  style:
-                                                                      TextStyle(
-                                                                    color: Color(
-                                                                        0x7F1A1F26),
-                                                                    fontSize:
-                                                                        12,
-                                                                    fontFamily:
-                                                                        poppinsFont,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w500,
-                                                                    letterSpacing:
-                                                                        -0.21,
-                                                                  ),
-                                                                ),
-                                                                Text(
-                                                                  ' Reps',
-                                                                  style:
-                                                                      TextStyle(
-                                                                    color: Color(
-                                                                        0x7F1A1F26),
-                                                                    fontSize:
-                                                                        12,
-                                                                    fontFamily:
-                                                                        poppinsFont,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w500,
-                                                                    letterSpacing:
-                                                                        -0.21,
-                                                                  ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ],
-                                                        )
-                                                ],
-                                              )
-                                            ],
+                                      Bounceable(
+                                        onTap: () {
+                                          selectActivityWidget([], []);
+                                        },
+                                        child: Container(
+                                          width: 20,
+                                          height: 20,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(6),
+                                            color: const Color(0xff1114040f),
                                           ),
-                                          IconButton(
-                                            onPressed: () {
-                                              // remove activity
-                                              activityController
+                                          alignment: Alignment.center,
+                                          child:
+                                              const Icon(Icons.add, size: 19),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                  kheight16,
+                                  GetBuilder<ActivityController>(
+                                    id: "activities",
+                                    builder: (controller) {
+                                      return controller
+                                              .selectedActivityModelList.isEmpty
+                                          ? SizedBox()
+                                          : ListView.separated(
+                                              padding: EdgeInsets.zero,
+                                              physics:
+                                                  const NeverScrollableScrollPhysics(),
+                                              separatorBuilder:
+                                                  (context, index) => kheight8,
+                                              shrinkWrap: true,
+                                              itemCount: controller
                                                   .selectedActivityModelList
-                                                  .removeAt(index);
+                                                  .length,
+                                              itemBuilder: (context, index) {
+                                                final model = activityController
+                                                        .selectedActivityModelList[
+                                                    index];
+                                                return Container(
+                                                  decoration: BoxDecoration(
+                                                    color: kwhite,
+                                                    borderRadius: kradius8,
+                                                  ),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Row(
+                                                        children: [
+                                                          Container(
+                                                            height: 36,
+                                                            width: 36,
+                                                            padding:
+                                                                EdgeInsets.all(
+                                                                    6),
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              color: Color(
+                                                                  0xffF1F1F0),
+                                                              borderRadius:
+                                                                  kradius4,
+                                                            ),
+                                                            child: SvgPicture
+                                                                .asset(
+                                                              ActivityAssets
+                                                                  .routine_log_icon,
+                                                            ),
+                                                          ),
+                                                          kwidth16,
+                                                          Column(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .start,
+                                                            children: [
+                                                              SizedBox(
+                                                                width:
+                                                                    Get.width /
+                                                                        1.9,
+                                                                child: Text(
+                                                                  model
+                                                                      .activityName,
+                                                                  style:
+                                                                      TextStyle(
+                                                                    color: Color(
+                                                                        0xFF1A1F26),
+                                                                    fontSize:
+                                                                        14,
+                                                                    fontFamily:
+                                                                        poppinsFont,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                    letterSpacing:
+                                                                        -0.24,
+                                                                  ),
+                                                                  overflow:
+                                                                      TextOverflow
+                                                                          .ellipsis,
+                                                                ),
+                                                              ),
+                                                              kheight4,
+                                                              model.trackingType ==
+                                                                      "Time"
+                                                                  ? Row(
+                                                                      children: [
+                                                                        Text(
+                                                                          model.timeFormat == "Hr"
+                                                                              ? "Hour"
+                                                                              : 'Minutes',
+                                                                          style:
+                                                                              const TextStyle(
+                                                                            color:
+                                                                                Color(0x7F1A1F26),
+                                                                            fontSize:
+                                                                                12,
+                                                                            fontFamily:
+                                                                                poppinsFont,
+                                                                            fontWeight:
+                                                                                FontWeight.w500,
+                                                                            letterSpacing:
+                                                                                -0.21,
+                                                                          ),
+                                                                        ),
+                                                                        Text(
+                                                                          activityController
+                                                                              .returnTime(
+                                                                            model.selectedTime.toString(),
+                                                                          ),
+                                                                          style:
+                                                                              const TextStyle(
+                                                                            color:
+                                                                                Color(0x7F1A1F26),
+                                                                            fontSize:
+                                                                                12,
+                                                                            fontFamily:
+                                                                                poppinsFont,
+                                                                            fontWeight:
+                                                                                FontWeight.w500,
+                                                                            letterSpacing:
+                                                                                -0.21,
+                                                                          ),
+                                                                        )
+                                                                      ],
+                                                                    )
 
-                                              activityController
-                                                  .deleteIndividualActivity(
-                                                      id: activityController
-                                                              .individualActivityIds[
-                                                          index]);
-                                              activityController
-                                                  .update(["activites"]);
-                                            },
-                                            icon: const Icon(
-                                              Icons.close,
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                );
-                        },
-                      ),
-                    ],
-                  ),
-                ),
+                                                                  //     Text(
+                                                                  //       model.mealCount
+                                                                  //           .toString(),
+                                                                  //       style: const TextStyle(
+                                                                  //         color:
+                                                                  //             Color(0x7F1A1F26),
+                                                                  //         fontSize: 14,
+                                                                  //         fontFamily: 'Outfit',
+                                                                  //         fontWeight:
+                                                                  //             FontWeight.w500,
+                                                                  //         letterSpacing: -0.21,
+                                                                  //       ),
+                                                                  //     )
+                                                                  //   ],
+                                                                  // )
+                                                                  : Row(
+                                                                      children: [
+                                                                        Row(
+                                                                          children: [
+                                                                            Text(
+                                                                              model.sets.toString(),
+                                                                              style: TextStyle(
+                                                                                color: Color(0x7F1A1F26),
+                                                                                fontSize: 12,
+                                                                                fontFamily: poppinsFont,
+                                                                                fontWeight: FontWeight.w500,
+                                                                                letterSpacing: -0.21,
+                                                                              ),
+                                                                            ),
+                                                                            Text(
+                                                                              ' Sets',
+                                                                              style: TextStyle(
+                                                                                color: Color(0x7F1A1F26),
+                                                                                fontSize: 12,
+                                                                                fontFamily: poppinsFont,
+                                                                                fontWeight: FontWeight.w500,
+                                                                                letterSpacing: -0.21,
+                                                                              ),
+                                                                            ),
+                                                                          ],
+                                                                        ),
+                                                                        kwidth10,
+                                                                        Row(
+                                                                          children: [
+                                                                            Text(
+                                                                              model.reps.toString(),
+                                                                              style: TextStyle(
+                                                                                color: Color(0x7F1A1F26),
+                                                                                fontSize: 12,
+                                                                                fontFamily: poppinsFont,
+                                                                                fontWeight: FontWeight.w500,
+                                                                                letterSpacing: -0.21,
+                                                                              ),
+                                                                            ),
+                                                                            Text(
+                                                                              ' Reps',
+                                                                              style: TextStyle(
+                                                                                color: Color(0x7F1A1F26),
+                                                                                fontSize: 12,
+                                                                                fontFamily: poppinsFont,
+                                                                                fontWeight: FontWeight.w500,
+                                                                                letterSpacing: -0.21,
+                                                                              ),
+                                                                            ),
+                                                                          ],
+                                                                        ),
+                                                                      ],
+                                                                    )
+                                                            ],
+                                                          )
+                                                        ],
+                                                      ),
+                                                      IconButton(
+                                                        onPressed: () {
+                                                          // remove activity
+                                                          activityController
+                                                              .selectedActivityModelList
+                                                              .removeAt(index);
+
+                                                          activityController
+                                                              .deleteIndividualActivity(
+                                                                  id: activityController
+                                                                          .individualActivityIds[
+                                                                      index]);
+                                                          activityController
+                                                              .update([
+                                                            "activites"
+                                                          ]);
+                                                        },
+                                                        icon: const Icon(
+                                                          Icons.close,
+                                                        ),
+                                                      )
+                                                    ],
+                                                  ),
+                                                );
+                                              },
+                                            );
+                                    },
+                                  ),
+                                ],
+                              ),
+                            );
+                    }),
               ],
             ),
           ),

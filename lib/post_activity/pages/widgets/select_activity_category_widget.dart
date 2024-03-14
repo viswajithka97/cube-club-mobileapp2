@@ -6,9 +6,12 @@ import 'package:get/get.dart';
 import '../../../core/constants.dart';
 import '../../controller/activity_controller.dart';
 
-Future<dynamic> selectCategorySheet() {
+Future<dynamic> selectCategorySheet({bool is_selected = false}) {
+  final activityController = Get.find<ActivityController>();
   return Get.bottomSheet(
     isScrollControlled: true,
+    enableDrag: is_selected,
+    isDismissible: is_selected,
     Container(
       decoration: BoxDecoration(
         color: Color(0xFFF7F7F7),
@@ -17,7 +20,7 @@ Future<dynamic> selectCategorySheet() {
           topRight: Radius.circular(20),
         ),
       ),
-      height: Get.height / 1.15,
+      height: Get.height / 1.5,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -86,6 +89,7 @@ Future<dynamic> selectCategorySheet() {
               }),
           Expanded(
             child: GetBuilder<ActivityController>(
+              id: "category",
               builder: (controller) {
                 return controller.searchCategoryList.isEmpty
                     ? Center(
@@ -98,55 +102,53 @@ Future<dynamic> selectCategorySheet() {
                         shrinkWrap: true,
                         itemBuilder: (context, index) {
                           final model = controller.searchCategoryList[index];
-                          if (model.catName == "Nutrition") {
-                            null;
-                          } else {
-                            return GestureDetector(
-                              onTap: () {
-                                controller.getActivityList(
-                                    category_id: model.catId);
-                                controller.getSubCategoryData(
-                                    category_id: model.catId);
-                                controller.selectedCategoryName.value =
-                                    model.catName;
-                                controller.selectedCategoryId.value =
-                                    model.catId;
-                                Get.back();
-                              },
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 20,
-                                      vertical: 12,
-                                    ),
-                                    child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        SizedBox(
-                                          width: 300,
-                                          child: Text(
-                                            "• " + model.catName.toString(),
-                                            style: TextStyle(
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.w400,
-                                              letterSpacing: -0.36,
-                                            ),
+                          return GestureDetector(
+                            onTap: () {
+                              activityController.getPostId(
+                                categoryName: model.catName,
+                                categoryId: model.catId,
+                              );
+                              controller.getActivityList(
+                                  category_id: model.catId);
+                              controller.getSubCategoryData(
+                                  category_id: model.catId);
+                              controller.selectedCategoryName.value =
+                                  model.catName;
+                              controller.selectedCategoryId.value = model.catId;
+                              Get.back();
+                            },
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                    vertical: 12,
+                                  ),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      SizedBox(
+                                        width: 300,
+                                        child: Text(
+                                          "• " + model.catName.toString(),
+                                          style: TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w400,
+                                            letterSpacing: -0.36,
                                           ),
                                         ),
-                                      ],
-                                    ),
+                                      ),
+                                    ],
                                   ),
-                                  Divider(),
-                                ],
-                              ),
-                            );
-                          }
-                          return null;
+                                ),
+                                Divider(),
+                              ],
+                            ),
+                          );
                         },
                       );
               },

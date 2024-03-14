@@ -78,7 +78,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
       ),
       body: GetBuilder<CubeWarrantyController>(
         builder: (controller) {
-          return productController.myproductsModel.isEmpty
+          return productController.is_loading
               ? Center(
                   child: CircularProgressIndicator.adaptive(),
                 )

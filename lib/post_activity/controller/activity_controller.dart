@@ -283,7 +283,7 @@ class ActivityController extends GetxController {
         ),
       );
 
-      update(["activity"]);
+      update(["activities"]);
       return true;
     }
   }

@@ -40,6 +40,7 @@ class CubeWarrantyController extends GetxController {
   final channelTextController = TextEditingController();
 
   FilePickerResult? result;
+  bool is_loading = true;
 
   Future getMyProducts() async {
     var payload = {
@@ -63,6 +64,7 @@ class CubeWarrantyController extends GetxController {
             (x) => MyproductsModel.fromJson(x),
           ),
         );
+        is_loading = false;
         update();
       }
     } catch (e, stackTrace) {
