@@ -6,12 +6,14 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/constants.dart';
 import '../../home_page/pages/widgets/sliver_custom_widget.dart';
 import '../../utils/common_widgets.dart';
 import '../controller/cube_warranty_controller.dart';
 import 'warranty_activated_page.dart';
+import 'widgets/youtube_video_player.dart';
 
 class ProductDetailedView extends StatefulWidget {
   final int index;
@@ -130,7 +132,11 @@ class _ProductDetailedViewState extends State<ProductDetailedView>
             ),
             kwidth10,
             Bounceable(
-              onTap: () {},
+              onTap: () {
+                _launchWhatsapp(
+                    productName: productController
+                        .myproductsModel[widget.index].productName);
+              },
               child: Container(
                 height: 50,
                 width: 50,
@@ -153,6 +159,16 @@ class _ProductDetailedViewState extends State<ProductDetailedView>
         ),
       ),
     );
+  }
+}
+
+Future<void> _launchWhatsapp({required String productName}) async {
+  // final Uri _url = Uri.parse('https://wa.me/+919137534807');
+  final url = 'https://wa.me/+919821680525?text=${productName}';
+  if (await canLaunch(url)) {
+    await launch(url);
+  } else {
+    throw 'Could not launch $url';
   }
 }
 
@@ -300,37 +316,155 @@ class ProductVideoWidget extends StatelessWidget {
               title: "FAQ",
               ontap: () {},
               subtitle: "Videos",
-              videoOntap: () {},
+              videoOntap: () {
+                if (productController.productVideos.isEmpty) {
+                  _videoEmptyPopup(context, "FAQ");
+                } else {
+                  if (productController.containsFAQ == true) {
+                    Get.to(
+                        () => YoutubePlayerWidget(
+                            details: productController.productVideos.firstWhere(
+                                orElse: () =>
+                                    productController.productVideos[0],
+                                (element) => element.videoType == "FAQ")),
+                        transition: Transition.cupertino);
+                  } else {
+                    _videoEmptyPopup(context, "FAQ");
+                  }
+                }
+              },
+              image: WarrantyAssets.faq_video_placeholder,
             ),
             Gap(12),
             _RowTextWidget(
               title: "Demo",
               ontap: () {},
               subtitle: "of the product",
-              videoOntap: () {},
+              videoOntap: () {
+                if (productController.productVideos.isEmpty) {
+                  _videoEmptyPopup(context, "DEMO");
+                } else {
+                  if (productController.containsDemo == true) {
+                    Get.to(
+                        () => YoutubePlayerWidget(
+                              details:
+                                  productController.productVideos.firstWhere(
+                                orElse: () =>
+                                    productController.productVideos[0],
+                                (element) => element.videoType == "Demo",
+                              ),
+                            ),
+                        transition: Transition.cupertino);
+                  } else {
+                    _videoEmptyPopup(context, "DEMO");
+                  }
+                }
+              },
+              image: WarrantyAssets.demo_video_placeholder,
             ),
             Gap(12),
             _RowTextWidget(
-              title: "Product",
+              title: "Promo",
               ontap: () {},
               subtitle: "of the product",
-              videoOntap: () {},
-              isTitleEnabled: false,
+              videoOntap: () {
+                if (productController.productVideos.isEmpty) {
+                  _videoEmptyPopup(context, "Promo");
+                } else {
+                  if (productController.containsPromo == true) {
+                    Get.to(
+                      () => YoutubePlayerWidget(
+                          details: productController.productVideos.firstWhere(
+                              orElse: () => productController.productVideos[0],
+                              (element) => element.videoType == "Promo")),
+                      transition: Transition.cupertino,
+                    );
+                  } else {
+                    _videoEmptyPopup(context, "Promo");
+                  }
+                }
+              },
+              image: WarrantyAssets.promo_video_placeholder,
             ),
           ],
         ),
       ),
     );
   }
+
+  Future<dynamic> _videoEmptyPopup(
+    BuildContext context,
+    String title,
+  ) {
+    return showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          elevation: 0.0,
+          backgroundColor: Colors.transparent,
+          child: Container(
+            padding: EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: kwhite,
+              borderRadius: kradius8,
+              boxShadow: const [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 10.0,
+                  offset: Offset(0.0, 10.0),
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                kheight15,
+                SvgPicture.asset(
+                  WarrantyAssets.sad_emoji_icon,
+                ),
+                kheight15,
+                Text(
+                  "${title} Video",
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                kheight10,
+                Text(
+                  "Videos will soon be available for your viewing pleasure",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w400,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                kheight30,
+                PrimaryButton(
+                    title: "Okay",
+                    onTap: () {
+                      Get.back();
+                    })
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
 
 class _RowTextWidget extends StatelessWidget {
-  final String title, subtitle;
+  final String title, subtitle, image;
   final VoidCallback ontap, videoOntap;
   final bool isTitleEnabled;
   const _RowTextWidget({
     required this.title,
     required this.subtitle,
+    required this.image,
     required this.ontap,
     required this.videoOntap,
     this.isTitleEnabled = true,
@@ -345,7 +479,10 @@ class _RowTextWidget extends StatelessWidget {
           Container(
             height: 192,
             decoration: BoxDecoration(
-              color: primaryColor,
+              image: DecorationImage(
+                image: AssetImage(image),
+                fit: BoxFit.cover,
+              ),
               borderRadius: kradius16,
             ),
           ),

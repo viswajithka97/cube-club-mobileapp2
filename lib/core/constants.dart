@@ -18,6 +18,7 @@ const Color borderColor = Color(0xffF7F5F2);
 Color primaryTextGrey = const Color(0xff0B0B0B).withOpacity(0.5);
 
 const Color primaryColor = Color(0xFFFFDF00);
+const Color primaryBlue = Color(0xff2988F6);
 const Color transparent = Colors.transparent;
 
 const Color kblack = Colors.black;

@@ -47,6 +47,11 @@ class SDKAssets {
   static const String coming_soon = "assets/images/sdk_coming_soon.png";
 }
 
+class LeaderBoardAssets {
+  static const String green_top_arrow = "assets/icons/green_top_arrow.svg";
+  static const String red_down_arrow = "assets/icons/red_down_arrow.svg";
+}
+
 class ActivityAssets {
   static const String log_icon = "assets/icons/workout_log_icon.svg";
   static const String dose_placeHolder =
@@ -92,6 +97,15 @@ class WarrantyAssets {
   static const String product_image_empty =
       "assets/images/proof-emptystate.svg";
   static const String bar_code_icon = "assets/icons/scan_bar_code_icon.svg";
+  static const String faq_video_placeholder =
+      "assets/images/faq_video_placeholder.png";
+
+  static const String demo_video_placeholder =
+      "assets/images/demo_video_placeholder.png";
+
+  static const String promo_video_placeholder =
+      "assets/images/promo_video_placeholder.png";
+  static const String sad_emoji_icon = "assets/icons/sad_emoji_icon.svg";
 }
 
 class CouponAssets {

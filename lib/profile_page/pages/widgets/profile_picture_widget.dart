@@ -7,19 +7,22 @@ class ProfilePicWidget extends StatelessWidget {
   final String imageUrl;
   final Color backgroundColor;
   final String firstLetter;
+  final double height, width;
   const ProfilePicWidget({
     super.key,
     required this.imageUrl,
     required this.firstLetter,
     this.backgroundColor = primaryColor,
+    this.height = 68,
+    this.width = 68,
   });
 
   @override
   Widget build(BuildContext context) {
     return imageUrl == ""
         ? Container(
-            height: 68,
-            width: 68,
+            height: height,
+            width: width,
             decoration:
                 BoxDecoration(color: backgroundColor, shape: BoxShape.circle),
             child: Text(
@@ -33,12 +36,12 @@ class ProfilePicWidget extends StatelessWidget {
           )
         : CachedNetworkImage(
             imageUrl: imageUrl,
-            height: 68,
-            width: 68,
+            height: height,
+            width: width,
             placeholder: (context, url) {
               return Container(
-                height: 68,
-                width: 68,
+                height: height,
+                width: width,
                 decoration: BoxDecoration(
                     color: backgroundColor, shape: BoxShape.circle),
                 child: Text(
