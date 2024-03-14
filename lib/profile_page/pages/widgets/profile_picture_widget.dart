@@ -1,13 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../core/constants.dart';
 
 class ProfilePicWidget extends StatelessWidget {
-  final String imageUrl;
-  final Color backgroundColor;
-  final String firstLetter;
-  final double height, width;
   const ProfilePicWidget({
     super.key,
     required this.imageUrl,
@@ -16,6 +13,11 @@ class ProfilePicWidget extends StatelessWidget {
     this.height = 68,
     this.width = 68,
   });
+
+  final Color backgroundColor;
+  final String firstLetter;
+  final String imageUrl;
+  final double height, width;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +29,7 @@ class ProfilePicWidget extends StatelessWidget {
                 BoxDecoration(color: backgroundColor, shape: BoxShape.circle),
             child: Center(
               child: Text(
-                firstLetter,
+                firstLetter.capitalizeFirst!,
                 style: const TextStyle(
                   fontWeight: FontWeight.w600,
                   color: kblack,
@@ -48,10 +50,10 @@ class ProfilePicWidget extends StatelessWidget {
                     color: backgroundColor, shape: BoxShape.circle),
                 child: Center(
                   child: Text(
-                    firstLetter,
+                    firstLetter.capitalizeFirst!,
                     style: const TextStyle(
                       fontWeight: FontWeight.w600,
-                      color: kwhite,
+                      color: kblack,
                       fontSize: 20,
                     ),
                   ),
@@ -66,10 +68,10 @@ class ProfilePicWidget extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    firstLetter,
+                    firstLetter.capitalizeFirst!,
                     style: const TextStyle(
                       fontWeight: FontWeight.w600,
-                      color: kwhite,
+                      color: kblack,
                       fontSize: 20,
                     ),
                   ),

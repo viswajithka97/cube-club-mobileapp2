@@ -34,7 +34,10 @@ class _ExpertPostPageState extends State<ExpertPostPage> {
               decoration: BoxDecoration(
                 color: kwhite,
               ),
-              child: FeedUIWidget(model: model),
+              child: FeedUIWidget(
+                model: model,
+                is_from: "expert",
+              ),
             );
           },
           separatorBuilder: (context, index) => kheight8,

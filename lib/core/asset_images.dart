@@ -56,17 +56,19 @@ class SDKAssets {
 }
 
 class HomePageAssets {
-  static const String mute_report_icon = "assets/icons/mute_report_icon.svg";
-  static const String report_user_icon = "assets/icons/report-user-icon.svg";
-  static const String like_icon = "assets/icons/like_icon.svg";
+  static const String block_user_icon = "assets/icons/block-user-icon.svg";
   static const String comment_icon = "assets/icons/comment_icon.svg";
   static const String comment_send_icon = "assets/icons/send_icon_black.svg";
+  static const String done_icon = "assets/icons/done_icon.svg";
+  static const String like_icon = "assets/icons/like_icon.svg";
+  static const String mute_report_icon = "assets/icons/mute_report_icon.svg";
   static const String radio_button_active =
       "assets/icons/radio_button_active.svg";
+
   static const String radio_button_inactive =
       "assets/icons/radio_button_inactive.svg";
-  static const String done_icon = "assets/icons/done_icon.svg";
-  static const String block_user_icon = "assets/icons/block-user-icon.svg";
+
+  static const String report_user_icon = "assets/icons/report-user-icon.svg";
 }
 
 class LeaderBoardAssets {

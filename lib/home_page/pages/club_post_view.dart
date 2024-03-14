@@ -34,7 +34,10 @@ class _ClubPostViewState extends State<ClubPostView> {
               decoration: BoxDecoration(
                 color: kwhite,
               ),
-              child: FeedUIWidget(model: model),
+              child: FeedUIWidget(
+                model: model,
+                is_from: "club",
+              ),
             );
           },
           separatorBuilder: (context, index) => kheight8,

@@ -296,4 +296,61 @@ class HomeController extends GetxController {
       log("error in sending report $e\n", stackTrace: stackTrace);
     }
   }
+
+  Future hidePost(
+      {required int postId,
+      required int archUserId,
+      required String is_from}) async {
+    final payload = {
+      "api_name": "deletePost",
+      "user_id": userController.user.value.userId,
+      "post_id": postId,
+      "is_hide": 1,
+      "archived_user_id": userController.user.value.userId,
+    };
+    log(payload.toString());
+    final response = await ApiServices().apiPostMethod(
+      apiUrl: HomePageApiEndPoints.hidePost,
+      params: payload,
+    );
+
+    if (response != null) {
+      log(response.toString());
+
+      if (is_from == "expert") {
+        getExpertFeed();
+      } else {
+        getClubFeed();
+      }
+      return true;
+    }
+  }
+
+  Future deletePost({required int postId, required String is_from}) async {
+    try {
+      final payload = {
+        "api_name": "deletePost",
+        "user_id": userController.user.value.userId,
+        "post_id": postId,
+      };
+      log(payload.toString());
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: HomePageApiEndPoints.deletePost,
+        params: payload,
+      );
+
+      if (response != null) {
+        log(response.toString());
+
+        if (is_from == "expert") {
+          getExpertFeed();
+        } else {
+          getClubFeed();
+        }
+        return true;
+      }
+    } catch (e, stackTrace) {
+      log("error in deleting post $e\n", stackTrace: stackTrace);
+    }
+  }
 }

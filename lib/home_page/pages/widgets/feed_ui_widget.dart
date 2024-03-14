@@ -25,8 +25,13 @@ import 'chat_video_player.dart';
 import 'workout_stats_bottom_sheet.dart';
 
 class FeedUIWidget extends StatefulWidget {
-  const FeedUIWidget({super.key, required this.model});
+  const FeedUIWidget({
+    super.key,
+    required this.model,
+    required this.is_from,
+  });
 
+  final String is_from;
   final FeedDataModel model;
 
   @override
@@ -66,8 +71,8 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
             ProfilePicWidget(
               height: 48,
               width: 48,
-              imageUrl: widget.model.userProfileImg.toString(),
-              firstLetter: "",
+              imageUrl: widget.model.userProfileImg ?? "",
+              firstLetter: widget.model.firstName![0],
             ),
             kwidth6,
             Column(
@@ -127,7 +132,10 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
               ),
             ),
             kwidth4,
-            _OptionsMenu(model: widget.model),
+            _OptionsMenu(
+              model: widget.model,
+              is_from: widget.is_from,
+            ),
           ],
         ),
       ],
@@ -339,8 +347,9 @@ class _ImgTextWidget extends StatelessWidget {
 }
 
 class _OptionsMenu extends StatefulWidget {
-  _OptionsMenu({required this.model});
+  _OptionsMenu({required this.model, required this.is_from});
 
+  final String is_from;
   final FeedDataModel model;
 
   @override
@@ -761,18 +770,18 @@ class _OptionsMenuState extends State<_OptionsMenu> {
           );
         } else {
           log("Second Item" + item.toString());
-          //   if (model.userId == userController.user.value.userId) {
-          //     challengeController.hidePost(
-          //         archUserId: model.userId,
-          //         postId: model.id,
-          //         isDelete: true);
-          //   } else {
-          //     challengeController.hidePost(
-          //       archUserId: model.userId,
-          //       postId: model.id,
-          //       isDelete: false,
-          //     );
-          //   }
+          if (widget.model.userId == userController.user.value.userId) {
+            homeController.hidePost(
+              archUserId: widget.model.userId!,
+              postId: widget.model.id!,
+              is_from: widget.is_from,
+            );
+          } else {
+            homeController.deletePost(
+              postId: widget.model.id!,
+              is_from: widget.is_from,
+            );
+          }
         }
       },
       itemBuilder: (context) => [
