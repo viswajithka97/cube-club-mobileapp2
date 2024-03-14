@@ -2,5 +2,7 @@
 
 class EnvConfig {
   // env = dev or prod
-  static const String ENV = 'prod';
+  // local for running localhost
+
+  static const String ENV = 'local';
 }

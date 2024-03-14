@@ -5,6 +5,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../utils/env_config.dart';
+
 // const Color primaryLogoColor = Color(0xffFF4A01);
 const Color primaryBGCharcoal = Color(0xff6F7379);
 const Color primaryBGBlack = Color(0xff222831);
@@ -48,14 +50,16 @@ String spotifyRedirectUrl = "Dopamine://";
 String spotifySongUri =
     "https://open.spotify.com/playlist/50uVfYwOg301GbCEPi7Lqv?si=1b43abed3ba74350";
 
-String BASE_URL =
-    "http://cubeclub-stag-api.eba-umag6muz.ap-south-1.elasticbeanstalk.com";
-
-//  EnvConfig.ENV.toLowerCase() == 'dev'
-//     ? 'https://stag.dopamine.fit'
-//     : 'https://api.dopamine.fit';
+String BASE_URL = EnvConfig.ENV.toLowerCase() == 'local'
+    ? localHostUrl
+    : EnvConfig.ENV.toLowerCase() == 'dev'
+        ? "http://cubeclub-stag-api.eba-umag6muz.ap-south-1.elasticbeanstalk.com"
+        : "prod-url";
 
 // overlay style
+
+final String localHostUrl =
+    Platform.isAndroid ? "http://10.0.2.2:4444" : "http://127.0.0.1:4444";
 
 SystemUiOverlayStyle appbarDarkOverlay = SystemUiOverlayStyle.dark;
 SystemUiOverlayStyle appbarWhiteOverlay = SystemUiOverlayStyle.light;
