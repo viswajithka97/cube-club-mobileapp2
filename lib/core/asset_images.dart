@@ -43,6 +43,10 @@ class BottomNavIcons {
   static const String post_activity_icon = "assets/icons/activity_icon.svg";
 }
 
+class SDKAssets {
+  static const String coming_soon = "assets/images/sdk_coming_soon.png";
+}
+
 class ActivityAssets {
   static const String log_icon = "assets/icons/workout_log_icon.svg";
   static const String dose_placeHolder =
