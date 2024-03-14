@@ -87,6 +87,7 @@ class WarrantyAssets {
       "assets/icons/add_product_popup_icon.svg";
   static const String product_image_empty =
       "assets/images/proof-emptystate.svg";
+  static const String bar_code_icon = "assets/icons/scan_bar_code_icon.svg";
 }
 
 class CouponAssets {

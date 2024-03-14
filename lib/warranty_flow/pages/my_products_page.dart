@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/warranty_flow/pages/widgets/add_product_popup.dart';
 import 'package:flutter/material.dart';
@@ -69,7 +67,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
                 selectedValue = "Select Products";
 
                 productController.invoicepath.value = "";
-                addProductPopup(context);
+                addProductPopup(context: context);
               },
               child: Icon(
                 Icons.add,
@@ -123,155 +121,6 @@ class _MyProductsPageState extends State<MyProductsPage> {
                       }),
                 );
         },
-      ),
-    );
-  }
-
-  Future<dynamic> _selectProductSheet() {
-    return Get.bottomSheet(
-      isScrollControlled: true,
-      Container(
-        decoration: BoxDecoration(
-            color: kwhite,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(20),
-              topRight: Radius.circular(20),
-            )),
-        height: Get.height / 1.3,
-        child: Column(
-          children: [
-            Padding(
-              padding:
-                  EdgeInsets.only(top: 17, bottom: 10, left: 16, right: 16),
-              child: Container(
-                margin: EdgeInsets.only(right: 15),
-                height: 53,
-                decoration: BoxDecoration(
-                  color: Color(0xFFF4F4F4),
-                  borderRadius: BorderRadius.circular(56),
-                ),
-                child: TextFormField(
-                  decoration: InputDecoration(
-                    contentPadding: EdgeInsets.symmetric(horizontal: 24),
-                    suffixIcon: Padding(
-                      padding: const EdgeInsets.all(15.0),
-                      child: Icon(Icons.search),
-                    ),
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide.none,
-                    ),
-                    hintText: "Search Products",
-                    hintStyle: TextStyle(
-                      color: Color(0xFFC9C9C9),
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                  onChanged: (val) {
-                    productController.searchProductListModel =
-                        productController.fullProductListModel.where(
-                      (u) {
-                        return u.productName.toLowerCase().contains(val);
-                      },
-                    ).toList();
-                    productController.update(["viewProducts"]);
-                  },
-                ),
-              ),
-            ),
-
-            // kheight20,
-            Expanded(
-              flex: 6,
-              child: GetBuilder<CubeWarrantyController>(
-                  id: "viewProducts",
-                  builder: (controller) {
-                    return ListView.builder(
-                      keyboardDismissBehavior:
-                          ScrollViewKeyboardDismissBehavior.onDrag,
-                      itemCount:
-                          productController.searchProductListModel.length,
-                      shrinkWrap: true,
-                      itemBuilder: (context, index) {
-                        final model =
-                            productController.searchProductListModel[index];
-                        return Bounceable(
-                          onTap: () {
-                            selectedValue =
-                                model.productName.capitalizeFirst.toString();
-                            categorySkuCode = productController
-                                .fullProductListModel
-                                .firstWhere(
-                                  (element) =>
-                                      (element.productName).toLowerCase() ==
-                                      selectedValue.toString().toLowerCase(),
-                                )
-                                .skuCode
-                                .toString();
-                            ean_code = productController.fullProductListModel
-                                .firstWhere(
-                                  (element) =>
-                                      (element.productName).toLowerCase() ==
-                                      selectedValue.toString().toLowerCase(),
-                                )
-                                .eanCode
-                                .toString();
-                            log("message" + categorySkuCode);
-                            Get.back();
-                            productController.update(["viewProducts"]);
-                          },
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Row(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(left: 16),
-                                    child:
-                                        //  model.imgUrl == ""
-                                        //     ? SvgPicture.asset(
-                                        //         "images/proof-emptystate.svg",
-                                        //         height: 35,
-                                        //         width: 35,
-                                        //         fit: BoxFit.cover,
-                                        //       )
-                                        //     :
-                                        SizedBox(
-                                      height: 60,
-                                      width: 60,
-                                      child: Image.network(
-                                        model.imgUrl.toString(),
-                                      ),
-                                    ),
-                                  ),
-                                  Flexible(
-                                    child: Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 20,
-                                        vertical: 12,
-                                      ),
-                                      child: Text(
-                                        model.productName.toString(),
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              Divider(),
-                            ],
-                          ),
-                        );
-                      },
-                    );
-                  }),
-            ),
-            kheight10,
-          ],
-        ),
       ),
     );
   }

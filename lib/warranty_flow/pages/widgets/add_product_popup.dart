@@ -1,16 +1,22 @@
 // ignore_for_file: deprecated_member_use
 
+import 'dart:developer';
+
 import 'package:Dopamine.fit/core/asset_images.dart';
+import 'package:Dopamine.fit/warranty_flow/controller/cube_warranty_controller.dart';
+import 'package:Dopamine.fit/warranty_flow/pages/widgets/qr_scan_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants.dart';
 import '../../../utils/common_widgets.dart';
 
-void addProductPopup(
-  BuildContext context,
-) {
+void addProductPopup({
+  required BuildContext context,
+}) {
+  final productNameController = TextEditingController();
   showDialog(
     context: context,
     builder: (BuildContext context) => Dialog(
@@ -61,69 +67,214 @@ void addProductPopup(
                   letterSpacing: -0.2,
                 ),
               ),
-              kheight12,
+
               kheight16,
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: const Color(0xffEDEFF1),
-                  ),
-                  borderRadius: kradius8,
-                ),
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Select Category",
-                      style: TextStyle(
-                        color: Color(0xffCCCCC9),
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                      ),
-                    ),
-                    Icon(
-                      Icons.keyboard_arrow_down,
-                      color: Color(0xff2B2B2B),
-                    )
-                  ],
-                ),
-              ),
-              kheight16,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  // beginer
-                ],
-              ),
-              kheight25,
-              PrimaryButton(
-                title: "Generate  Workout",
-                onTap: () async {
-                  Get.back();
+              GestureDetector(
+                onTap: () {
+                  _selectProductSheet(productNameController);
+                  log("pr");
                 },
-              ),
-              TextButton(
-                  onPressed: () {
-                    Get.back();
+                child: CommmonFormFieldWidget(
+                  isEnabled: false,
+                  controller: productNameController,
+                  isRequired: true,
+                  title: "Select your Product",
+                  isTextBlack: true,
+                  hint: "",
+                  onChanged: (p0) {
+                    // setState(() {});
                   },
-                  style: const ButtonStyle(
-                    enableFeedback: false,
-                    splashFactory: NoSplash.splashFactory,
+                ),
+              ),
+              kheight20,
+
+              GestureDetector(
+                onTap: () {
+                  Get.to(() => QRViewExample());
+                },
+                child: Container(
+                  height: 50,
+                  decoration:
+                      BoxDecoration(borderRadius: kradius4, color: kblack),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset(WarrantyAssets.bar_code_icon),
+                      kwidth4,
+                      Text(
+                        "Scan to verify",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          letterSpacing: -0.4,
+                          fontFamily: poppinsFont,
+                          color: primaryColor,
+                        ),
+                      )
+                    ],
                   ),
-                  child: const Text(
-                    "Back",
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
-                      letterSpacing: -0.4,
-                      fontFamily: "poppins",
-                      color: kblack,
-                    ),
-                  ))
+                ),
+              )
             ],
           ),
         ),
+      ),
+    ),
+  );
+}
+
+Future<dynamic> _selectProductSheet(TextEditingController textcontroller) {
+  final productController = Get.find<CubeWarrantyController>();
+  return Get.bottomSheet(
+    isScrollControlled: true,
+    Container(
+      decoration: BoxDecoration(
+          color: kwhite,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(20),
+            topRight: Radius.circular(20),
+          )),
+      height: Get.height / 1.3,
+      child: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.only(top: 17, bottom: 10, left: 16, right: 16),
+            child: Container(
+              margin: EdgeInsets.only(right: 15),
+              height: 53,
+              decoration: BoxDecoration(
+                color: Color(0xFFF4F4F4),
+                borderRadius: BorderRadius.circular(56),
+              ),
+              child: TextFormField(
+                decoration: InputDecoration(
+                  contentPadding: EdgeInsets.symmetric(horizontal: 24),
+                  suffixIcon: Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: Icon(Icons.search),
+                  ),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide.none,
+                  ),
+                  hintText: "Search Products",
+                  hintStyle: TextStyle(
+                    color: Color(0xFFC9C9C9),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                onChanged: (val) {
+                  productController.searchProductListModel =
+                      productController.fullProductListModel.where(
+                    (u) {
+                      return u.productName.toLowerCase().contains(val);
+                    },
+                  ).toList();
+                  productController.update(["viewProducts"]);
+                },
+              ),
+            ),
+          ),
+
+          // kheight20,
+          Expanded(
+            flex: 6,
+            child: GetBuilder<CubeWarrantyController>(
+                id: "viewProducts",
+                builder: (controller) {
+                  return ListView.builder(
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    itemCount: productController.searchProductListModel.length,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      final model =
+                          productController.searchProductListModel[index];
+                      return Bounceable(
+                        onTap: () {
+                          productController.selectedValue.value =
+                              model.productName.capitalizeFirst.toString();
+                          productController.categorySkuCode.value =
+                              productController.fullProductListModel
+                                  .firstWhere(
+                                    (element) =>
+                                        (element.productName).toLowerCase() ==
+                                        productController.selectedValue.value
+                                            .toString()
+                                            .toLowerCase(),
+                                  )
+                                  .skuCode
+                                  .toString();
+
+                          textcontroller.text =
+                              productController.selectedValue.value;
+                          productController.ean_code.value =
+                              productController.fullProductListModel
+                                  .firstWhere(
+                                    (element) =>
+                                        (element.productName).toLowerCase() ==
+                                        productController.selectedValue.value
+                                            .toString()
+                                            .toLowerCase(),
+                                  )
+                                  .eanCode
+                                  .toString();
+                          log("message" +
+                              productController.categorySkuCode.value);
+                          Get.back();
+                          productController.update(["viewProducts"]);
+                        },
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Row(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 16),
+                                  child:
+                                      //  model.imgUrl == ""
+                                      //     ? SvgPicture.asset(
+                                      //         "images/proof-emptystate.svg",
+                                      //         height: 35,
+                                      //         width: 35,
+                                      //         fit: BoxFit.cover,
+                                      //       )
+                                      //     :
+                                      SizedBox(
+                                    height: 60,
+                                    width: 60,
+                                    child: Image.network(
+                                      model.imgUrl.toString(),
+                                    ),
+                                  ),
+                                ),
+                                Flexible(
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 20,
+                                      vertical: 12,
+                                    ),
+                                    child: Text(
+                                      model.productName.toString(),
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Divider(),
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                }),
+          ),
+          kheight10,
+        ],
       ),
     ),
   );

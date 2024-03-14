@@ -316,7 +316,7 @@ class KContainer extends StatelessWidget {
 class CommmonFormFieldWidget extends StatelessWidget {
   final TextEditingController controller;
   final String title, hint;
-  final bool isRequired;
+  final bool isRequired, isEnabled, isTextBlack;
   final Function(String)? onChanged;
 
   const CommmonFormFieldWidget({
@@ -326,6 +326,8 @@ class CommmonFormFieldWidget extends StatelessWidget {
     this.isRequired = false,
     required this.hint,
     this.onChanged,
+    this.isEnabled = true,
+    this.isTextBlack = false,
   });
 
   @override
@@ -343,6 +345,15 @@ class CommmonFormFieldWidget extends StatelessWidget {
         return null;
       },
       onChanged: onChanged,
+      enabled: isEnabled,
+      style: isTextBlack
+          ? TextStyle(
+              color: kblack,
+              fontWeight: FontWeight.w600,
+              fontSize: 14,
+              fontFamily: "poppins",
+            )
+          : null,
       cursorColor: const Color(0x7F223D51),
       decoration: InputDecoration(
         enabledBorder: const OutlineInputBorder(

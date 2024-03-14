@@ -58,13 +58,14 @@ class ActivityController extends GetxController {
   var uploadedProofs = <UploadedProofModel>[].obs;
   final userController = Get.find<UserController>();
 
-  Future getPostId({required int categoryId}) async {
+  Future getPostId(
+      {required String categoryName, required int categoryId}) async {
     try {
       final payload = {
         "api_name": "sharePost",
         "user_id": userController.user.value.userId,
         // "category": selectedCategoryId.value,
-        "category": categoryId,
+        "category": categoryName,
       };
 
       log("sharePost" + payload.toString());
@@ -118,7 +119,7 @@ class ActivityController extends GetxController {
         earnedCoins.value = jsonMap["data"]["result"][0]["earned_coins"];
         userTotalCoins.value = jsonMap["data"]["userCoins"][0]["user_coins"];
 
-        if (earnedCoins.value == 0) {
+        if (earnedCoins.value != 0) {
           earnedCoinsPopup(
             context: context,
             earned_coins: earnedCoins.value,

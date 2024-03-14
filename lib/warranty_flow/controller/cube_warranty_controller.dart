@@ -20,6 +20,10 @@ class CubeWarrantyController extends GetxController {
   List<MyproductsModel> myproductsModel = [];
   final userController = Get.find<UserController>();
 
+  var selectedValue = "".obs;
+  var categorySkuCode = "".obs;
+  var ean_code = "".obs;
+
   var isWebPageLoading = false.obs;
 
   String invoiceType = "";
