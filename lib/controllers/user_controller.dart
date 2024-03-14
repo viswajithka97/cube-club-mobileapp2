@@ -14,6 +14,7 @@ import '../core/api_end_points/category_end_points.dart';
 import '../core/api_end_points/user_end_points.dart';
 import '../core/constants.dart';
 import '../models/category_list_model.dart';
+import '../models/get_user_activity_list.dart';
 import '../models/user_model.dart';
 import '../onboarding/pages/collect_user_details_page.dart';
 import '../onboarding/pages/login_page.dart';
@@ -28,6 +29,7 @@ class UserController extends GetxController {
   var categoryIds = <int>[].obs;
   var user = UserModel().obs;
   var categoryList = <CategoryListModel>[].obs;
+  var userActivityList = <GetActivityList>[].obs;
 
   // var userConfig = UserConfig().obs;
 
@@ -226,6 +228,31 @@ class UserController extends GetxController {
       print(stackTrace);
     } finally {
       isLoading(false);
+    }
+  }
+
+  Future<void> getUserActivityList() async {
+    try {
+      var payload = {
+        "api_name": "getUserActivities",
+        "user_id": user.value.userId,
+      };
+      var response = await ApiServices().apiPostMethod(
+        apiUrl: UserEndPoints.getUserActivities,
+        params: payload,
+      );
+      if (response != null) {
+        final jsonMap = json.decode(response);
+
+        userActivityList.value = List<GetActivityList>.from(
+          jsonMap["data"].map(
+            (x) => GetActivityList.fromJson(x),
+          ),
+        );
+      }
+      log(response.toString());
+    } catch (e, stackTrace) {
+      log("error in fetching getuseractivites $e\n", stackTrace: stackTrace);
     }
   }
 

@@ -38,33 +38,37 @@ class _LeaderBoardPageState extends State<LeaderBoardPage> {
           builder: (controller) {
             return SingleChildScrollView(
               padding: EdgeInsets.all(16),
-              child: Column(
-                children: [
-                  _TopParticipantsWidget(),
-                  kheight12,
-                  // top three users
-                  _Top3Widget(model: controller.leaderBoardData),
-                  kheight12,
-                  _MyPointWidget(
-                    model: controller.leaderBoardData
-                        .where((element) =>
-                            element.userId.toString() ==
-                            userController.user.value.userId.toString())
-                        .toList()
-                        .first,
-                    position: controller.leaderBoardData.indexWhere(
-                          (element) =>
-                              element.userId.toString() ==
-                              userController.user.value.userId.toString(),
-                        ) +
-                        1,
-                  ),
-                  kheight12,
-                  _RestUsersWidget(
-                    model: controller.leaderBoardData,
-                  )
-                ],
-              ),
+              child: controller.leaderBoardData.isEmpty
+                  ? Center(
+                      child: CircularProgressIndicator.adaptive(),
+                    )
+                  : Column(
+                      children: [
+                        _TopParticipantsWidget(),
+                        kheight12,
+                        // top three users
+                        _Top3Widget(model: controller.leaderBoardData),
+                        kheight12,
+                        _MyPointWidget(
+                          model: controller.leaderBoardData
+                              .where((element) =>
+                                  element.userId.toString() ==
+                                  userController.user.value.userId.toString())
+                              .toList()
+                              .first,
+                          position: controller.leaderBoardData.indexWhere(
+                                (element) =>
+                                    element.userId.toString() ==
+                                    userController.user.value.userId.toString(),
+                              ) +
+                              1,
+                        ),
+                        kheight12,
+                        _RestUsersWidget(
+                          model: controller.leaderBoardData,
+                        )
+                      ],
+                    ),
             );
           }),
     );
@@ -190,7 +194,7 @@ class _UserDetailsWidget extends StatelessWidget {
             ),
             kwidth2,
             Text(
-              "0$count",
+              int.parse(count) > 9 ? count : "0$count",
               style: TextStyle(
                 color: is_black ? kblack : kwhite,
                 fontWeight: FontWeight.w600,

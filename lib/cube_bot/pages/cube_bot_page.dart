@@ -8,7 +8,6 @@ import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
@@ -426,37 +425,37 @@ class _CubeBotPageState extends State<CubeBotPage> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Bounceable(
-                        onTap: () {
-                          Future.delayed(
-                            Duration(milliseconds: 300),
-                            () {
-                              // _showSuggestions(Get.context!, chatBotControler);
+                      // Bounceable(
+                      //   onTap: () {
+                      //     Future.delayed(
+                      //       Duration(milliseconds: 300),
+                      //       () {
+                      //         // _showSuggestions(Get.context!, chatBotControler);
 
-                              // showDialog(
-                              //   context: context,
-                              //   builder:
-                              //       (BuildContext context) {
-                              //     return BotSuggestionsPopup(
-                              //       socket: socket,
-                              //     );
-                              //   },
-                              // );
-                            },
-                          );
-                        },
-                        child: Chip(
-                          label: Text(
-                            "Suggestions",
-                            style: const TextStyle(color: primaryColor),
-                          ),
-                          backgroundColor: kwhite,
-                          side: const BorderSide(
-                            color: primaryColor,
-                            width: 1,
-                          ),
-                        ),
-                      ),
+                      //         // showDialog(
+                      //         //   context: context,
+                      //         //   builder:
+                      //         //       (BuildContext context) {
+                      //         //     return BotSuggestionsPopup(
+                      //         //       socket: socket,
+                      //         //     );
+                      //         //   },
+                      //         // );
+                      //       },
+                      //     );
+                      //   },
+                      //   child: Chip(
+                      //     label: Text(
+                      //       "Suggestions",
+                      //       style: const TextStyle(color: primaryColor),
+                      //     ),
+                      //     backgroundColor: kwhite,
+                      //     side: const BorderSide(
+                      //       color: primaryColor,
+                      //       width: 1,
+                      //     ),
+                      //   ),
+                      // ),
                       kheight10,
                       Row(
                         children: [
