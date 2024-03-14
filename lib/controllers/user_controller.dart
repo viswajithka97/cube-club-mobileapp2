@@ -162,7 +162,7 @@ class UserController extends GetxController {
       };
       print(payload);
       var response = await ApiServices().apiPostMethod(
-        apiUrl: UserEndPoints.verifyOtp,
+        apiUrl: UserEndPoints.saveDeviceToken,
         params: payload,
       );
       if (response == true) {
@@ -171,7 +171,7 @@ class UserController extends GetxController {
         print('token saving error');
       }
     } catch (e, stackTrace) {
-      print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
+      print('Error in save device token =>:: $e  \nStackTrace: $stackTrace');
     }
   }
 
@@ -203,10 +203,7 @@ class UserController extends GetxController {
   Future<void> getCategoryList() async {
     try {
       var payload = {
-        "admin_type_id": 1,
         "api_name": "getCategoryList",
-        "key": "JWT",
-        "secret": "DOPAMINE"
       };
       isLoading(true);
       var response = await ApiServices().apiPostMethod(

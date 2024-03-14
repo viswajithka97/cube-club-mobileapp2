@@ -109,7 +109,7 @@ class _AddInterestsPageState extends State<AddInterestsPage> {
               };
               dv.log(payload.toString());
 
-              // userController.addUserDetails(payload);
+              userController.addUserDetails(payload);
 
               Get.off(() => const RootPage(), transition: Transition.cupertino);
             } else {

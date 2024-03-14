@@ -1,8 +1,9 @@
 class FeedDataModel {
+  String? firstName;
   int? id;
   int? userId;
   dynamic postType;
-  String? qnaCategory;
+  String? category;
   String? description;
   int? likes;
   int? comments;
@@ -13,7 +14,6 @@ class FeedDataModel {
   DateTime? updatedAt;
   int? isBanned;
   String? userProfileImg;
-  String? first_name;
   DateTime? postedAt;
   List<Proof>? proofs;
   List<int>? activityIds;
@@ -23,10 +23,11 @@ class FeedDataModel {
   List<String>? activityNames;
 
   FeedDataModel({
+    this.firstName,
     this.id,
     this.userId,
     this.postType,
-    this.qnaCategory,
+    this.category,
     this.description,
     this.likes,
     this.comments,
@@ -44,21 +45,20 @@ class FeedDataModel {
     this.isLiked,
     this.isCommented,
     this.activityNames,
-    this.first_name,
   });
 
   factory FeedDataModel.fromJson(Map<String, dynamic> json) => FeedDataModel(
+        firstName: json["first_name"],
         id: json["id"],
         userId: json["user_id"],
         postType: json["post_type"],
-        qnaCategory: json["qna_category"],
+        category: json["category"],
         description: json["description"],
         likes: json["likes"],
         comments: json["comments"],
         isPrivate: json["is_private"],
         isActive: json["is_active"],
         isArchived: json["is_archived"],
-        first_name: json["first_name"],
         createdAt: json["created_at"] == null
             ? null
             : DateTime.parse(json["created_at"]),
@@ -88,10 +88,11 @@ class FeedDataModel {
       );
 
   Map<String, dynamic> toJson() => {
+        "first_name": firstName,
         "id": id,
         "user_id": userId,
         "post_type": postType,
-        "qna_category": qnaCategory,
+        "category": category,
         "description": description,
         "likes": likes,
         "comments": comments,
@@ -103,7 +104,6 @@ class FeedDataModel {
         "is_banned": isBanned,
         "user_profile_img": userProfileImg,
         "posted_at": postedAt?.toIso8601String(),
-        "first_name": first_name,
         "proofs": proofs == null
             ? []
             : List<dynamic>.from(proofs!.map((x) => x.toJson())),

@@ -34,7 +34,7 @@ class FeedUIWidget extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          model.first_name.toString(),
+                          model.firstName.toString(),
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 16,
@@ -72,7 +72,7 @@ class FeedUIWidget extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  model.qnaCategory!,
+                  model.category!,
                   style: TextStyle(fontWeight: FontWeight.w600),
                 ),
               ),

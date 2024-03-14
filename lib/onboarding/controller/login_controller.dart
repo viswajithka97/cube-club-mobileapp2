@@ -83,7 +83,7 @@ class LoginController extends GetxController {
                 "type": "completed",
                 "temp_id": storage.read('tempid'),
                 "key": "JWT",
-                "secret": "DOPAMINE"
+                "secret": "CUBECLUB"
               };
               log(eventLogPayload.toString());
               userController.createEventlog(eventLogPayload, false);
@@ -188,7 +188,7 @@ class LoginController extends GetxController {
             "type": "completed",
             "temp_id": storage.read('tempid'),
             "key": "JWT",
-            "secret": "DOPAMINE"
+            "secret": "CUBECLUB"
           };
           log(eventLogPayload.toString());
           userController.createEventlog(eventLogPayload, false);

@@ -45,7 +45,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
       "type": "viewed",
       "temp_id": storage.read('tempid'),
       "key": "JWT",
-      "secret": "DOPAMINE"
+      "secret": "CUBECLUB"
     };
     userController.createEventlog(eventLogPayload, false);
 
@@ -210,7 +210,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                           "type": "completed",
                           "temp_id": storage.read('tempid'),
                           "key": "JWT",
-                          "secret": "DOPAMINE"
+                          "secret": "CUBECLUB"
                         };
                         log("createAddressAPI verify otp ${eventLogPayload.toString()}");
                         userController.createEventlog(eventLogPayload, false);
@@ -228,7 +228,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                           "type": "completed",
                           "temp_id": storage.read('tempid'),
                           "key": "JWT",
-                          "secret": "DOPAMINE"
+                          "secret": "CUBECLUB"
                         };
                         log("createAddressAPI verify otp ${eventLogPayload.toString()}");
                         userController.createEventlog(eventLogPayload, false);
@@ -248,7 +248,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                 //     "sub_module": "number_enter",
                 //     "type": "initiated",
                 //     "key": "JWT",
-                //     "secret": "DOPAMINE"
+                //     "secret": "CUBECLUB"
                 //   };
                 //   log("createAddressAPI ${eventLogPayload.toString()}");
                 //   userController.createEventlog(
@@ -296,7 +296,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                     "type": "completed",
                     "temp_id": storage.read('tempid'),
                     "key": "JWT",
-                    "secret": "DOPAMINE"
+                    "secret": "CUBECLUB"
                   };
                   log("createAddressAPI verify otp ${eventLogPayload.toString()}");
                   userController.createEventlog(eventLogPayload, false);
@@ -314,7 +314,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                     "type": "completed",
                     "temp_id": storage.read('tempid'),
                     "key": "JWT",
-                    "secret": "DOPAMINE"
+                    "secret": "CUBECLUB"
                   };
                   log("createAddressAPI verify otp ${eventLogPayload.toString()}");
                   userController.createEventlog(eventLogPayload, false);

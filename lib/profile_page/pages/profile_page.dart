@@ -51,7 +51,7 @@ class _ProfilePageState extends State<ProfilePage> {
               Column(
                 children: [
                   ProfilePicWidget(
-                    imageUrl: userController.user.value.userProfileImage!,
+                    imageUrl: userController.user.value.userProfileImage ?? "",
                     firstLetter: "",
                   ),
                   kheight10,

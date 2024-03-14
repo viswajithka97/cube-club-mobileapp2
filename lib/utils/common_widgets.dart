@@ -549,12 +549,12 @@ class _NewDatePickerState extends State<NewDatePicker> {
             cardColor: kblack,
             dialogTheme: const DialogTheme(backgroundColor: kwhite),
             textTheme: const TextTheme(
-              displayLarge: TextStyle(fontSize: 12.0),
-              bodyLarge: TextStyle(fontSize: 12.0),
+              displayLarge: TextStyle(fontSize: 12.0, color: kblack),
+              bodyLarge: TextStyle(fontSize: 12.0, color: kblack),
             ),
             textButtonTheme: TextButtonThemeData(
               style: TextButton.styleFrom(
-                foregroundColor: kwhite, // button text color
+                foregroundColor: kblack, // button text color
               ),
             ),
             datePickerTheme: const DatePickerThemeData(
@@ -568,12 +568,12 @@ class _NewDatePickerState extends State<NewDatePicker> {
               surfaceTint: kblack,
               primary: primaryColor, // <-- Adjust primary color
               onPrimary: kwhite, // <-- Adjust text color on primary background
-              onSurface: kwhite,
-              surface: kblack,
-              onSecondary: kwhite,
-              onTertiary: kwhite,
-              secondary: kwhite,
-              tertiary: kwhite,
+              onSurface: kblack,
+              surface: kwhite,
+              onSecondary: kblack,
+              onTertiary: kblack,
+              secondary: kblack,
+              tertiary: kblack,
             ),
           ),
           child: child!,

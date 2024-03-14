@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +12,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 
 import '../../controllers/user_controller.dart';
+import '../../core/asset_images.dart';
 import '../../core/constants.dart';
 import '../../utils/api_services.dart';
 import '../../utils/common_widgets.dart';
@@ -51,7 +51,7 @@ class _LoginPageState extends State<LoginPage> {
       "sub_module": "send_otp",
       "type": "viewed",
       "key": "JWT",
-      "secret": "DOPAMINE"
+      "secret": "CUBECLUB"
     };
     userController.createEventlog(eventLogPayload, false);
   }
@@ -157,7 +157,7 @@ class _LoginPageState extends State<LoginPage> {
                           //     "sub_module": "number_enter",
                           //     "type": "initiated",
                           //     "key": "JWT",
-                          //     "secret": "DOPAMINE"
+                          //     "secret": "CUBECLUB"
                           //   };
                           //   log("createAddressAPI ${eventLogPayload.toString()}");
                           //   userController.createEventlog(
@@ -228,7 +228,7 @@ class _LoginPageState extends State<LoginPage> {
                                 //     "sub_module": "number_enter",
                                 //     "type": "initiated",
                                 //     "key": "JWT",
-                                //     "secret": "DOPAMINE"
+                                //     "secret": "CUBECLUB"
                                 //   };
                                 //   log("createAddressAPI ${eventLogPayload.toString()}");
                                 //   userController.createEventlog(
@@ -302,7 +302,7 @@ class _LoginPageState extends State<LoginPage> {
                                     "sub_module": "number_enter",
                                     "type": "initiated",
                                     "key": "JWT",
-                                    "secret": "DOPAMINE"
+                                    "secret": "CUBECLUB"
                                   };
                                   log("createAddressAPI ${eventLogPayload.toString()}");
                                   userController.createEventlog(
@@ -474,7 +474,7 @@ class _LoginPageState extends State<LoginPage> {
                               "type": "completed",
                               "temp_id": storage.read('tempid'),
                               "key": "JWT",
-                              "secret": "DOPAMINE"
+                              "secret": "CUBECLUB"
                             };
                             log(eventLogPayload.toString());
                             userController.createEventlog(
@@ -578,7 +578,7 @@ class _LoginPageState extends State<LoginPage> {
                               "type": "completed",
                               "temp_id": storage.read('tempid'),
                               "key": "JWT",
-                              "secret": "DOPAMINE"
+                              "secret": "CUBECLUB"
                             };
                             log(eventLogPayload.toString());
                             userController.createEventlog(

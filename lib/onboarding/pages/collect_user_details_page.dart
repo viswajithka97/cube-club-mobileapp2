@@ -222,7 +222,7 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
                 };
 
                 log(payload.toString());
-                // userController.addUserDetails(payload);
+                userController.addUserDetails(payload);
 
                 Get.off(
                   () => const AddInterestsPage(),
