@@ -49,20 +49,35 @@ class _LeaderBoardPageState extends State<LeaderBoardPage> {
                         // top three users
                         _Top3Widget(model: controller.leaderBoardData),
                         kheight12,
-                        _MyPointWidget(
-                          model: controller.leaderBoardData
-                              .where((element) =>
-                                  element.userId.toString() ==
-                                  userController.user.value.userId.toString())
-                              .toList()
-                              .first,
-                          position: controller.leaderBoardData.indexWhere(
-                                (element) =>
-                                    element.userId.toString() ==
-                                    userController.user.value.userId.toString(),
-                              ) +
-                              1,
-                        ),
+
+                        controller.leaderBoardData
+                                .where(
+                                  (element) =>
+                                      element.userId.toString() ==
+                                      userController.user.value.userId
+                                          .toString(),
+                                )
+                                .toList()
+                                .isEmpty
+                            ? SizedBox()
+                            : _MyPointWidget(
+                                model: controller.leaderBoardData
+                                    .where(
+                                      (element) =>
+                                          element.userId.toString() ==
+                                          userController.user.value.userId
+                                              .toString(),
+                                    )
+                                    .toList()
+                                    .first,
+                                position: controller.leaderBoardData.indexWhere(
+                                      (element) =>
+                                          element.userId.toString() ==
+                                          userController.user.value.userId
+                                              .toString(),
+                                    ) +
+                                    1,
+                              ),
                         kheight12,
                         _RestUsersWidget(
                           model: controller.leaderBoardData,

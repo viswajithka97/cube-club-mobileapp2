@@ -19,7 +19,6 @@ class CollectUserDetailsPage extends StatefulWidget {
 
 class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
   final userController = Get.find<UserController>();
-  final nameController = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
   final genderList = [
@@ -96,19 +95,8 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
                     ),
                     kheight10,
                     // profile image upload widget
-                    const _ProfileImageUploadWidget(),
+                    _ProfileImageUploadWidget(),
 
-                    // name widget
-
-                    CommmonFormFieldWidget(
-                      controller: nameController,
-                      isRequired: true,
-                      title: "Full Name",
-                      hint: "Type your name here",
-                      onChanged: (p0) {
-                        setState(() {});
-                      },
-                    ),
                     kheight16,
 
                     SizedBox(
@@ -230,7 +218,6 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
                 );
               }
             },
-            // isDisabled: formKey.currentState!.validate() ? false : true,
           ),
         ),
       ),
@@ -239,12 +226,15 @@ class _CollectUserDetailsPageState extends State<CollectUserDetailsPage> {
 }
 
 class _ProfileImageUploadWidget extends StatelessWidget {
-  const _ProfileImageUploadWidget();
+  _ProfileImageUploadWidget();
+  final userController = Get.find<UserController>();
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        userController.uploadProfilePic();
+      },
       child: Container(
         height: 100,
         width: 100,
@@ -254,9 +244,21 @@ class _ProfileImageUploadWidget extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Image.asset(
-              AssetImages.profilePlaceHolder,
-              height: 72,
+            Obx(
+              () => userController.profileUrl.value.isNotEmpty
+                  ? Container(
+                      height: 72,
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: NetworkImage(userController.profileUrl.value),
+                        ),
+                        shape: BoxShape.circle,
+                      ),
+                    )
+                  : Image.asset(
+                      AssetImages.profilePlaceHolder,
+                      height: 72,
+                    ),
             ),
             Align(
               alignment: Alignment.bottomRight,

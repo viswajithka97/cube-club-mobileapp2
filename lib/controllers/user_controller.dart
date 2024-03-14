@@ -4,10 +4,12 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../core/api_end_points/category_end_points.dart';
@@ -20,11 +22,13 @@ import '../onboarding/pages/collect_user_details_page.dart';
 import '../onboarding/pages/login_page.dart';
 import '../root_page/pages/root_page.dart';
 import '../utils/api_services.dart';
+import '../utils/common_widgets.dart';
 import '../utils/global.dart';
 
 class UserController extends GetxController {
   var otp = ''.obs;
   var fullName = ''.obs;
+  var profileUrl = ''.obs;
   var isLoading = false.obs;
   var categoryIds = <int>[].obs;
   var user = UserModel().obs;
@@ -167,13 +171,71 @@ class UserController extends GetxController {
         apiUrl: UserEndPoints.saveDeviceToken,
         params: payload,
       );
-      if (response == true) {
+      if (response != null) {
+        log(response);
         print('token added');
       } else {
         print('token saving error');
       }
     } catch (e, stackTrace) {
       print('Error in save device token =>:: $e  \nStackTrace: $stackTrace');
+    }
+  }
+
+  Future uploadProfilePic() async {
+    try {
+      FilePickerResult? result = await FilePicker.platform.pickFiles(
+        type: FileType.image, allowMultiple: false, allowCompression: true,
+        // allowedExtensions: ['jpg', 'png', 'jpeg'],
+      );
+
+      if (result != null) {
+        log(result.paths.first.toString());
+        CroppedFile? croppedFile = await ImageCropper().cropImage(
+          sourcePath: result.paths.first.toString(),
+          aspectRatioPresets: [
+            CropAspectRatioPreset.square,
+            CropAspectRatioPreset.ratio3x2,
+            CropAspectRatioPreset.original,
+            CropAspectRatioPreset.ratio4x3,
+            CropAspectRatioPreset.ratio16x9
+          ],
+          uiSettings: [
+            AndroidUiSettings(
+                toolbarTitle: 'Crop',
+                toolbarColor: Colors.deepOrange,
+                toolbarWidgetColor: Colors.white,
+                initAspectRatio: CropAspectRatioPreset.original,
+                lockAspectRatio: false),
+            IOSUiSettings(
+              title: 'Crop',
+            ),
+          ],
+        );
+        log("crop_image" + croppedFile!.path.toString());
+        LoadingHelper.showLoading('Uploading...',
+            'Please wait while we upload your profile picture.');
+
+        var payload = {
+          "api_name": "uploadProfileImage",
+          "user_id": user.value.userId.toString(),
+        };
+        ApiServices.uploadImage(
+          path: croppedFile.path,
+          payload: payload,
+          apiUrl: UserEndPoints.uploadProfilePic,
+        ).then((value) {
+          log(value);
+          final jsonMap = json.decode(value);
+          profileUrl.value = jsonMap["data"]["url"];
+          LoadingHelper.hideLoading();
+        });
+      } else {
+        LoadingHelper.hideLoading();
+      }
+      LoadingHelper.hideLoading();
+    } catch (e, stackTrace) {
+      log("error in uploading profile pic $e\n", stackTrace: stackTrace);
     }
   }
 
@@ -224,8 +286,7 @@ class UserController extends GetxController {
       log(response.toString());
       isLoading(false);
     } catch (e, stackTrace) {
-      print(e);
-      print(stackTrace);
+      log("error in fetching categories $e\n", stackTrace: stackTrace);
     } finally {
       isLoading(false);
     }
