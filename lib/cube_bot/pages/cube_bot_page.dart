@@ -45,7 +45,7 @@ class _CubeBotPageState extends State<CubeBotPage> {
       if (value != null) {
         chatBotControler.getU2bChatHistory();
         initSocket();
-      } else {}
+      }
     });
   }
 

@@ -19,6 +19,7 @@ import '../onboarding/pages/collect_user_details_page.dart';
 import '../onboarding/pages/login_page.dart';
 import '../root_page/pages/root_page.dart';
 import '../utils/api_services.dart';
+import '../utils/global.dart';
 
 class UserController extends GetxController {
   var otp = ''.obs;
@@ -276,5 +277,19 @@ class UserController extends GetxController {
       backgroundColor: primaryBGBlack,
     );
     ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
+  }
+
+  logOutFun() {
+    log("loggin out");
+    Get.back();
+    GetStorage storage = GetStorage();
+
+    Get.deleteAll(force: true);
+    Get.reloadAll(force: true);
+
+    storage.erase();
+
+    GlobalBindings().dependencies();
+    Get.offAll(() => const LoginPage());
   }
 }

@@ -1,14 +1,45 @@
+import 'package:Dopamine.fit/core/constants.dart';
+import 'package:Dopamine.fit/home_page/controller/home_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class ExpertPostPage extends StatelessWidget {
+import 'widgets/feed_ui_widget.dart';
+
+class ExpertPostPage extends StatefulWidget {
   const ExpertPostPage({super.key});
 
   @override
+  State<ExpertPostPage> createState() => _ExpertPostPageState();
+}
+
+class _ExpertPostPageState extends State<ExpertPostPage> {
+  final homeController = Get.find<HomeController>();
+  @override
+  void initState() {
+    super.initState();
+    homeController.getExpertFeed();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text("Expert post page"),
-      ),
+    return GetBuilder<HomeController>(
+      id: "expert",
+      builder: (controller) {
+        return ListView.separated(
+          itemBuilder: (context, index) {
+            final model = controller.expertFeedData[index];
+            return Container(
+              padding: EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: kwhite,
+              ),
+              child: FeedUIWidget(model: model),
+            );
+          },
+          separatorBuilder: (context, index) => kheight8,
+          itemCount: controller.expertFeedData.length,
+        );
+      },
     );
   }
 }

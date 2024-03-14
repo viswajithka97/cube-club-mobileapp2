@@ -15,6 +15,8 @@ class AssetImages {
   static const String profilePlaceHolder =
       "assets/images/profile_pic_placeholder.png";
   static const String editIcon = "assets/icons/edit_icon.svg";
+  static const String verified_icon_blue =
+      "assets/icons/verified_icon_blue.svg";
 }
 
 class LoginAssets {

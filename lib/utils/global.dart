@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 
 import '../controllers/user_controller.dart';
 import '../cube_bot/controller/chat_bot_controller.dart';
+import '../home_page/controller/home_controller.dart';
 import '../root_page/controller/root_page_controller.dart';
 import '../store_page/controller/coupon_controller.dart';
 
@@ -12,5 +13,6 @@ class GlobalBindings extends Bindings {
     Get.put(RootPageController(), permanent: true);
     Get.put(CouponController(), permanent: true);
     Get.put(ChatBotController(), permanent: true);
+    Get.put(HomeController(), permanent: true);
   }
 }

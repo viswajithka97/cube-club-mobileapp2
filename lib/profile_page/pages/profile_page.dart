@@ -46,27 +46,35 @@ class _ProfilePageState extends State<ProfilePage> {
         centerTitle: true,
         toolbarHeight: 150,
         title: Obx(
-          () => Column(
+          () => Stack(
             children: [
-              ProfilePicWidget(
-                imageUrl: userController.user.value.userProfileImage!,
-                firstLetter: "",
-              ),
-              kheight10,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              Column(
                 children: [
-                  Text(
-                    userController.user.value.firstName.toString(),
-                    style: Theme.of(context).textTheme.displayLarge,
+                  ProfilePicWidget(
+                    imageUrl: userController.user.value.userProfileImage!,
+                    firstLetter: "",
                   ),
-                  kwidth10,
-                  Image.asset(
-                    AssetImages.verifiedIcon,
-                    height: 27,
-                    width: 24,
+                  kheight10,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        userController.user.value.firstName.toString(),
+                        style: Theme.of(context).textTheme.displayLarge,
+                      ),
+                      kwidth10,
+                      Image.asset(
+                        AssetImages.verifiedIcon,
+                        height: 27,
+                        width: 24,
+                      ),
+                    ],
                   ),
                 ],
+              ),
+              Align(
+                alignment: Alignment.topRight,
+                child: _OptionsMenu(userController: userController),
               ),
             ],
           ),
@@ -104,6 +112,7 @@ class _ProfilePageState extends State<ProfilePage> {
             ],
           ),
         ),
+        actions: [],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -144,6 +153,64 @@ class _ProfilePageState extends State<ProfilePage> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _OptionsMenu extends StatelessWidget {
+  const _OptionsMenu({
+    required this.userController,
+  });
+
+  final UserController userController;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton<int>(
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(12),
+        bottomLeft: Radius.circular(12),
+        bottomRight: Radius.circular(12),
+      )),
+      icon: const Icon(Icons.more_vert, color: kblack),
+      onSelected: (item) {
+        if (item == 1) {
+          userController.logOutFun();
+        }
+      },
+      itemBuilder: (context) => [
+        PopupMenuItem<int>(
+          value: 0,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Report',
+                style: TextStyle(
+                  color: Color(0xFFFF4040),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: -0.32,
+                ),
+              ),
+              kwidth5,
+            ],
+          ),
+        ),
+        PopupMenuItem<int>(
+          value: 1,
+          child: Text(
+            "Log out",
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              letterSpacing: -0.2,
+              color: Color(0xffFC3939),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

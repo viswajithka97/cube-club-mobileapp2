@@ -1,4 +1,5 @@
 import 'package:Dopamine.fit/core/asset_images.dart';
+import 'package:Dopamine.fit/home_page/controller/home_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -21,16 +22,23 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage>
     with SingleTickerProviderStateMixin {
   TabController? _tabController;
+  final homeController = Get.find<HomeController>();
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    homeController.getExpertFeed();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: scaffoldColor1,
+      appBar: AppBar(
+        backgroundColor: kwhite,
+        toolbarHeight: 0,
+      ),
       body: SafeArea(
         child: NestedScrollView(
             headerSliverBuilder: (context, innerBoxIsScrolled) {
