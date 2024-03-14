@@ -2,6 +2,7 @@
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 
 import '../../connect_sdk/pages/connect_sdk.dart';
@@ -11,9 +12,15 @@ import '../../profile_page/pages/profile_page.dart';
 import '../../store_page/pages/store_page.dart';
 import '../controller/root_page_controller.dart';
 import 'widgets/bottom_nav_bar_widget.dart';
+import 'widgets/welcome_popup.dart';
 
 class RootPage extends StatefulWidget {
-  const RootPage({super.key});
+  const RootPage({
+    super.key,
+    this.popupType = "",
+  });
+
+  final String popupType;
 
   @override
   _RootPageState createState() => _RootPageState();
@@ -22,17 +29,8 @@ class RootPage extends StatefulWidget {
 List<CameraDescription> cameras = <CameraDescription>[];
 
 class _RootPageState extends State<RootPage> {
+  final rootPageController = Get.put(RootPageController());
   final userController = Get.find<UserController>();
-  @override
-  void initState() {
-    super.initState();
-    getCameras();
-    userController.getUserActivityList();
-  }
-
-  getCameras() async {
-    cameras = await availableCameras();
-  }
 
   final _widgetList = [
     const HomePage(),
@@ -40,7 +38,24 @@ class _RootPageState extends State<RootPage> {
     const StorePage(),
     const ProfilePage(),
   ];
-  final rootPageController = Get.put(RootPageController());
+
+  @override
+  void initState() {
+    super.initState();
+    getCameras();
+    userController.getUserActivityList();
+
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      if (widget.popupType == "welcome") {
+        welcomePopup(context);
+      }
+    });
+  }
+
+  getCameras() async {
+    cameras = await availableCameras();
+  }
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<RootPageController>(

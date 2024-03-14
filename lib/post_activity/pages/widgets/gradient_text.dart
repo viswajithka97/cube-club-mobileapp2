@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 
 class GradientText extends StatelessWidget {
   final String text;
-  GradientText({super.key, required this.text});
+  final TextStyle? style;
+  GradientText({super.key, required this.text, this.style});
 
   @override
   Widget build(BuildContext context) {
@@ -20,16 +21,21 @@ class GradientText extends StatelessWidget {
     );
     return Text(
       text,
-      style: TextStyle(
-        fontSize: 60,
-        fontWeight: FontWeight.w700,
-        fontFamily: poppinsFont,
-        letterSpacing: -0.7,
-        fontStyle: FontStyle.italic,
-      ).copyWith(
-        // Apply the shader to the text
-        foreground: Paint()..shader = shader,
-      ),
+      style: style != null
+          ? style!.copyWith(
+              // Apply the shader to the text
+              foreground: Paint()..shader = shader,
+            )
+          : TextStyle(
+              fontSize: 60,
+              fontWeight: FontWeight.w700,
+              fontFamily: poppinsFont,
+              letterSpacing: -0.7,
+              fontStyle: FontStyle.italic,
+            ).copyWith(
+              // Apply the shader to the text
+              foreground: Paint()..shader = shader,
+            ),
       textAlign: TextAlign.center,
     );
   }

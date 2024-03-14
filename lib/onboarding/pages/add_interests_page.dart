@@ -111,7 +111,12 @@ class _AddInterestsPageState extends State<AddInterestsPage> {
 
               userController.addUserDetails(payload);
 
-              Get.off(() => const RootPage(), transition: Transition.cupertino);
+              Get.off(
+                () => const RootPage(
+                  popupType: "welcome",
+                ),
+                transition: Transition.cupertino,
+              );
             } else {
               showDialog(
                 context: context,

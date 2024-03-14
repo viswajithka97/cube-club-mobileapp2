@@ -18,6 +18,9 @@ class AssetImages {
   static const String verifiedIcon = "assets/icons/verified_icon.png";
   static const String verified_icon_blue =
       "assets/icons/verified_icon_blue.svg";
+
+  static const String welcome_coins_icon =
+      "assets/icons/welcome_coins_icon.svg";
 }
 
 class LoginAssets {
