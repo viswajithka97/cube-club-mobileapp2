@@ -8,6 +8,7 @@ import 'package:Dopamine.fit/warranty_flow/pages/widgets/qr_scan_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants.dart';
@@ -16,7 +17,8 @@ import '../../../utils/common_widgets.dart';
 void addProductPopup({
   required BuildContext context,
 }) {
-  final productNameController = TextEditingController();
+  final productController = Get.find<CubeWarrantyController>();
+  final _formKey = GlobalKey<FormState>();
   showDialog(
     context: context,
     builder: (BuildContext context) => Dialog(
@@ -69,28 +71,98 @@ void addProductPopup({
               ),
 
               kheight16,
-              GestureDetector(
-                onTap: () {
-                  _selectProductSheet(productNameController);
-                  log("pr");
-                },
-                child: CommmonFormFieldWidget(
-                  isEnabled: false,
-                  controller: productNameController,
-                  isRequired: true,
-                  title: "Select your Product",
-                  isTextBlack: true,
-                  hint: "",
-                  onChanged: (p0) {
-                    // setState(() {});
-                  },
+              Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        _selectProductSheet(
+                            productController.productNameController);
+                      },
+                      child: CommmonFormFieldWidget(
+                        isEnabled: false,
+                        controller: productController.productNameController,
+                        isRequired: true,
+                        title: "Select your Product",
+                        isTextBlack: true,
+                        hint: "",
+                        onChanged: (p0) {
+                          // setState(() {});
+                        },
+                      ),
+                    ),
+                    kheight12,
+                    GetBuilder<CubeWarrantyController>(
+                        id: "channel-list",
+                        builder: (control) {
+                          return CommonDropDownWidget(
+                            isRequired: true,
+                            title: "Select purchased from",
+                            hint: "",
+                            onChanged: (value) {
+                              productController.channelTextController.text =
+                                  value.toString();
+                              // setState(() {});
+                            },
+                            items: productController
+                                .channelList.value.purchaseChannel!
+                                .map<DropdownMenuItem<String>>((model) {
+                              return DropdownMenuItem<String>(
+                                value: model.toString(),
+                                child: Text(
+                                  model.toString(),
+                                  style: const TextStyle(
+                                    color: Color(0xFF0A0A0A),
+                                    fontSize: 14,
+                                    fontFamily: 'Poppins',
+                                    fontWeight: FontWeight.w600,
+                                    height: 0,
+                                  ),
+                                ),
+                                onTap: () {
+                                  productController.channelTextController.text =
+                                      model.toString();
+                                },
+                              );
+                            }).toList(),
+                          );
+                        }),
+                  ],
                 ),
               ),
               kheight20,
 
+              Row(
+                children: [
+                  Icon(
+                    Icons.info_outline,
+                    color: Color(0xffCCCCC9),
+                  ),
+                  Gap(2),
+                  SizedBox(
+                    width: Get.width / 2,
+                    child: Text(
+                      "Scan the QR from the warranty card came along with the product",
+                      style: TextStyle(
+                        color: Color(0xffCCCCC9),
+                        fontFamily: poppinsFont,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: -0.2,
+                      ),
+                    ),
+                  )
+                ],
+              ),
+              kheight20,
               GestureDetector(
-                onTap: () {
-                  Get.to(() => QRViewExample());
+                onTap: () async {
+                  if (_formKey.currentState!.validate()) {
+                    await Get.to(
+                      () => QRScanPage(),
+                    );
+                  }
                 },
                 child: Container(
                   height: 50,
@@ -194,7 +266,7 @@ Future<dynamic> _selectProductSheet(TextEditingController textcontroller) {
                         onTap: () {
                           productController.selectedValue.value =
                               model.productName.capitalizeFirst.toString();
-                          productController.categorySkuCode.value =
+                          productController.sku_code.value =
                               productController.fullProductListModel
                                   .firstWhere(
                                     (element) =>
@@ -219,8 +291,7 @@ Future<dynamic> _selectProductSheet(TextEditingController textcontroller) {
                                   )
                                   .eanCode
                                   .toString();
-                          log("message" +
-                              productController.categorySkuCode.value);
+                          log("message" + productController.sku_code.value);
                           Get.back();
                           productController.update(["viewProducts"]);
                         },

@@ -2,12 +2,13 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:Dopamine.fit/controllers/user_controller.dart';
+import 'package:Dopamine.fit/core/api_end_points/warranty_end_points.dart';
+import 'package:Dopamine.fit/warranty_flow/model/channel_list_model.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../utils/api_services.dart';
-import '../../utils/common_widgets.dart';
 import '../model/full_product_model.dart';
 import '../model/my_products_model.dart';
 import '../model/product_videos_model.dart';
@@ -17,19 +18,26 @@ class CubeWarrantyController extends GetxController {
   List<FullProductListModel> searchProductListModel = [];
   List<ProductVideos> productVideos = [];
 
+  var channelList = ChannelListModel().obs;
+
   List<MyproductsModel> myproductsModel = [];
   final userController = Get.find<UserController>();
 
   var selectedValue = "".obs;
-  var categorySkuCode = "".obs;
+  var sku_code = "".obs;
   var ean_code = "".obs;
 
-  var isWebPageLoading = false.obs;
+  // qr link
+  var qrCodeLink = "".obs;
 
-  String invoiceType = "";
   bool containsFAQ = false;
   bool containsDemo = false;
   bool containsPromo = false;
+
+  // text controllers
+
+  final productNameController = TextEditingController();
+  final channelTextController = TextEditingController();
 
   FilePickerResult? result;
 
@@ -44,7 +52,7 @@ class CubeWarrantyController extends GetxController {
     update();
     try {
       final response = await ApiServices().apiPostMethod(
-        apiUrl: '/api/v1/dashboard/userProdInvoice',
+        apiUrl: WarrantyEndPoinst.getMyProducts,
         params: payload,
       );
       if (response != null) {
@@ -57,7 +65,9 @@ class CubeWarrantyController extends GetxController {
         );
         update();
       }
-    } catch (e) {}
+    } catch (e, stackTrace) {
+      log("error in get my products $e \n", stackTrace: stackTrace);
+    }
   }
 
   Future getAllProducts() async {
@@ -69,7 +79,7 @@ class CubeWarrantyController extends GetxController {
     update();
     try {
       final response = await ApiServices().apiPostMethod(
-        apiUrl: '/api/v1/dashboard/addProductDetails',
+        apiUrl: WarrantyEndPoinst.getAllProducts,
         params: payload,
       );
       if (response != null) {
@@ -83,110 +93,66 @@ class CubeWarrantyController extends GetxController {
         searchProductListModel = fullProductListModel;
         update(["viewProducts"]);
       }
-    } catch (e) {}
-  }
-
-  var invoicepath = "".obs;
-
-  final ImagePicker picker = ImagePicker();
-
-  Future getFile({
-    required String filetype,
-    required String skuCode,
-    required int productId,
-    required String eanCode,
-  }) async {
-    if (filetype == 'images') {
-      result = await FilePicker.platform.pickFiles(
-        type: FileType.image,
-        allowMultiple: false,
-        dialogTitle: 'Select a file',
-        allowCompression: true,
-      );
-      invoicepath.value = result!.paths[0].toString();
-      invoiceType = "Gallery_image.jpg";
-      update(["id"]);
-      log("gallery " + invoicepath.value);
-    } else if (filetype == "camera") {
-      final res = await picker.pickImage(source: ImageSource.camera);
-
-      invoicepath.value = res!.path.toString();
-      invoiceType = "Camera_image.jpg";
-      update(["id"]);
-      log("camera " + invoicepath.value);
-    } else {
-      result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowMultiple: false,
-        dialogTitle: 'Select a file',
-        allowedExtensions: ['pdf'],
-        allowCompression: true,
-      );
-      invoicepath.value = result!.paths[0].toString();
-      invoiceType = "Invoice.pdf";
-      update(["id"]);
-      log("pdf " + invoicepath.value);
+    } catch (e, stackTrace) {
+      log("error in get all products $e \n", stackTrace: stackTrace);
     }
-
-    uploadInvoice(skuCode: skuCode, file: invoicepath.value, eanCode: eanCode);
-    return true;
   }
 
-  Future uploadInvoice({
-    required String skuCode,
-    required String? file,
-    required String eanCode,
-    int invoiceId = 0,
-  }) async {
-    var payload = invoiceId != 0
-        ? {
-            "api_name": "uploadProdInvoice",
-            "user_id": userController.user.value.userId.toString(),
-            "sku_code": skuCode.toString(),
-            "category": "invoice",
-            "invoice_id": invoiceId.toString(),
-            "ean_code": eanCode,
-          }
-        : {
-            "api_name": "uploadProdInvoice",
-            "user_id": userController.user.value.userId.toString(),
-            "sku_code": skuCode.toString(),
-            "category": "invoice",
-            "ean_code": eanCode,
-          };
+  Future getChannelList() async {
+    var payload = {
+      "api_name": "getProductDetails",
+    };
     log(payload.toString());
     update();
     try {
-      LoadingHelper.showLoading();
-
-      final response = await ApiServices.uploadImage(
-        apiUrl: '/api/v1/upload/uploadProdInvoice',
-        path: file!,
-        payload: payload,
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: WarrantyEndPoinst.getChannelList,
+        params: payload,
       );
       if (response != null) {
-        LoadingHelper.hideLoading();
-
-        print(response.toString());
-        getMyProducts();
-        update(["valuenotempty"]);
-        update();
-        return true;
+        log(response.toString());
+        final jsonMap = json.decode(response);
+        channelList.value = ChannelListModel.fromJson(jsonMap["data"]);
+        ;
+        update(["channel-list"]);
       }
-    } catch (e) {}
+    } catch (e, stackTrace) {
+      log("error in get channel list $e \n", stackTrace: stackTrace);
+    }
+  }
+
+  Future addProductDetails() async {
+    var payload = {
+      "api_name": "uploadProdInvoice",
+      "user_id": userController.user.value.userId.toString(),
+      "sku_code": sku_code.value,
+      "ean_code": ean_code.value,
+      "channel": channelTextController.text,
+    };
+    log(payload.toString());
+    try {
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: WarrantyEndPoinst.addProductDetails,
+        params: payload,
+      );
+      if (response != null) {
+        log("add product response \n $response");
+        getMyProducts();
+      }
+    } catch (e, stackTrace) {
+      log("error in add product for warranty $e \n", stackTrace: stackTrace);
+    }
   }
 
   Future getProductVideos({required String ean_code}) async {
     var payload = {
       "api_name": "getProductVideos",
-      "EAN_code":
-          //  ean_code == "" ? "8906084412178" :
-          ean_code,
+      "EAN_code": ean_code,
     };
     log("getProductVideos+payload" + payload.toString());
     try {
       final response = await ApiServices().apiPostMethod(
-        apiUrl: '/api/v1/circle/getProductVideos',
+        apiUrl: WarrantyEndPoinst.getProductVideos,
         params: payload,
       );
       if (response != null) {
@@ -211,6 +177,11 @@ class CubeWarrantyController extends GetxController {
 
         update();
       }
-    } catch (e) {}
+    } catch (e, stackTrace) {
+      log(
+        "error in get product videos with eancode  $e \n",
+        stackTrace: stackTrace,
+      );
+    }
   }
 }

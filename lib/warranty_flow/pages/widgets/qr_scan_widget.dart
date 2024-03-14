@@ -4,18 +4,19 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:Dopamine.fit/warranty_flow/controller/cube_warranty_controller.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 
-class QRViewExample extends StatefulWidget {
-  const QRViewExample({Key? key}) : super(key: key);
+class QRScanPage extends StatefulWidget {
+  const QRScanPage({Key? key}) : super(key: key);
 
   @override
-  State<StatefulWidget> createState() => _QRViewExampleState();
+  State<StatefulWidget> createState() => _QRScanPageState();
 }
 
-class _QRViewExampleState extends State<QRViewExample> {
+class _QRScanPageState extends State<QRScanPage> {
   final productController = Get.find<CubeWarrantyController>();
   Barcode? result;
   QRViewController? controller;
@@ -30,6 +31,33 @@ class _QRViewExampleState extends State<QRViewExample> {
       controller!.pauseCamera();
     }
     controller!.resumeCamera();
+  }
+
+  bool is_scanned = false;
+
+  getUrl() async {
+    if (productController.qrCodeLink.value.isNotEmpty) {
+      final url = await findRedirectUrl(productController.qrCodeLink.value);
+      log(url);
+      if (url.isNotEmpty) {
+        productController.qrCodeLink.value = url;
+
+        log("not empty");
+        final code = productController.qrCodeLink.value.split("=").last;
+        log(productController.sku_code.value);
+        log(productController.ean_code.value);
+        log(code);
+        if (code == productController.sku_code.value ||
+            code == productController.ean_code.value) {
+          log("sku code is equal");
+          productController.addProductDetails();
+          Get.back(result: true);
+          Get.back(result: true);
+        } else {
+          log("not equal");
+        }
+      }
+    }
   }
 
   @override
@@ -64,16 +92,38 @@ class _QRViewExampleState extends State<QRViewExample> {
     );
   }
 
-  void _onQRViewCreated(QRViewController controller) {
+  void _onQRViewCreated(QRViewController controller) async {
     setState(() {
       this.controller = controller;
     });
-    controller.scannedDataStream.listen((scanData) {
-      setState(() {
+    controller.scannedDataStream.listen(
+      (scanData) async {
         result = scanData;
         log(result!.code.toString());
-      });
-    });
+        if (result!.code!.isNotEmpty) {
+          productController.qrCodeLink.value = result!.code.toString();
+        }
+        if (is_scanned == false) {
+          getUrl();
+        }
+        setState(() {
+          is_scanned = true;
+        });
+      },
+    );
+  }
+
+  Future<String> findRedirectUrl(String url) async {
+    Dio dio = Dio();
+    try {
+      final response = await dio.get(url);
+      // The final URL after redirects
+      print("Final URL: ${response.realUri}");
+      return response.realUri.toString();
+    } catch (e) {
+      print("Error: $e");
+    }
+    return "";
   }
 
   void _onPermissionSet(BuildContext context, QRViewController ctrl, bool p) {

@@ -31,6 +31,7 @@ class _MyProductsPageState extends State<MyProductsPage> {
     super.initState();
     productController.getAllProducts();
     productController.getMyProducts();
+    productController.getChannelList();
   }
 
   String selectedValue = "Select Products";
@@ -65,8 +66,6 @@ class _MyProductsPageState extends State<MyProductsPage> {
             child: GestureDetector(
               onTap: () {
                 selectedValue = "Select Products";
-
-                productController.invoicepath.value = "";
                 addProductPopup(context: context);
               },
               child: Icon(
@@ -85,40 +84,41 @@ class _MyProductsPageState extends State<MyProductsPage> {
                 )
               : AnimationLimiter(
                   child: ListView.builder(
-                      itemCount: productController.myproductsModel.length,
-                      itemBuilder: (context, index) {
-                        final model = productController.myproductsModel[index];
-                        return AnimationConfiguration.staggeredList(
-                          position: index,
-                          child: SlideAnimation(
-                            verticalOffset: 200.0,
-                            child: FadeInAnimation(
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 10,
-                                ),
-                                child: SingleChildScrollView(
-                                  child: Column(
-                                    children: [
-                                      Bounceable(
-                                        onTap: () {
-                                          Get.to(
-                                            () => ProductDetailedView(
-                                                index: index),
-                                            transition: Transition.cupertino,
-                                          );
-                                        },
-                                        child: _productCardWidget(model),
-                                      )
-                                    ],
-                                  ),
+                    itemCount: productController.myproductsModel.length,
+                    itemBuilder: (context, index) {
+                      final model = productController.myproductsModel[index];
+                      return AnimationConfiguration.staggeredList(
+                        position: index,
+                        child: SlideAnimation(
+                          verticalOffset: 200.0,
+                          child: FadeInAnimation(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 10,
+                              ),
+                              child: SingleChildScrollView(
+                                child: Column(
+                                  children: [
+                                    Bounceable(
+                                      onTap: () {
+                                        Get.to(
+                                          () =>
+                                              ProductDetailedView(index: index),
+                                          transition: Transition.cupertino,
+                                        );
+                                      },
+                                      child: _productCardWidget(model),
+                                    )
+                                  ],
                                 ),
                               ),
                             ),
                           ),
-                        );
-                      }),
+                        ),
+                      );
+                    },
+                  ),
                 );
         },
       ),
