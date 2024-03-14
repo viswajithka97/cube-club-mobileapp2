@@ -1,14 +1,46 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class ClubPostView extends StatelessWidget {
+import '../../core/constants.dart';
+import '../controller/home_controller.dart';
+import 'widgets/feed_ui_widget.dart';
+
+class ClubPostView extends StatefulWidget {
   const ClubPostView({super.key});
 
   @override
+  State<ClubPostView> createState() => _ClubPostViewState();
+}
+
+class _ClubPostViewState extends State<ClubPostView> {
+  final homeController = Get.find<HomeController>();
+
+  @override
+  void initState() {
+    super.initState();
+    homeController.getClubFeed();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text("Club post page"),
-      ),
+    return GetBuilder<HomeController>(
+      id: "club",
+      builder: (controller) {
+        return ListView.separated(
+          itemBuilder: (context, index) {
+            final model = controller.clubFeedData[index];
+            return Container(
+              padding: EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: kwhite,
+              ),
+              child: FeedUIWidget(model: model),
+            );
+          },
+          separatorBuilder: (context, index) => kheight8,
+          itemCount: controller.clubFeedData.length,
+        );
+      },
     );
   }
 }

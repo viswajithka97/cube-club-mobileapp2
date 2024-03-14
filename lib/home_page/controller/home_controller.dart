@@ -28,7 +28,6 @@ class HomeController extends GetxController {
 
   Future getExpertFeed() async {
     try {
-      log("squad user id" + userController.user.value.userId.toString());
       final payload = {
         "api_name": "getChatFeed",
         "user_id": userController.user.value.userId.toString(),
@@ -36,7 +35,7 @@ class HomeController extends GetxController {
       };
       log(payload.toString());
       final response = await ApiServices().apiPostMethod(
-        apiUrl: HomePageApiEndPoints.getExpertFeed,
+        apiUrl: HomePageApiEndPoints.getFeedData,
         params: payload,
       );
 
@@ -53,6 +52,35 @@ class HomeController extends GetxController {
       }
     } catch (e, stackTrace) {
       log("error in get expert feed $e \n", stackTrace: stackTrace);
+    }
+  }
+
+  Future getClubFeed() async {
+    try {
+      final payload = {
+        "api_name": "getChatFeed",
+        "user_id": userController.user.value.userId.toString(),
+        "is_expert": 0,
+      };
+      log(payload.toString());
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: HomePageApiEndPoints.getFeedData,
+        params: payload,
+      );
+
+      if (response != null) {
+        final jsonMap = json.decode(response);
+        clubFeedData = List<FeedDataModel>.from(
+          jsonMap["data"].map(
+            (x) => FeedDataModel.fromJson(x),
+          ),
+        );
+
+        update(["club"]);
+        return true;
+      }
+    } catch (e, stackTrace) {
+      log("error in get club feed $e \n", stackTrace: stackTrace);
     }
   }
 

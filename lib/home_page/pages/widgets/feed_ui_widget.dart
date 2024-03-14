@@ -55,6 +55,7 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
 
   Row _topSection() {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
@@ -112,7 +113,7 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
               ),
               child: Center(
                 child: Text(
-                  widget.model.category!,
+                  widget.model.category.toString(),
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 12,
