@@ -47,20 +47,11 @@ int meditaion_category_id = 16;
 int early_bird_category_id = 37;
 int transform_category_id = 45;
 
-// developer account client id
-// String spotifyClientId =
-//     "05a0a49a48c147e38cab9007d5aff10e"; // viswajith spotify account
-String spotifyClientId =
-    "77f0146522ba4336a27af8cf7d9c0db4"; // dopamine spotify account
-String spotifyRedirectUrl = "Dopamine://";
-String spotifySongUri =
-    "https://open.spotify.com/playlist/50uVfYwOg301GbCEPi7Lqv?si=1b43abed3ba74350";
-
 String BASE_URL = EnvConfig.ENV.toLowerCase() == 'local'
     ? localHostUrl
     : EnvConfig.ENV.toLowerCase() == 'dev'
         ? "http://cubeclub-stag-api.eba-umag6muz.ap-south-1.elasticbeanstalk.com"
-        : "prod-url";
+        : "http://cubeclub-prod-api.eba-umag6muz.ap-south-1.elasticbeanstalk.com";
 
 // overlay style
 

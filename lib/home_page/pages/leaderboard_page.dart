@@ -1,6 +1,7 @@
 import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/core/constants.dart';
+import 'package:Dopamine.fit/home_page/models/leaderboard_model.dart';
 import 'package:Dopamine.fit/profile_page/pages/widgets/profile_picture_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -8,9 +9,23 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 import '../../utils/common_widgets.dart';
+import '../controller/home_controller.dart';
 
-class LeaderBoardPage extends StatelessWidget {
+class LeaderBoardPage extends StatefulWidget {
   LeaderBoardPage({super.key});
+
+  @override
+  State<LeaderBoardPage> createState() => _LeaderBoardPageState();
+}
+
+class _LeaderBoardPageState extends State<LeaderBoardPage> {
+  final homeController = Get.find<HomeController>();
+
+  @override
+  void initState() {
+    super.initState();
+    homeController.getLeaderBoardData();
+  }
 
   final userController = Get.find<UserController>();
 
@@ -18,30 +33,47 @@ class LeaderBoardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: scaffoldColor1,
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          children: [
-            _TopParticipantsWidget(),
-            kheight12,
-            // top three users
-            _Top3Widget(userController: userController),
-            kheight12,
-            _MyPointWidget(userController: userController),
-            kheight12,
-            _RestUsersWidget(
-              userController: userController,
-            )
-          ],
-        ),
-      ),
+      body: GetBuilder<HomeController>(
+          id: "leaderboard",
+          builder: (controller) {
+            return SingleChildScrollView(
+              padding: EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _TopParticipantsWidget(),
+                  kheight12,
+                  // top three users
+                  _Top3Widget(model: controller.leaderBoardData),
+                  kheight12,
+                  _MyPointWidget(
+                    model: controller.leaderBoardData
+                        .where((element) =>
+                            element.userId.toString() ==
+                            userController.user.value.userId.toString())
+                        .toList()
+                        .first,
+                    position: controller.leaderBoardData.indexWhere(
+                          (element) =>
+                              element.userId.toString() ==
+                              userController.user.value.userId.toString(),
+                        ) +
+                        1,
+                  ),
+                  kheight12,
+                  _RestUsersWidget(
+                    model: controller.leaderBoardData,
+                  )
+                ],
+              ),
+            );
+          }),
     );
   }
 }
 
 class _RestUsersWidget extends StatelessWidget {
-  final UserController userController;
-  const _RestUsersWidget({required this.userController});
+  final List<LeaderBoardModel> model;
+  const _RestUsersWidget({required this.model});
 
   @override
   Widget build(BuildContext context) {
@@ -52,25 +84,29 @@ class _RestUsersWidget extends StatelessWidget {
       child: ListView.separated(
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
-        itemBuilder: (context, index) => _UserDetailsWidget(
-          name: userController.user.value.firstName!,
-          count: "${index + 1}",
-          workout_count: 76,
-          coins: userController.user.value.totalCoins.toString(),
-          is_black: true,
-          is_leading: index == 0 ? true : false,
-          profile_img: userController.user.value.userProfileImage.toString(),
-        ),
+        itemBuilder: (context, count) {
+          final index = count + 3;
+          return _UserDetailsWidget(
+            name: model[index].firstName!,
+            count: "${index + 1}",
+            workout_count: 76,
+            coins: model[index].totalCoins.toString(),
+            is_black: true,
+            is_leading: index == 0 ? true : false,
+            profile_img: model[index].userProfileImage ?? "",
+          );
+        },
         separatorBuilder: (context, index) => kheight12,
-        itemCount: 25,
+        itemCount: model.length - 3,
       ),
     );
   }
 }
 
 class _MyPointWidget extends StatelessWidget {
-  final UserController userController;
-  const _MyPointWidget({required this.userController});
+  final LeaderBoardModel model;
+  final int position;
+  const _MyPointWidget({required this.model, required this.position});
 
   @override
   Widget build(BuildContext context) {
@@ -79,13 +115,13 @@ class _MyPointWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 16),
       color: kwhite,
       child: _UserDetailsWidget(
-        name: userController.user.value.firstName!,
-        count: "75",
-        workout_count: 76,
-        coins: userController.user.value.totalCoins.toString(),
+        name: model.firstName!,
+        count: position > 9 ? "$position" : "$position",
+        workout_count: model.totalActivities!,
+        coins: model.totalCoins.toString(),
         is_black: true,
-        is_leading: true,
-        profile_img: userController.user.value.userProfileImage.toString(),
+        is_leading: position > 20 ? false : true,
+        profile_img: model.userProfileImage ?? "",
       ),
     );
   }
@@ -93,10 +129,10 @@ class _MyPointWidget extends StatelessWidget {
 
 class _Top3Widget extends StatelessWidget {
   const _Top3Widget({
-    required this.userController,
+    required this.model,
   });
 
-  final UserController userController;
+  final List<LeaderBoardModel> model;
 
   @override
   Widget build(BuildContext context) {
@@ -105,22 +141,22 @@ class _Top3Widget extends StatelessWidget {
       borderRadius: kradius8,
       color: kblack,
       child: ListView.separated(
-          padding: EdgeInsets.only(bottom: 4),
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemBuilder: (context, index) {
-            return _UserDetailsWidget(
-              name: userController.user.value.firstName!,
-              count: "${index + 1}",
-              workout_count: 76,
-              coins: userController.user.value.totalCoins!.toString(),
-              is_leading: true,
-              profile_img:
-                  userController.user.value.userProfileImage.toString(),
-            );
-          },
-          separatorBuilder: (context, index) => kheight14,
-          itemCount: 3),
+        padding: EdgeInsets.only(bottom: 4),
+        shrinkWrap: true,
+        physics: NeverScrollableScrollPhysics(),
+        itemBuilder: (context, index) {
+          return _UserDetailsWidget(
+            name: model[index].firstName!,
+            count: "${index + 1}",
+            workout_count: 76,
+            coins: model[index].totalCoins!.toString(),
+            is_leading: true,
+            profile_img: model[index].userProfileImage ?? "",
+          );
+        },
+        separatorBuilder: (context, index) => kheight14,
+        itemCount: model.length > 3 ? 3 : model.length,
+      ),
     );
   }
 }

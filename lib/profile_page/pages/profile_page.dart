@@ -180,24 +180,24 @@ class _OptionsMenu extends StatelessWidget {
         }
       },
       itemBuilder: (context) => [
-        PopupMenuItem<int>(
-          value: 0,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Report',
-                style: TextStyle(
-                  color: Color(0xFFFF4040),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  letterSpacing: -0.32,
-                ),
-              ),
-              kwidth5,
-            ],
-          ),
-        ),
+        // PopupMenuItem<int>(
+        //   value: 0,
+        //   child: Row(
+        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //     children: [
+        //       Text(
+        //         'Report',
+        //         style: TextStyle(
+        //           color: Color(0xFFFF4040),
+        //           fontSize: 16,
+        //           fontWeight: FontWeight.w500,
+        //           letterSpacing: -0.32,
+        //         ),
+        //       ),
+        //       kwidth5,
+        //     ],
+        //   ),
+        // ),
         PopupMenuItem<int>(
           value: 1,
           child: Text(

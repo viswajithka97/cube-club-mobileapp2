@@ -25,12 +25,14 @@ class ProfilePicWidget extends StatelessWidget {
             width: width,
             decoration:
                 BoxDecoration(color: backgroundColor, shape: BoxShape.circle),
-            child: Text(
-              firstLetter,
-              style: const TextStyle(
-                fontWeight: FontWeight.w600,
-                color: kwhite,
-                fontSize: 20,
+            child: Center(
+              child: Text(
+                firstLetter,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: kblack,
+                  fontSize: 20,
+                ),
               ),
             ),
           )
@@ -44,12 +46,14 @@ class ProfilePicWidget extends StatelessWidget {
                 width: width,
                 decoration: BoxDecoration(
                     color: backgroundColor, shape: BoxShape.circle),
-                child: Text(
-                  firstLetter,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: kwhite,
-                    fontSize: 20,
+                child: Center(
+                  child: Text(
+                    firstLetter,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: kwhite,
+                      fontSize: 20,
+                    ),
                   ),
                 ),
               );
@@ -60,12 +64,14 @@ class ProfilePicWidget extends StatelessWidget {
                   color: backgroundColor,
                   shape: BoxShape.circle,
                 ),
-                child: Text(
-                  firstLetter,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: kwhite,
-                    fontSize: 20,
+                child: Center(
+                  child: Text(
+                    firstLetter,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: kwhite,
+                      fontSize: 20,
+                    ),
                   ),
                 ),
               );

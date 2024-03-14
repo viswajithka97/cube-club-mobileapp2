@@ -9,9 +9,11 @@ import 'package:get_storage/get_storage.dart';
 import '../../utils/api_services.dart';
 import '../models/comments_model.dart';
 import '../models/feed_model.dart';
+import '../models/leaderboard_model.dart';
 
 class HomeController extends GetxController {
   final userController = Get.find<UserController>();
+  List<LeaderBoardModel> leaderBoardData = [];
 
   List<FeedDataModel> expertFeedData = [];
   List<FeedDataModel> clubFeedData = [];
@@ -184,7 +186,35 @@ class HomeController extends GetxController {
     if (response != null) {
       log(response.toString());
       getComments(post_id: post_id);
+      getExpertFeed();
+      getClubFeed();
       return true;
+    }
+  }
+
+  Future getLeaderBoardData() async {
+    var payload = {
+      "api_name": "getLeaderboardStats",
+      "user_id": userController.user.value.userId,
+    };
+    log(payload.toString());
+    try {
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: HomePageApiEndPoints.getLeaderBoardData,
+        params: payload,
+      );
+
+      if (response != null) {
+        final jsonMap = json.decode(response);
+        leaderBoardData = List<LeaderBoardModel>.from(
+          jsonMap["data"].map(
+            (x) => LeaderBoardModel.fromJson(x),
+          ),
+        );
+        update(["leaderboard"]);
+      }
+    } catch (e) {
+      log(e.toString());
     }
   }
 }
