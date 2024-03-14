@@ -1106,12 +1106,6 @@
       "languageVersion": "2.14"
     },
     {
-      "name": "video_compress",
-      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/video_compress-3.1.2",
-      "packageUri": "lib/",
-      "languageVersion": "2.16"
-    },
-    {
       "name": "video_player",
       "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/video_player-2.8.3",
       "packageUri": "lib/",
@@ -1232,7 +1226,7 @@
       "languageVersion": "2.18"
     }
   ],
-  "generated": "2024-03-14T17:49:36.040084Z",
+  "generated": "2024-03-14T19:56:47.288674Z",
   "generator": "pub",
   "generatorVersion": "3.3.1"
 }

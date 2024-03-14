@@ -9,7 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:video_compress/video_compress.dart';
+
+// import 'package:video_compress/video_compress.dart';
 
 import '../../utils/api_services.dart';
 import '../models/activity_list_model.dart';
@@ -432,20 +433,21 @@ class ActivityController extends GetxController {
 
     log("before compression " + beforeCompression.toString());
 
-    var mediaInfo = await VideoCompress.compressVideo(
-      path,
-      quality: VideoQuality.Res1280x720Quality,
-      deleteOrigin: true,
-      frameRate: 60,
-    );
+    // var mediaInfo = await VideoCompress.compressVideo(
+    //   path,
+    //   quality: VideoQuality.Res1280x720Quality,
+    //   deleteOrigin: true,
+    //   frameRate: 60,
+    // );
 
-    log("video compress path ${mediaInfo!.path.toString()}");
+    // log("video compress path ${mediaInfo!.path.toString()}");
 
-    final size = await getFileSize(mediaInfo.path!);
+    // final size = await getFileSize(mediaInfo.path!);
 
-    log("after compression " + size.toString());
+    // log("after compression " + size.toString());
 
-    return mediaInfo.path.toString();
+    // return mediaInfo.path.toString();
+    return path;
   }
 
   Future<int> getFileSize(String path) async {
