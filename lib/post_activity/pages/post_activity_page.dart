@@ -163,7 +163,10 @@ class _PostActivityPageState extends State<PostActivityPage> {
           Bounceable(
             onTap: () {
               if (_formKey.currentState!.validate()) {
-                activityController.sharePost(feedback: textController.text);
+                activityController.sharePost(
+                  feedback: textController.text,
+                  context: context,
+                );
               }
             },
             child: Container(

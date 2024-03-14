@@ -65,6 +65,8 @@ class ActivityAssets {
   static const String remove_icon = "assets/icons/remove_icon.svg";
   static const String activityCameraIcon =
       "assets/icons/acitivity_camera_icon.svg";
+  static const String earned_popup_bg = "assets/images/earned_popup_bg.png";
+  static const String coins_earned = "assets/icons/coins_earned_icon.svg";
 }
 
 class UploadAssets {
