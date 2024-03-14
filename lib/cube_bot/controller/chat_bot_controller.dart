@@ -5,6 +5,7 @@ import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+import '../../core/api_end_points/cube_bot_end_points.dart';
 import '../../utils/api_services.dart';
 import '../model/bot_chat_history.dart';
 import '../model/bot_preference_model.dart';
@@ -33,8 +34,8 @@ class ChatBotController extends GetxController {
         "api_name": "createU2BChat",
       };
 
-      final response = await ApiServices().apiPostMethod(
-          apiUrl: "/api/v1/dopamine/createU2BChat", params: payload);
+      final response = await ApiServices()
+          .apiPostMethod(apiUrl: CubeBotEndPoints.createChat, params: payload);
 
       if (response != null) {
         final jsonDec = json.decode(response);
@@ -43,7 +44,9 @@ class ChatBotController extends GetxController {
         log(botChatId);
         return botChatId;
       }
-    } catch (e) {}
+    } catch (e, stackTrace) {
+      log("error in createU2B chat $e\n ", stackTrace: stackTrace);
+    }
   }
 
   selectSuggestion(int selectedIndex) {
@@ -59,7 +62,7 @@ class ChatBotController extends GetxController {
       };
 
       final response = await ApiServices().apiPostMethod(
-        apiUrl: "/api/v1/dopamine/getU2BChatHistory",
+        apiUrl: CubeBotEndPoints.getChatHistory,
         params: payload,
       );
 
@@ -71,7 +74,9 @@ class ChatBotController extends GetxController {
         addChatHistoryFromApi();
         // update();
       }
-    } catch (e) {}
+    } catch (e, stackTrace) {
+      log("error in getU2BChatHistory $e\n ", stackTrace: stackTrace);
+    }
   }
 
   addChatHistoryFromApi() {
@@ -109,7 +114,7 @@ class ChatBotController extends GetxController {
         "pers_traits": personalityTraits,
       };
       final response = await ApiServices().apiPostMethod(
-        apiUrl: "/api/v1/bot/updateBotPreference",
+        apiUrl: CubeBotEndPoints.updateBotPreference,
         params: payload,
       );
 
@@ -122,7 +127,9 @@ class ChatBotController extends GetxController {
 
         // update();
       }
-    } catch (e) {}
+    } catch (e, stackTrace) {
+      log("error in updateBotPreference $e\n ", stackTrace: stackTrace);
+    }
   }
 
   Future getBotPreference() async {
@@ -135,7 +142,7 @@ class ChatBotController extends GetxController {
       };
       log(payload.toString());
       final response = await ApiServices().apiPostMethod(
-        apiUrl: "/api/v1/bot/getBotPreference",
+        apiUrl: CubeBotEndPoints.getBotPreference,
         params: payload,
       );
 
@@ -147,6 +154,8 @@ class ChatBotController extends GetxController {
         update();
         log("getBotPreference" + botPrferenceModel.value.asstName);
       }
-    } catch (e) {}
+    } catch (e, stackTrace) {
+      log("error in getBotPreference $e\n ", stackTrace: stackTrace);
+    }
   }
 }

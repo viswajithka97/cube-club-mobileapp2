@@ -9,7 +9,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:socket_io_client/socket_io_client.dart';
@@ -145,185 +145,187 @@ class _CubeBotPageState extends State<CubeBotPage> {
         ),
       ),
       body: GetBuilder<ChatBotController>(
-          id: "switch-value",
-          builder: (context) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: ListView.builder(
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    reverse: true,
-                    // controller: _scrollController,
-                    itemCount: chatBotControler.chatMessages.length,
-                    shrinkWrap: true,
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.only(top: 10, bottom: 10),
-                    itemBuilder: (context, index) {
-                      return Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 8),
-                        child: Align(
-                          alignment: (chatBotControler
-                                      .chatMessages[index].messageType ==
-                                  "receiver"
-                              ? Alignment.topLeft
-                              : Alignment.topRight),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.only(
-                                bottomLeft: Radius.circular(chatBotControler
-                                            .chatMessages[index].messageType ==
-                                        "receiver"
-                                    ? 0
-                                    : 20),
-                                bottomRight: Radius.circular(chatBotControler
-                                            .chatMessages[index].messageType ==
-                                        "receiver"
-                                    ? 20
-                                    : 0),
-                                topRight: Radius.circular(20),
-                                topLeft: Radius.circular(20),
-                              ),
-                              color: (chatBotControler
+        id: "switch-value",
+        builder: (context) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: ListView.builder(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  reverse: true,
+                  // controller: _scrollController,
+                  itemCount: chatBotControler.chatMessages.length,
+                  shrinkWrap: true,
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.only(top: 10, bottom: 10),
+                  itemBuilder: (context, index) {
+                    return Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 8),
+                      child: Align(
+                        alignment:
+                            (chatBotControler.chatMessages[index].messageType ==
+                                    "receiver"
+                                ? Alignment.topLeft
+                                : Alignment.topRight),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.only(
+                              bottomLeft: Radius.circular(chatBotControler
                                           .chatMessages[index].messageType ==
                                       "receiver"
-                                  ? kwhite
-                                  : kblack),
+                                  ? 0
+                                  : 20),
+                              bottomRight: Radius.circular(chatBotControler
+                                          .chatMessages[index].messageType ==
+                                      "receiver"
+                                  ? 20
+                                  : 0),
+                              topRight: Radius.circular(20),
+                              topLeft: Radius.circular(20),
                             ),
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 12,
-                              horizontal: 20,
-                            ),
-                            child: _displayViewWithType(
-                                index,
-                                chatBotControler
-                                    .chatMessages[index].contentType),
+                            color: (chatBotControler
+                                        .chatMessages[index].messageType ==
+                                    "receiver"
+                                ? kwhite
+                                : kblack),
                           ),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 12,
+                            horizontal: 20,
+                          ),
+                          child: _displayViewWithType(index,
+                              chatBotControler.chatMessages[index].contentType),
                         ),
-                      );
-                    },
+                      ),
+                    );
+                  },
+                ),
+              ),
+              // Obx(
+              //   () => chatBotControler.isTypingEnabled.value == true
+              //       ? Padding(
+              //           padding: const EdgeInsets.only(
+              //             left: 16.0,
+              //             right: 16.0,
+              //             bottom: 8,
+              //           ),
+              //           child: Row(
+              //             mainAxisAlignment: MainAxisAlignment.end,
+              //             children: [
+              //               Text(
+              //                 "Dopamine Bot",
+              //                 style: TextStyle(
+              //                   fontWeight: FontWeight.w600,
+              //                   fontSize: 12,
+              //                   color: primaryLogoColor,
+              //                 ),
+              //               ),
+              //               SizedBox(
+              //                 height: 15,
+              //                 width: 20,
+              //                 child: RiveAnimation.asset(
+              //                   "rive/typing_anim.riv",
+              //                 ),
+              //               ),
+              //             ],
+              //           ),
+              //         )
+              //       : SizedBox(),
+              // ),
+            ],
+          );
+        },
+      ),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+            color: kwhite,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(40),
+              topRight: Radius.circular(40),
+            )),
+        padding: EdgeInsets.only(
+          top: 16,
+          bottom: 30,
+          left: 16,
+          right: 16,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Bounceable(
+              onTap: () {
+                Future.delayed(
+                  Duration(milliseconds: 300),
+                  () {
+                    // _showSuggestions(Get.context!, chatBotControler);
+
+                    // showDialog(
+                    //   context: context,
+                    //   builder:
+                    //       (BuildContext context) {
+                    //     return BotSuggestionsPopup(
+                    //       socket: socket,
+                    //     );
+                    //   },
+                    // );
+                  },
+                );
+              },
+              child: Chip(
+                label: Text(
+                  "Suggestions",
+                  style: const TextStyle(color: primaryColor),
+                ),
+                backgroundColor: kwhite,
+                side: const BorderSide(
+                  color: primaryColor,
+                  width: 1,
+                ),
+              ),
+            ),
+            kheight10,
+            Row(
+              children: [
+                Flexible(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: kwhite,
+                      border: Border.all(color: borderColor),
+                      borderRadius: BorderRadius.circular(56),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 16.0),
+                      child: CupertinoTextField.borderless(
+                        padding: const EdgeInsets.all(14),
+                        maxLines: 4,
+                        controller: _controller,
+                        minLines: 1,
+                        placeholder: 'Type message here',
+                        keyboardType: TextInputType.text,
+                        textInputAction: TextInputAction.unspecified,
+
+                        // onChanged: (value) {},
+                      ),
+                    ),
                   ),
                 ),
-                // Obx(
-                //   () => chatBotControler.isTypingEnabled.value == true
-                //       ? Padding(
-                //           padding: const EdgeInsets.only(
-                //             left: 16.0,
-                //             right: 16.0,
-                //             bottom: 8,
-                //           ),
-                //           child: Row(
-                //             mainAxisAlignment: MainAxisAlignment.end,
-                //             children: [
-                //               Text(
-                //                 "Dopamine Bot",
-                //                 style: TextStyle(
-                //                   fontWeight: FontWeight.w600,
-                //                   fontSize: 12,
-                //                   color: primaryLogoColor,
-                //                 ),
-                //               ),
-                //               SizedBox(
-                //                 height: 15,
-                //                 width: 20,
-                //                 child: RiveAnimation.asset(
-                //                   "rive/typing_anim.riv",
-                //                 ),
-                //               ),
-                //             ],
-                //           ),
-                //         )
-                //       : SizedBox(),
-                // ),
-                Container(
-                  decoration: BoxDecoration(
-                      color: kwhite,
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(40),
-                        topRight: Radius.circular(40),
-                      )),
-                  padding: EdgeInsets.only(
-                    top: 16,
-                    bottom: 30,
-                    left: 16,
-                    right: 16,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Bounceable(
-                        onTap: () {
-                          Future.delayed(
-                            Duration(milliseconds: 300),
-                            () {
-                              // _showSuggestions(Get.context!, chatBotControler);
-
-                              // showDialog(
-                              //   context: context,
-                              //   builder:
-                              //       (BuildContext context) {
-                              //     return BotSuggestionsPopup(
-                              //       socket: socket,
-                              //     );
-                              //   },
-                              // );
-                            },
-                          );
-                        },
-                        child: Chip(
-                          label: Text(
-                            "Suggestions",
-                            style: const TextStyle(color: primaryColor),
-                          ),
-                          backgroundColor: kwhite,
-                          side: const BorderSide(
-                            color: primaryColor,
-                            width: 1,
-                          ),
-                        ),
-                      ),
-                      kheight10,
-                      Container(
-                        decoration: BoxDecoration(
-                          color: kwhite,
-                          borderRadius: BorderRadius.circular(56),
-                        ),
-                        child: Row(
-                          children: [
-                            Flexible(
-                              child: Padding(
-                                padding: const EdgeInsets.only(left: 16.0),
-                                child: CupertinoTextField.borderless(
-                                  padding: const EdgeInsets.all(14),
-                                  maxLines: 4,
-                                  controller: _controller,
-                                  minLines: 1,
-                                  placeholder: 'Type message here',
-                                  keyboardType: TextInputType.text,
-                                  textInputAction: TextInputAction.unspecified,
-                                  // onChanged: (value) {},
-                                ),
-                              ),
-                            ),
-                            IconButton(
-                              onPressed: () {
-                                sendMessages(type: "text");
-                              },
-                              icon: SvgPicture.asset(
-                                AssetImages.messageForwardIcon,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ],
+                IconButton(
+                  onPressed: () {
+                    sendMessages(type: "text");
+                  },
+                  icon: SvgPicture.asset(
+                    AssetImages.messageForwardIcon,
                   ),
                 )
               ],
-            );
-          }),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
