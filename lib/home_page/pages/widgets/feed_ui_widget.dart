@@ -1,7 +1,13 @@
+// ignore_for_file: deprecated_member_use
+
+import 'dart:developer';
+
+import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/home_page/models/feed_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/asset_images.dart';
@@ -71,26 +77,30 @@ class FeedUIWidget extends StatelessWidget {
         ),
         // category and popup menu option widget
 
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(35),
-            color: Color(0xffE4F0FF),
-          ),
-          child: Center(
-            child: Text(
-              model.category!,
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 12,
-                letterSpacing: -0.2,
-                color: primaryBlue,
+        Row(
+          children: [
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(35),
+                color: Color(0xffE4F0FF),
+              ),
+              child: Center(
+                child: Text(
+                  model.category!,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                    letterSpacing: -0.2,
+                    color: primaryBlue,
+                  ),
+                ),
               ),
             ),
-          ),
+            kwidth4,
+            _OptionsMenu(model: model),
+          ],
         ),
-        kwidth4,
-        _OptionsMenu(),
       ],
     );
   }
@@ -116,7 +126,10 @@ class FeedUIWidget extends StatelessWidget {
 }
 
 class _OptionsMenu extends StatelessWidget {
-  const _OptionsMenu();
+  final FeedDataModel model;
+  _OptionsMenu({required this.model});
+
+  final userController = Get.find<UserController>();
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +142,27 @@ class _OptionsMenu extends StatelessWidget {
       )),
       icon: const Icon(Icons.more_vert, color: kblack),
       onSelected: (item) {
-        if (item == 1) {}
+        if (item == 0) {
+          log("First Item" + item.toString());
+          // _reportSomethingElseBottomSheet(
+          //     myInfoController.reportUserModel[1].reasons!,
+          //     model.id,
+          //     model.userName.toString());
+        } else {
+          log("Second Item" + item.toString());
+          //   if (model.userId == userController.user.value.userId) {
+          //     challengeController.hidePost(
+          //         archUserId: model.userId,
+          //         postId: model.id,
+          //         isDelete: true);
+          //   } else {
+          //     challengeController.hidePost(
+          //       archUserId: model.userId,
+          //       postId: model.id,
+          //       isDelete: false,
+          //     );
+          //   }
+        }
       },
       itemBuilder: (context) => [
         PopupMenuItem<int>(
@@ -147,19 +180,42 @@ class _OptionsMenu extends StatelessWidget {
                 ),
               ),
               kwidth5,
+              Padding(
+                padding: const EdgeInsets.all(0),
+                child: SvgPicture.asset(
+                  HomePageAssets.report_user_icon,
+                ),
+              )
             ],
           ),
         ),
         PopupMenuItem<int>(
           value: 1,
-          child: Text(
-            "Log out",
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              letterSpacing: -0.2,
-              color: Color(0xffFC3939),
-            ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Text(
+                model.userId == userController.user.value.userId
+                    ? "Delete          "
+                    : 'Hide this post',
+                style: TextStyle(
+                  color: Color(0xFF1A1F26),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: -0.32,
+                ),
+              ),
+              kwidth5,
+              model.userId == userController.user.value.userId
+                  ? Icon(
+                      Icons.delete,
+                      color: kblack,
+                    )
+                  : SvgPicture.asset(
+                      HomePageAssets.mute_report_icon,
+                      color: kblack,
+                    )
+            ],
           ),
         ),
       ],

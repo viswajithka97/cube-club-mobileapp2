@@ -49,6 +49,11 @@ class SDKAssets {
   static const String coming_soon = "assets/images/sdk_coming_soon.png";
 }
 
+class HomePageAssets {
+  static const String mute_report_icon = "assets/icons/mute_report_icon.svg";
+  static const String report_user_icon = "assets/icons/report-user-icon.svg";
+}
+
 class LeaderBoardAssets {
   static const String green_top_arrow = "assets/icons/green_top_arrow.svg";
   static const String red_down_arrow = "assets/icons/red_down_arrow.svg";

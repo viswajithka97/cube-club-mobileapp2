@@ -210,6 +210,93 @@ class _CubeBotPageState extends State<CubeBotPage> {
                     },
                   ),
                 ),
+                Container(
+                  decoration: BoxDecoration(
+                      color: kwhite,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(40),
+                        topRight: Radius.circular(40),
+                      )),
+                  padding: EdgeInsets.only(
+                    top: 16,
+                    bottom: 30,
+                    left: 16,
+                    right: 16,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Bounceable(
+                        onTap: () {
+                          Future.delayed(
+                            Duration(milliseconds: 300),
+                            () {
+                              // _showSuggestions(Get.context!, chatBotControler);
+
+                              // showDialog(
+                              //   context: context,
+                              //   builder:
+                              //       (BuildContext context) {
+                              //     return BotSuggestionsPopup(
+                              //       socket: socket,
+                              //     );
+                              //   },
+                              // );
+                            },
+                          );
+                        },
+                        child: Chip(
+                          label: Text(
+                            "Suggestions",
+                            style: const TextStyle(color: primaryColor),
+                          ),
+                          backgroundColor: kwhite,
+                          side: const BorderSide(
+                            color: primaryColor,
+                            width: 1,
+                          ),
+                        ),
+                      ),
+                      kheight10,
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: kwhite,
+                                border: Border.all(color: borderColor),
+                                borderRadius: BorderRadius.circular(56),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 16.0),
+                                child: CupertinoTextField.borderless(
+                                  padding: const EdgeInsets.all(14),
+                                  maxLines: 4,
+                                  controller: _controller,
+                                  minLines: 1,
+                                  placeholder: 'Type message here',
+                                  keyboardType: TextInputType.text,
+                                  textInputAction: TextInputAction.unspecified,
+
+                                  // onChanged: (value) {},
+                                ),
+                              ),
+                            ),
+                          ),
+                          IconButton(
+                            onPressed: () {
+                              sendMessages(type: "text");
+                            },
+                            icon: SvgPicture.asset(
+                              AssetImages.messageForwardIcon,
+                            ),
+                          )
+                        ],
+                      ),
+                    ],
+                  ),
+                )
                 // Obx(
                 //   () => chatBotControler.isTypingEnabled.value == true
                 //       ? Padding(
@@ -244,93 +331,6 @@ class _CubeBotPageState extends State<CubeBotPage> {
               ],
             );
           },
-        ),
-        bottomSheet: Container(
-          decoration: BoxDecoration(
-              color: kwhite,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(40),
-                topRight: Radius.circular(40),
-              )),
-          padding: EdgeInsets.only(
-            top: 16,
-            bottom: 30,
-            left: 16,
-            right: 16,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Bounceable(
-                onTap: () {
-                  Future.delayed(
-                    Duration(milliseconds: 300),
-                    () {
-                      // _showSuggestions(Get.context!, chatBotControler);
-
-                      // showDialog(
-                      //   context: context,
-                      //   builder:
-                      //       (BuildContext context) {
-                      //     return BotSuggestionsPopup(
-                      //       socket: socket,
-                      //     );
-                      //   },
-                      // );
-                    },
-                  );
-                },
-                child: Chip(
-                  label: Text(
-                    "Suggestions",
-                    style: const TextStyle(color: primaryColor),
-                  ),
-                  backgroundColor: kwhite,
-                  side: const BorderSide(
-                    color: primaryColor,
-                    width: 1,
-                  ),
-                ),
-              ),
-              kheight10,
-              Row(
-                children: [
-                  Flexible(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: kwhite,
-                        border: Border.all(color: borderColor),
-                        borderRadius: BorderRadius.circular(56),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 16.0),
-                        child: CupertinoTextField.borderless(
-                          padding: const EdgeInsets.all(14),
-                          maxLines: 4,
-                          controller: _controller,
-                          minLines: 1,
-                          placeholder: 'Type message here',
-                          keyboardType: TextInputType.text,
-                          textInputAction: TextInputAction.unspecified,
-
-                          // onChanged: (value) {},
-                        ),
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    onPressed: () {
-                      sendMessages(type: "text");
-                    },
-                    icon: SvgPicture.asset(
-                      AssetImages.messageForwardIcon,
-                    ),
-                  )
-                ],
-              ),
-            ],
-          ),
         ),
       ),
     );
