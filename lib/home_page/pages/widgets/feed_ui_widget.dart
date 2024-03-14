@@ -11,6 +11,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -18,6 +19,8 @@ import 'package:intl/intl.dart';
 import '../../../core/asset_images.dart';
 import '../../../core/constants.dart';
 import '../../../profile_page/pages/widgets/profile_picture_widget.dart';
+import '../../../utils/common_widgets.dart';
+import '../../models/report_user_model.dart';
 import 'chat_video_player.dart';
 import 'workout_stats_bottom_sheet.dart';
 
@@ -31,8 +34,8 @@ class FeedUIWidget extends StatefulWidget {
 }
 
 class _FeedUIWidgetState extends State<FeedUIWidget> {
-  final homeController = Get.find<HomeController>();
   final commentTextController = TextEditingController();
+  final homeController = Get.find<HomeController>();
 
   String formatCustomDate(DateTime date) {
     DateTime now = DateTime.now();
@@ -127,30 +130,6 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
             _OptionsMenu(model: widget.model),
           ],
         ),
-      ],
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _topSection(),
-        kheight14,
-        Text(
-          widget.model.description.toString(),
-          style: TextStyle(
-            color: kblack,
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            letterSpacing: -0.2,
-          ),
-        ),
-        kheight14,
-        widget.model.proofs!.isEmpty ? SizedBox() : _imageWidget(),
-        kheight14,
-        _bottomSection(model: widget.model)
       ],
     );
   }
@@ -303,13 +282,38 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
       ],
     );
   }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _topSection(),
+        kheight14,
+        Text(
+          widget.model.description.toString(),
+          style: TextStyle(
+            color: kblack,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.2,
+          ),
+        ),
+        kheight14,
+        widget.model.proofs!.isEmpty ? SizedBox() : _imageWidget(),
+        kheight14,
+        _bottomSection(model: widget.model)
+      ],
+    );
+  }
 }
 
 class _ImgTextWidget extends StatelessWidget {
-  final VoidCallback ontap;
-  final String img, count;
   const _ImgTextWidget(
       {required this.img, required this.count, required this.ontap});
+
+  final String img, count;
+  final VoidCallback ontap;
 
   @override
   Widget build(BuildContext context) {
@@ -334,11 +338,407 @@ class _ImgTextWidget extends StatelessWidget {
   }
 }
 
-class _OptionsMenu extends StatelessWidget {
+class _OptionsMenu extends StatefulWidget {
   _OptionsMenu({required this.model});
 
   final FeedDataModel model;
+
+  @override
+  State<_OptionsMenu> createState() => _OptionsMenuState();
+}
+
+class _OptionsMenuState extends State<_OptionsMenu> {
+  final homeController = Get.find<HomeController>();
+  PageController pageController = PageController(initialPage: 0);
   final userController = Get.find<UserController>();
+
+  Future _reportSomethingElseBottomSheet(List<Reason> model, int postId,
+      String userName, PageController pageController) {
+    return Get.bottomSheet(
+      isScrollControlled: true,
+      Container(
+        padding: EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Color(0xFFF7F7F7),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(20),
+            topRight: Radius.circular(20),
+          ),
+        ),
+        height: Get.height / 1.1,
+        child: Column(
+          children: [
+            Container(
+              width: 62,
+              height: 4,
+              decoration: ShapeDecoration(
+                color: Color(0xFFE0E0E0),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+            ),
+            kheight16,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  HomePageAssets.report_user_icon,
+                ),
+                kwidth6,
+                Text(
+                  'Report',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    height: 0,
+                  ),
+                ),
+              ],
+            ),
+            kheight25,
+            Text(
+              'What do you want to report about this account?',
+              style: TextStyle(
+                color: Colors.black,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            kheight8,
+            SizedBox(
+              width: 343,
+              child: Text(
+                'Your report is anonymous, except if you’re reporting an intellectual property infringement. If someone is in immediate danger, call the local emergency service - don’t wait.',
+                style: TextStyle(
+                  color: Color(0xFF6A7079),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: -0.24,
+                ),
+              ),
+            ),
+            kheight40,
+            GetBuilder<HomeController>(
+                id: "report",
+                builder: (controller) {
+                  return SizedBox(
+                    height: 400,
+                    child: ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: model.length,
+                      itemBuilder: (context, index) {
+                        final modell = model[index];
+                        return Bounceable(
+                          onTap: () {
+                            controller.selectedReasonModel.value = modell;
+                            controller.update(["report"]);
+                          },
+                          child: SizedBox(
+                            width: Get.width,
+                            height: 64,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: [
+                                    Text(
+                                      modell.reason.toString(),
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                        letterSpacing: -0.32,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                controller.selectedReasonModel.value == modell
+                                    ? SvgPicture.asset(
+                                        HomePageAssets.radio_button_active)
+                                    : SvgPicture.asset(
+                                        HomePageAssets.radio_button_inactive)
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                }),
+            Spacer(),
+            Bounceable(
+              onTap: () {
+                if (homeController.selectedReasonModel.value.id == 0) {
+                  showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return WarningDialog(
+                        description: 'Please select a report reason',
+                        btnTitle: 'Okay',
+                        onTap: () {
+                          Get.back();
+                        },
+                      );
+                    },
+                  );
+                } else {
+                  homeController.reportPost(
+                    postId: postId,
+                    reportReasonId: homeController.selectedReasonModel.value.id,
+                  );
+
+                  Get.back();
+
+                  _reportSuccessBottomSheet(
+                      userName: userName, pageController: pageController);
+                }
+              },
+              child: Container(
+                width: Get.width,
+                margin: EdgeInsets.only(bottom: 16),
+                height: 52,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(4),
+                  color: kblack,
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  'Submit Report',
+                  style: TextStyle(
+                    color: primaryColor,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.32,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future _reportSuccessBottomSheet(
+      {required String userName, required PageController pageController}) {
+    return Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Color(0xFFF7F7F7),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(20),
+            topRight: Radius.circular(20),
+          ),
+        ),
+        height: Get.height / 2.2,
+        child: PageView(
+          controller: pageController,
+          children: [
+            Column(
+              children: [
+                Container(
+                  width: 62,
+                  height: 4,
+                  decoration: ShapeDecoration(
+                    color: Color(0xFFE0E0E0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+                ),
+                kheight40,
+                Container(
+                  width: 72,
+                  height: 72,
+                  padding: EdgeInsets.all(20),
+                  decoration: ShapeDecoration(
+                    color: Color(0xFFFFCDB8),
+                    shape: StarBorder.polygon(
+                      sides: 6,
+                    ),
+                  ),
+                  child: SvgPicture.asset(HomePageAssets.done_icon),
+                ),
+                kheight20,
+                Text(
+                  'Thank you for letting us know',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    height: 0,
+                  ),
+                ),
+                kheight10,
+                SizedBox(
+                  width: 343,
+                  child: Text(
+                    'Your feedback is important in helping us keep the Cube Club community safe.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Color(0xFF6A7079),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      letterSpacing: -0.24,
+                    ),
+                  ),
+                ),
+                kheight25,
+                Spacer(),
+                Bounceable(
+                  onTap: () {
+                    Get.back();
+                    Fluttertoast.showToast(
+                      webPosition: "bottom",
+                      msg: "Report Submitted Successfully",
+                      toastLength: Toast.LENGTH_SHORT,
+                      gravity: ToastGravity.BOTTOM,
+                      timeInSecForIosWeb: 2,
+                      backgroundColor: Colors.grey.shade300,
+                      textColor: primaryBGCharcoal,
+                      fontSize: 12.0,
+                    );
+                    // pageController2.animateToPage(
+                    //   1,
+                    //   duration: Duration(milliseconds: 300),
+                    //   curve: Curves.linear,
+                    // );
+                  },
+                  child: Container(
+                    width: Get.width,
+                    margin: EdgeInsets.only(bottom: 16),
+                    height: 52,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      color: kblack,
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      'Done',
+                      style: TextStyle(
+                        color: primaryColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: -0.32,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Column(
+              children: [
+                Container(
+                  width: 62,
+                  height: 4,
+                  decoration: ShapeDecoration(
+                    color: Color(0xFFE0E0E0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+                ),
+                kheight40,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        pageController.animateToPage(
+                          0,
+                          duration: Duration(milliseconds: 300),
+                          curve: Curves.linear,
+                        );
+                      },
+                      child: Icon(
+                        Icons.arrow_back_ios,
+                        color: kblack,
+                      ),
+                    ),
+                    Text(
+                      'Support actions ',
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                        height: 0,
+                      ),
+                    ),
+                    kwidth10,
+                  ],
+                ),
+                kheight30,
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'What else you would like to do',
+                    style: TextStyle(
+                      color: Color(0xFF1A1F26),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      letterSpacing: -0.32,
+                    ),
+                  ),
+                ),
+                kheight8,
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'We wont let them know if u take any of these actions.',
+                    style: TextStyle(
+                      color: Color(0xFF6A7079),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      letterSpacing: -0.24,
+                    ),
+                  ),
+                ),
+                kheight30,
+                Row(
+                  children: [
+                    SvgPicture.asset(
+                      HomePageAssets.block_user_icon,
+                    ),
+                    kwidth10,
+                    Text(
+                      'Unfollow ${userName}',
+                      style: TextStyle(
+                        color: Color(0xFFFF4040),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: -0.32,
+                      ),
+                    )
+                  ],
+                ),
+                kheight30,
+                Row(
+                  children: [
+                    SvgPicture.asset(
+                      HomePageAssets.mute_report_icon,
+                    ),
+                    kwidth10,
+                    Text(
+                      'Mute $userName',
+                      style: TextStyle(
+                        color: Color(0xFFFF4040),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: -0.32,
+                      ),
+                    )
+                  ],
+                )
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -353,10 +753,12 @@ class _OptionsMenu extends StatelessWidget {
       onSelected: (item) {
         if (item == 0) {
           log("First Item" + item.toString());
-          // _reportSomethingElseBottomSheet(
-          //     myInfoController.reportUserModel[1].reasons!,
-          //     model.id,
-          //     model.userName.toString());
+          _reportSomethingElseBottomSheet(
+            homeController.reportUserModel[1].reasons!,
+            widget.model.id!,
+            widget.model.firstName.toString(),
+            pageController,
+          );
         } else {
           log("Second Item" + item.toString());
           //   if (model.userId == userController.user.value.userId) {
@@ -404,7 +806,7 @@ class _OptionsMenu extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
-                model.userId == userController.user.value.userId
+                widget.model.userId == userController.user.value.userId
                     ? "Delete          "
                     : 'Hide this post',
                 style: TextStyle(
@@ -415,7 +817,7 @@ class _OptionsMenu extends StatelessWidget {
                 ),
               ),
               kwidth5,
-              model.userId == userController.user.value.userId
+              widget.model.userId == userController.user.value.userId
                   ? Icon(
                       Icons.delete,
                       color: kblack,

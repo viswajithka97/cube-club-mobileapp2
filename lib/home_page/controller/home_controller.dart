@@ -10,23 +10,32 @@ import '../../utils/api_services.dart';
 import '../models/comments_model.dart';
 import '../models/feed_model.dart';
 import '../models/leaderboard_model.dart';
+import '../models/report_user_model.dart';
 
 class HomeController extends GetxController {
-  final userController = Get.find<UserController>();
-  List<LeaderBoardModel> leaderBoardData = [];
-
-  List<FeedDataModel> expertFeedData = [];
   List<FeedDataModel> clubFeedData = [];
-
-  var commentModel = <CommentsModel>[];
-
-  bool isCommentLoading = false;
-
-  // reply
-  var reply_user_name = "".obs;
   var commentId = 0.obs;
+  var commentModel = <CommentsModel>[];
   //comments
   int? commentViewMoreIndex;
+
+  List<FeedDataModel> expertFeedData = [];
+  bool isCommentLoading = false;
+  List<LeaderBoardModel> leaderBoardData = [];
+  // reply
+  var reply_user_name = "".obs;
+
+  var reportUserModel = <ReportUserModel>[].obs;
+  // report
+  var selectedReasonModel = Reason().obs;
+
+  final userController = Get.find<UserController>();
+
+  @override
+  void onInit() {
+    super.onInit();
+    fetchReportData();
+  }
 
   Future getExpertFeed() async {
     try {
@@ -91,24 +100,28 @@ class HomeController extends GetxController {
     required int is_liked,
     required int userId,
   }) async {
-    GetStorage getStorage = GetStorage();
+    try {
+      GetStorage getStorage = GetStorage();
 
-    final payload = {
-      "api_name": "updatePost",
-      "interacted_by": getStorage.read('user_id'),
-      "user_id": userId,
-      "post_id": post_id,
-      "likes": is_liked == 1 ? 0 : 1,
-    };
-    final response = await ApiServices().apiPostMethod(
-      apiUrl: HomePageApiEndPoints.updatePost,
-      params: payload,
-    );
+      final payload = {
+        "api_name": "updatePost",
+        "interacted_by": getStorage.read('user_id'),
+        "user_id": userId,
+        "post_id": post_id,
+        "likes": is_liked == 1 ? 0 : 1,
+      };
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: HomePageApiEndPoints.updatePost,
+        params: payload,
+      );
 
-    if (response != null) {
-      log(response.toString());
-      getExpertFeed();
-      return true;
+      if (response != null) {
+        log(response.toString());
+        getExpertFeed();
+        return true;
+      }
+    } catch (e, stackTrace) {
+      log("error while liking post $e\n", stackTrace: stackTrace);
     }
   }
 
@@ -144,8 +157,8 @@ class HomeController extends GetxController {
         update(["comments"]);
         return true;
       }
-    } catch (e) {
-      log(e.toString());
+    } catch (e, stackTrace) {
+      log("error while getting comments $e\n", stackTrace: stackTrace);
     }
   }
 
@@ -156,39 +169,43 @@ class HomeController extends GetxController {
     required String comment,
     bool isReply = false,
   }) async {
-    GetStorage getStorage = GetStorage();
+    try {
+      GetStorage getStorage = GetStorage();
 
-    final payload = isReply == true
-        ? {
-            "api_name": "updatePost",
-            "interacted_by": getStorage.read('user_id'),
-            "user_id": userId,
-            "post_id": post_id,
-            "comment_id": comment_id,
-            "nested_comment": 1,
-            "nested_comment_content": comment,
-          }
-        : {
-            "api_name": "updatePost",
-            "interacted_by": getStorage.read('user_id'),
-            "user_id": userId,
-            "post_id": post_id,
-            // "comment_id": comment_id,
-            "comments": comment,
-          };
-    log(payload.toString());
+      final payload = isReply == true
+          ? {
+              "api_name": "updatePost",
+              "interacted_by": getStorage.read('user_id'),
+              "user_id": userId,
+              "post_id": post_id,
+              "comment_id": comment_id,
+              "nested_comment": 1,
+              "nested_comment_content": comment,
+            }
+          : {
+              "api_name": "updatePost",
+              "interacted_by": getStorage.read('user_id'),
+              "user_id": userId,
+              "post_id": post_id,
+              // "comment_id": comment_id,
+              "comments": comment,
+            };
+      log(payload.toString());
 
-    final response = await ApiServices().apiPostMethod(
-      apiUrl: HomePageApiEndPoints.updatePost,
-      params: payload,
-    );
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: HomePageApiEndPoints.updatePost,
+        params: payload,
+      );
 
-    if (response != null) {
-      log(response.toString());
-      getComments(post_id: post_id);
-      getExpertFeed();
-      getClubFeed();
-      return true;
+      if (response != null) {
+        log(response.toString());
+        getComments(post_id: post_id);
+        getExpertFeed();
+        getClubFeed();
+        return true;
+      }
+    } catch (e, stackTrace) {
+      log("error while commenting $e\n", stackTrace: stackTrace);
     }
   }
 
@@ -213,8 +230,70 @@ class HomeController extends GetxController {
         );
         update(["leaderboard"]);
       }
-    } catch (e) {
-      log(e.toString());
+    } catch (e, stackTrace) {
+      log("error in get leaderboard data $e\n", stackTrace: stackTrace);
+    }
+  }
+
+  Future fetchReportData() async {
+    try {
+      GetStorage getStorage = GetStorage();
+      final payload = {
+        "api_name": "reportHandler",
+        "user_id": getStorage.read('user_id'),
+        "is_fetch": 1,
+      };
+
+      log("fetchReportDataPayload" + payload.toString());
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: HomePageApiEndPoints.getReportData,
+        params: payload,
+      );
+
+      if (response != null) {
+        log("response_fetchReportData" + response.toString());
+        final jsonMap = json.decode(response);
+        reportUserModel.value = List<ReportUserModel>.from(
+          jsonMap["data"].map(
+            (x) => ReportUserModel.fromJson(x),
+          ),
+        );
+
+        update(["report"]);
+        return response;
+      }
+    } catch (e, stackTrace) {
+      log("error in fetchReportData $e\n", stackTrace: stackTrace);
+    }
+  }
+
+  Future reportPost({
+    required int reportReasonId,
+    required int postId,
+  }) async {
+    try {
+      final payload = {
+        "api_name": "reportHandler",
+        "user_id": userController.user.value.userId,
+        "report_type": "user",
+        "post_id": postId,
+        "report_reason": reportReasonId
+      };
+
+      log(payload.toString());
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: HomePageApiEndPoints.sendReport,
+        params: payload,
+      );
+
+      if (response != null) {
+        log("response_reportHandler" + response.toString());
+
+        update();
+        return response;
+      }
+    } catch (e, stackTrace) {
+      log("error in sending report $e\n", stackTrace: stackTrace);
     }
   }
 }
