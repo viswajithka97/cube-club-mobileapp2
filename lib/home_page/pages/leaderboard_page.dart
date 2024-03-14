@@ -108,7 +108,7 @@ class _RestUsersWidget extends StatelessWidget {
           return _UserDetailsWidget(
             name: model[index].firstName!,
             count: "${index + 1}",
-            workout_count: 76,
+            workout_count: model[index].totalActivities!,
             coins: model[index].totalCoins.toString(),
             is_black: true,
             is_leading: index == 0 ? true : false,
@@ -167,7 +167,7 @@ class _Top3Widget extends StatelessWidget {
           return _UserDetailsWidget(
             name: model[index].firstName!,
             count: "${index + 1}",
-            workout_count: 76,
+            workout_count: model[index].totalActivities!,
             coins: model[index].totalCoins!.toString(),
             is_leading: true,
             profile_img: model[index].userProfileImage ?? "",

@@ -29,6 +29,7 @@ class _HomePageState extends State<HomePage>
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
     homeController.getExpertFeed();
+    homeController.getClubFeed();
     homeController.fetchReportData();
   }
 
@@ -42,99 +43,100 @@ class _HomePageState extends State<HomePage>
       ),
       body: SafeArea(
         child: NestedScrollView(
-            headerSliverBuilder: (context, innerBoxIsScrolled) {
-              return [
-                SliverAppBar(
-                  elevation: 0,
-                  systemOverlayStyle: SystemUiOverlayStyle.dark,
-                  toolbarHeight: 80,
-                  backgroundColor: kwhite,
-                  pinned: false,
-                  centerTitle: false,
-                  title: Row(
-                    children: [
-                      SvgPicture.asset(
-                        AssetImages.cubeLogoSvg,
-                        height: 30,
-                        width: 30,
-                      ),
-                      kwidth4,
-                      const Text(
-                        "Cube Club",
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 20,
-                          color: kblack,
-                          letterSpacing: -0.4,
-                          fontFamily: "poppins",
-                        ),
-                      )
-                    ],
-                  ),
-                  actions: [
-                    GestureDetector(
-                      onTap: () {
-                        Get.to(
-                          () => CubeBotPage(),
-                          transition: Transition.cupertino,
-                        );
-                      },
-                      child: Container(
-                        margin: const EdgeInsets.only(right: 16),
-                        child: Image.asset(
-                          AssetImages.ai_assistant,
-                          height: 38,
-                          width: 38,
-                        ),
-                      ),
+          headerSliverBuilder: (context, innerBoxIsScrolled) {
+            return [
+              SliverAppBar(
+                elevation: 0,
+                systemOverlayStyle: SystemUiOverlayStyle.dark,
+                toolbarHeight: 80,
+                backgroundColor: kwhite,
+                pinned: false,
+                centerTitle: false,
+                title: Row(
+                  children: [
+                    SvgPicture.asset(
+                      AssetImages.cubeLogoSvg,
+                      height: 30,
+                      width: 30,
                     ),
+                    kwidth4,
+                    const Text(
+                      "Cube Club",
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 20,
+                        color: kblack,
+                        letterSpacing: -0.4,
+                        fontFamily: "poppins",
+                      ),
+                    )
                   ],
                 ),
-                SliverPersistentHeader(
-                  delegate: SliverAppBarDelegate(
-                    TabBar(
-                      overlayColor: const MaterialStatePropertyAll(transparent),
-                      enableFeedback: false,
-                      controller: _tabController,
-                      indicator: const CustomTabIndicator(),
-                      labelColor: primaryBGBlack,
-                      indicatorColor: kblack,
-                      unselectedLabelColor: primaryBGCharcoal,
-                      indicatorWeight: 3,
-                      unselectedLabelStyle: const TextStyle(
-                        color: Color(0xFF6F7379),
-                        fontSize: 12,
-                        fontFamily: 'poppins',
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: -0.14,
+                actions: [
+                  GestureDetector(
+                    onTap: () {
+                      Get.to(
+                        () => CubeBotPage(),
+                        transition: Transition.cupertino,
+                      );
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.only(right: 16),
+                      child: Image.asset(
+                        AssetImages.ai_assistant,
+                        height: 38,
+                        width: 38,
                       ),
-                      labelStyle: const TextStyle(
-                        color: Color(0xFF222831),
-                        fontSize: 14,
-                        fontFamily: 'poppins',
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.14,
-                      ),
-                      tabs: const [
-                        Tab(text: "Experts"),
-                        Tab(text: 'Club'),
-                        Tab(text: 'LeaderBoard'),
-                      ],
                     ),
-                    height: 50.0,
                   ),
-                  pinned: true,
+                ],
+              ),
+              SliverPersistentHeader(
+                delegate: SliverAppBarDelegate(
+                  TabBar(
+                    overlayColor: const MaterialStatePropertyAll(transparent),
+                    enableFeedback: false,
+                    controller: _tabController,
+                    indicator: const CustomTabIndicator(),
+                    labelColor: primaryBGBlack,
+                    indicatorColor: kblack,
+                    unselectedLabelColor: primaryBGCharcoal,
+                    indicatorWeight: 3,
+                    unselectedLabelStyle: const TextStyle(
+                      color: Color(0xFF6F7379),
+                      fontSize: 12,
+                      fontFamily: 'poppins',
+                      fontWeight: FontWeight.w500,
+                      letterSpacing: -0.14,
+                    ),
+                    labelStyle: const TextStyle(
+                      color: Color(0xFF222831),
+                      fontSize: 14,
+                      fontFamily: 'poppins',
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.14,
+                    ),
+                    tabs: const [
+                      Tab(text: "Experts"),
+                      Tab(text: 'Club'),
+                      Tab(text: 'LeaderBoard'),
+                    ],
+                  ),
+                  height: 50.0,
                 ),
-              ];
-            },
-            body: TabBarView(
-              controller: _tabController,
-              children: [
-                ExpertPostPage(),
-                ClubPostView(),
-                LeaderBoardPage(),
-              ],
-            )),
+                pinned: true,
+              ),
+            ];
+          },
+          body: TabBarView(
+            controller: _tabController,
+            children: [
+              ExpertPostPage(),
+              ClubPostView(),
+              LeaderBoardPage(),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -26,23 +26,27 @@ class _ExpertPostPageState extends State<ExpertPostPage> {
     return GetBuilder<HomeController>(
       id: "expert",
       builder: (controller) {
-        return ListView.separated(
-          itemBuilder: (context, index) {
-            final model = controller.expertFeedData[index];
-            return Container(
-              padding: EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: kwhite,
-              ),
-              child: FeedUIWidget(
-                model: model,
-                is_from: "expert",
-              ),
-            );
-          },
-          separatorBuilder: (context, index) => kheight8,
-          itemCount: controller.expertFeedData.length,
-        );
+        return controller.expertFeedData.isEmpty
+            ? Center(
+                child: CircularProgressIndicator.adaptive(),
+              )
+            : ListView.separated(
+                itemBuilder: (context, index) {
+                  final model = controller.expertFeedData[index];
+                  return Container(
+                    padding: EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: kwhite,
+                    ),
+                    child: FeedUIWidget(
+                      model: model,
+                      is_from: "expert",
+                    ),
+                  );
+                },
+                separatorBuilder: (context, index) => kheight8,
+                itemCount: controller.expertFeedData.length,
+              );
       },
     );
   }

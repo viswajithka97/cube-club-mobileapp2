@@ -86,12 +86,14 @@ class _ProfilePageState extends State<ProfilePage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _AppbarTilesWidget(
-                    image: AssetImages.totalActivitesIcon,
-                    count: userController.userActivityList.length.toString(),
-                    title: "Activities",
-                    ontap: () {},
-                  ),
+                  Obx(() {
+                    return _AppbarTilesWidget(
+                      image: AssetImages.totalActivitesIcon,
+                      count: userController.userActivityList.length.toString(),
+                      title: "Activities",
+                      ontap: () {},
+                    );
+                  }),
                   const Gap(24),
                   _AppbarTilesWidget(
                     image: AssetImages.coinsIcon,

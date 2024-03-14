@@ -26,23 +26,27 @@ class _ClubPostViewState extends State<ClubPostView> {
     return GetBuilder<HomeController>(
       id: "club",
       builder: (controller) {
-        return ListView.separated(
-          itemBuilder: (context, index) {
-            final model = controller.clubFeedData[index];
-            return Container(
-              padding: EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: kwhite,
-              ),
-              child: FeedUIWidget(
-                model: model,
-                is_from: "club",
-              ),
-            );
-          },
-          separatorBuilder: (context, index) => kheight8,
-          itemCount: controller.clubFeedData.length,
-        );
+        return controller.clubFeedData.isEmpty
+            ? Center(
+                child: CircularProgressIndicator.adaptive(),
+              )
+            : ListView.separated(
+                itemBuilder: (context, index) {
+                  final model = controller.clubFeedData[index];
+                  return Container(
+                    padding: EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: kwhite,
+                    ),
+                    child: FeedUIWidget(
+                      model: model,
+                      is_from: "club",
+                    ),
+                  );
+                },
+                separatorBuilder: (context, index) => kheight8,
+                itemCount: controller.clubFeedData.length,
+              );
       },
     );
   }

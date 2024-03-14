@@ -91,7 +91,9 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
                       ),
                     ),
                     kwidth4,
-                    SvgPicture.asset(AssetImages.verified_icon_blue)
+                    widget.is_from == "expert"
+                        ? SvgPicture.asset(AssetImages.verified_icon_blue)
+                        : SizedBox()
                   ],
                 ),
                 Gap(7),

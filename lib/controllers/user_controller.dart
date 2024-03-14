@@ -298,11 +298,13 @@ class UserController extends GetxController {
         "api_name": "getUserActivities",
         "user_id": user.value.userId,
       };
+      log("getUserActivities payload " + payload.toString());
       var response = await ApiServices().apiPostMethod(
         apiUrl: UserEndPoints.getUserActivities,
         params: payload,
       );
       if (response != null) {
+        log("getUserActivities " + response.toString());
         final jsonMap = json.decode(response);
 
         userActivityList.value = List<GetActivityList>.from(

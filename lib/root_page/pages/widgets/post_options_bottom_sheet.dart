@@ -8,7 +8,6 @@ import '../../../core/constants.dart';
 import '../../../post_activity/pages/post_activity_page.dart';
 import '../../../utils/button_delay.dart';
 import '../../controller/root_page_controller.dart';
-import 'surpise_with_ai_popup.dart';
 
 openPostBottomSheet(BuildContext context, RootPageController controller) {
   Get.bottomSheet(
@@ -53,18 +52,18 @@ openPostBottomSheet(BuildContext context, RootPageController controller) {
                   },
                 ),
                 kheight30,
-                _ImageTextWidget(
-                  icon: ActivityAssets.ai_workout_icon,
-                  text: "Generate AI workout",
-                  ontap: () {
-                    buttonOntapDelayMethod(
-                      ontap: () {
-                        Get.back();
-                        aiWorkoutPopup(context, controller);
-                      },
-                    );
-                  },
-                ),
+                // _ImageTextWidget(
+                //   icon: ActivityAssets.ai_workout_icon,
+                //   text: "Generate AI workout",
+                //   ontap: () {
+                //     buttonOntapDelayMethod(
+                //       ontap: () {
+                //         Get.back();
+                //         aiWorkoutPopup(context, controller);
+                //       },
+                //     );
+                //   },
+                // ),
               ],
             ),
           )
