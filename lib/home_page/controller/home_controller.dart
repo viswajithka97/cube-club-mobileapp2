@@ -31,12 +31,6 @@ class HomeController extends GetxController {
 
   final userController = Get.find<UserController>();
 
-  @override
-  void onInit() {
-    super.onInit();
-    fetchReportData();
-  }
-
   Future getExpertFeed() async {
     try {
       final payload = {

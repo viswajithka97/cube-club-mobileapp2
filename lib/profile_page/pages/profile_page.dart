@@ -88,7 +88,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 children: [
                   _AppbarTilesWidget(
                     image: AssetImages.totalActivitesIcon,
-                    count: "24",
+                    count: userController.userActivityList.length.toString(),
                     title: "Activities",
                     ontap: () {},
                   ),

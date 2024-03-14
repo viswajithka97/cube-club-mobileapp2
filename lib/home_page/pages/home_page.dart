@@ -29,6 +29,7 @@ class _HomePageState extends State<HomePage>
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
     homeController.getExpertFeed();
+    homeController.fetchReportData();
   }
 
   @override
