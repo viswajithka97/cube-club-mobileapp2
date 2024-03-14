@@ -53,6 +53,8 @@ class LeaderBoardAssets {
 }
 
 class ActivityAssets {
+  static const String my_activities_icon =
+      "assets/icons/my_activities_icon.png";
   static const String log_icon = "assets/icons/workout_log_icon.svg";
   static const String dose_placeHolder =
       "assets/images/dose_image_placeholder.svg";
@@ -86,6 +88,7 @@ class UploadAssets {
 }
 
 class WarrantyAssets {
+  static const String my_products_icon = "assets/icons/my_products_icon.png";
   static const String insufficientCoins =
       "assets/images/insufficient_coupons.svg";
 

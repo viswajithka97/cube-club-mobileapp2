@@ -112,7 +112,7 @@ class _ProfilePageState extends State<ProfilePage> {
             _TileWidget(
               title: "My Products",
               subtitle: "Warranty and more",
-              image: "",
+              image: WarrantyAssets.my_products_icon,
               ontap: () {
                 buttonOntapDelayMethod(ontap: () {
                   Get.to(
@@ -126,7 +126,7 @@ class _ProfilePageState extends State<ProfilePage> {
             _TileWidget(
               title: "My Activities",
               subtitle: "Your workout logs and progress",
-              image: "",
+              image: ActivityAssets.my_activities_icon,
               ontap: () {
                 buttonOntapDelayMethod(ontap: () {});
               },
@@ -164,40 +164,54 @@ class _TileWidget extends StatelessWidget {
     return KContainer(
       ontap: ontap,
       width: Get.width,
-      padding: const EdgeInsets.only(left: 14, top: 23, bottom: 23),
+      padding: const EdgeInsets.only(
+        left: 14,
+      ),
       borderRadius: kradius16,
       color: kwhite,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Stack(
+        // mainAxisSize: MainAxisSize.min,
+        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontStyle: FontStyle.italic,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
-                  fontFamily: poppinsFont,
-                  letterSpacing: -0.4,
+          Padding(
+            padding: const EdgeInsets.only(
+              bottom: 23,
+              top: 23,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontStyle: FontStyle.italic,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                    fontFamily: poppinsFont,
+                    letterSpacing: -0.4,
+                  ),
                 ),
-              ),
-              kheight4,
-              Text(
-                subtitle,
-                style: TextStyle(
-                  fontFamily: poppinsFont,
-                  fontWeight: FontWeight.w400,
-                  fontSize: 12,
-                  letterSpacing: -0.4,
-                  color: const Color(0xff0B0B0B).withOpacity(0.5),
-                ),
-              )
-            ],
+                kheight4,
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    fontFamily: poppinsFont,
+                    fontWeight: FontWeight.w400,
+                    fontSize: 12,
+                    letterSpacing: -0.4,
+                    color: const Color(0xff0B0B0B).withOpacity(0.5),
+                  ),
+                )
+              ],
+            ),
           ),
-          // Image.asset("name")
+          Align(
+            alignment: Alignment.bottomRight,
+            child: Image.asset(
+              image,
+              height: 91,
+            ),
+          )
         ],
       ),
     );
