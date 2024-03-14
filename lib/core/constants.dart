@@ -24,6 +24,11 @@ const Color transparent = Colors.transparent;
 const Color kblack = Colors.black;
 const Color kwhite = Color(0xffFFFFFF);
 
+const Color textColor3 = Color(0xffABB2BC);
+const Color secondaryTextColor = Color(0xff6A7079);
+
+const Color chatFieldColor = Color(0xffEFEFEF);
+
 const String poppinsFont = "poppins";
 
 // padding constants

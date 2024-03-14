@@ -7,6 +7,7 @@ class FeedDataModel {
   String? description;
   int? likes;
   int? comments;
+  String? duration;
   int? isPrivate;
   int? isActive;
   int? isArchived;
@@ -31,6 +32,7 @@ class FeedDataModel {
     this.description,
     this.likes,
     this.comments,
+    this.duration,
     this.isPrivate,
     this.isActive,
     this.isArchived,
@@ -56,6 +58,7 @@ class FeedDataModel {
         description: json["description"],
         likes: json["likes"],
         comments: json["comments"],
+        duration: json["duration"],
         isPrivate: json["is_private"],
         isActive: json["is_active"],
         isArchived: json["is_archived"],
@@ -96,6 +99,7 @@ class FeedDataModel {
         "description": description,
         "likes": likes,
         "comments": comments,
+        "duration": duration,
         "is_private": isPrivate,
         "is_active": isActive,
         "is_archived": isArchived,
@@ -125,8 +129,10 @@ class ActivityDetail {
   dynamic meal;
   int? reps;
   int? sets;
+  String? duraton;
   dynamic portion;
   int? activityId;
+  String? timeFormat;
   String? trackingType;
   dynamic calorieBreakdown;
 
@@ -134,8 +140,10 @@ class ActivityDetail {
     this.meal,
     this.reps,
     this.sets,
+    this.duraton,
     this.portion,
     this.activityId,
+    this.timeFormat,
     this.trackingType,
     this.calorieBreakdown,
   });
@@ -144,8 +152,10 @@ class ActivityDetail {
         meal: json["meal"],
         reps: json["reps"],
         sets: json["sets"],
+        duraton: json["duraton"],
         portion: json["portion"],
         activityId: json["activity_id"],
+        timeFormat: json["time_format"],
         trackingType: json["tracking_type"],
         calorieBreakdown: json["calorie_breakdown"],
       );
@@ -154,8 +164,10 @@ class ActivityDetail {
         "meal": meal,
         "reps": reps,
         "sets": sets,
+        "duraton": duraton,
         "portion": portion,
         "activity_id": activityId,
+        "time_format": timeFormat,
         "tracking_type": trackingType,
         "calorie_breakdown": calorieBreakdown,
       };
