@@ -27,6 +27,14 @@ class AssetImages {
       "assets/icons/welcome_coins_icon.svg";
 }
 
+class VideoAssets {
+  static const String intro_video = "assets/video/intro_video.mp4";
+}
+
+class RiveAssets {
+  static const String typing_rive = "assets/rive/typing_anim.riv";
+}
+
 class LoginAssets {
   static const String appleIcon = "assets/icons/apple-icon.png";
   static const String googleIcon = "assets/icons/google-icon.svg";

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:Dopamine.fit/utils/global.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -8,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/constants.dart';
 import 'utils/loading_screen.dart';
@@ -51,7 +54,25 @@ FirebaseAnalytics firebaseanalytics = FirebaseAnalytics.instance;
 final FirebaseAnalyticsObserver observer =
     FirebaseAnalyticsObserver(analytics: firebaseanalytics);
 
+bool is_intro_viewed = true;
+
 class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+    getOnboardingData();
+  }
+
+  Future<bool> getOnboardingData() async {
+    final sharePref = await SharedPreferences.getInstance();
+    final val = await sharePref.getBool("is_intro_viewed") ?? true;
+
+    log("is_intro_viewed " + val.toString());
+
+    is_intro_viewed = val;
+    return val;
+  }
+
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(

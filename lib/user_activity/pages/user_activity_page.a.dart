@@ -17,7 +17,14 @@ class _UserActivityPageState extends State<UserActivityPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        title: Text(
+          "My Activities",
+          style: TextStyle(
+            color: kblack,
+          ),
+        ),
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 0.0),

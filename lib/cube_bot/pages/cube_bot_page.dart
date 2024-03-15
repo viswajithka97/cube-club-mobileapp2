@@ -8,8 +8,10 @@ import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:rive/rive.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:socket_io_client/socket_io_client.dart';
 
@@ -28,6 +30,12 @@ class _CubeBotPageState extends State<CubeBotPage> {
   final chatBotControler = Get.isRegistered<ChatBotController>()
       ? Get.find<ChatBotController>()
       : Get.put(ChatBotController());
+
+  final suggestions = [
+    "create a personalised workout plan",
+    "create a personalised diet plan",
+    "help me create a healthy lifestyle"
+  ];
 
   String message = '';
   String pageTitle = '';
@@ -127,98 +135,6 @@ class _CubeBotPageState extends State<CubeBotPage> {
       FocusScope.of(context).unfocus();
     }
   }
-
-  // void _showSuggestions(BuildContext context, ChatBotController controller) {
-  //   showGeneralDialog(
-  //     barrierLabel: "",
-  //     barrierDismissible: true,
-  //     barrierColor: Colors.transparent.withOpacity(0.2),
-  //     transitionDuration: Duration(milliseconds: 300),
-  //     context: context,
-  //     pageBuilder: (context, anim1, anim2) {
-  //       return Align(
-  //         alignment: Alignment.bottomCenter,
-  //         child: Container(
-  //           // width: Get.wi,
-  //           child: ListView.separated(
-  //             padding: EdgeInsets.only(top: 10, bottom: 10),
-  //             shrinkWrap: true,
-  //             physics: NeverScrollableScrollPhysics(),
-  //             itemBuilder: (context, index) {
-  //               return GestureDetector(
-  //                 onTap: () {
-  //                   Get.back();
-  //                   socket.emit(
-  //                     'chat',
-  //                     {
-  //                       "user_id": controller.userController.user.value.userId,
-  //                       "room_id": controller.botChatId,
-  //                       "message": userController.userType == "expert"
-  //                           ? botSuggestListForExpert[index].toString()
-  //                           : botSuggestListForCustomer[index].toString(),
-  //                       "message_type": "text",
-  //                     },
-  //                   );
-  //                 },
-  //                 child: Container(
-  //                   // width: Get.width,
-  //                   padding: EdgeInsets.all(14),
-  //                   child: Material(
-  //                     color: Colors.transparent,
-  //                     child: Row(
-  //                       children: [
-  //                         Padding(
-  //                           padding: const EdgeInsets.only(left: 16.0),
-  //                           child: Text(
-  //                             "${index + 1}.",
-  //                             style: style16Blackw400,
-  //                           ),
-  //                         ),
-  //                         Container(
-  //                           margin: EdgeInsets.only(left: 16),
-  //                           child: Container(
-  //                             padding: EdgeInsets.only(left: 10),
-  //                             width: Get.width / 1.5,
-  //                             child: Text(
-  //                               userController.userType == "expert"
-  //                                   ? botSuggestListForExpert[index].toString()
-  //                                   : botSuggestListForCustomer[index]
-  //                                       .toString(),
-  //                               style: style16Blackw400,
-  //                             ),
-  //                           ),
-  //                         ),
-  //                       ],
-  //                     ),
-  //                   ),
-  //                 ),
-  //               );
-  //             },
-  //             separatorBuilder: (context, index) => Container(
-  //               height: 1,
-  //               color: primaryBGGreyLight,
-  //             ),
-  //             itemCount: userController.userType == "expert"
-  //                 ? botSuggestListForExpert.length
-  //                 : botSuggestListForCustomer.length,
-  //           ),
-  //           margin: EdgeInsets.only(bottom: 100, left: 16, right: 16),
-  //           decoration: BoxDecoration(
-  //             color: Colors.white,
-  //             borderRadius: kradius8,
-  //           ),
-  //         ),
-  //       );
-  //     },
-  //     transitionBuilder: (context, anim1, anim2, child) {
-  //       return SlideTransition(
-  //         position:
-  //             Tween(begin: Offset(0, 1), end: Offset(0, 0)).animate(anim1),
-  //         child: child,
-  //       );
-  //     },
-  //   );
-  // }
 
   _displayViewWithType(int index, String type) {
     log("type " + type);
@@ -333,15 +249,52 @@ class _CubeBotPageState extends State<CubeBotPage> {
             children: [
               CircleAvatar(
                 backgroundColor: kblack,
-                backgroundImage: AssetImage(AssetImages.cubeBotIcon),
+                backgroundImage: AssetImage(AssetImages.ai_assistant),
               ),
               kwidth10,
-              Text(
-                "Cube Coach",
-                style: TextStyle(
-                  color: kblack,
-                  fontStyle: FontStyle.italic,
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Cube Coach",
+                    style: TextStyle(
+                      color: kblack,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                  kheight2,
+                  Obx(
+                    () => chatBotControler.isTypingEnabled.value == true
+                        ? Padding(
+                            padding: const EdgeInsets.only(
+                              right: 16.0,
+                              bottom: 8,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Typing",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 12,
+                                    color: kblack,
+                                  ),
+                                ),
+                                kwidth2,
+                                SizedBox(
+                                  height: 15,
+                                  width: 20,
+                                  child: RiveAnimation.asset(
+                                    RiveAssets.typing_rive,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        : SizedBox(),
+                  ),
+                ],
               )
             ],
           ),
@@ -425,37 +378,46 @@ class _CubeBotPageState extends State<CubeBotPage> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Bounceable(
-                      //   onTap: () {
-                      //     Future.delayed(
-                      //       Duration(milliseconds: 300),
-                      //       () {
-                      //         // _showSuggestions(Get.context!, chatBotControler);
-
-                      //         // showDialog(
-                      //         //   context: context,
-                      //         //   builder:
-                      //         //       (BuildContext context) {
-                      //         //     return BotSuggestionsPopup(
-                      //         //       socket: socket,
-                      //         //     );
-                      //         //   },
-                      //         // );
-                      //       },
-                      //     );
-                      //   },
-                      //   child: Chip(
-                      //     label: Text(
-                      //       "Suggestions",
-                      //       style: const TextStyle(color: primaryColor),
-                      //     ),
-                      //     backgroundColor: kwhite,
-                      //     side: const BorderSide(
-                      //       color: primaryColor,
-                      //       width: 1,
-                      //     ),
-                      //   ),
-                      // ),
+                      Bounceable(
+                        onTap: () {
+                          Future.delayed(
+                            Duration(milliseconds: 300),
+                            () {},
+                          );
+                        },
+                        child: Container(
+                          width: Get.width,
+                          height: 50,
+                          child: ListView.separated(
+                              itemCount: suggestions.length,
+                              separatorBuilder: (context, index) => kwidth8,
+                              scrollDirection: Axis.horizontal,
+                              itemBuilder: (context, index) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    socket.emit(
+                                      'chat',
+                                      {
+                                        "user_id": chatBotControler
+                                            .userController.user.value.userId,
+                                        "room_id": chatBotControler.botChatId,
+                                        "message": suggestions[index],
+                                        "message_type": "text",
+                                      },
+                                    );
+                                  },
+                                  child: Chip(
+                                    label: Text(
+                                      suggestions[index],
+                                      style:
+                                          const TextStyle(color: primaryBlue),
+                                    ),
+                                    backgroundColor: Color(0xffE4F0FF),
+                                  ),
+                                );
+                              }),
+                        ),
+                      ),
                       kheight10,
                       Row(
                         children: [
