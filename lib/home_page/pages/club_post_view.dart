@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
 
 import '../../core/constants.dart';
@@ -30,22 +31,31 @@ class _ClubPostViewState extends State<ClubPostView> {
             ? Center(
                 child: CircularProgressIndicator.adaptive(),
               )
-            : ListView.separated(
-                itemBuilder: (context, index) {
-                  final model = controller.clubFeedData[index];
-                  return Container(
-                    padding: EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: kwhite,
-                    ),
-                    child: FeedUIWidget(
-                      model: model,
-                      is_from: "club",
-                    ),
-                  );
-                },
-                separatorBuilder: (context, index) => kheight8,
-                itemCount: controller.clubFeedData.length,
+            : AnimationLimiter(
+                child: ListView.separated(
+                  itemBuilder: (context, index) {
+                    final model = controller.clubFeedData[index];
+                    return AnimationConfiguration.staggeredList(
+                      position: index,
+                      child: SlideAnimation(
+                        child: FadeInAnimation(
+                          child: Container(
+                            padding: EdgeInsets.all(14),
+                            decoration: BoxDecoration(
+                              color: kwhite,
+                            ),
+                            child: FeedUIWidget(
+                              model: model,
+                              is_from: "expert",
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                  separatorBuilder: (context, index) => kheight8,
+                  itemCount: controller.clubFeedData.length,
+                ),
               );
       },
     );

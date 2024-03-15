@@ -1,6 +1,7 @@
 import 'package:Dopamine.fit/core/constants.dart';
 import 'package:Dopamine.fit/home_page/controller/home_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
 
 import 'widgets/feed_ui_widget.dart';
@@ -30,22 +31,31 @@ class _ExpertPostPageState extends State<ExpertPostPage> {
             ? Center(
                 child: CircularProgressIndicator.adaptive(),
               )
-            : ListView.separated(
-                itemBuilder: (context, index) {
-                  final model = controller.expertFeedData[index];
-                  return Container(
-                    padding: EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: kwhite,
-                    ),
-                    child: FeedUIWidget(
-                      model: model,
-                      is_from: "expert",
-                    ),
-                  );
-                },
-                separatorBuilder: (context, index) => kheight8,
-                itemCount: controller.expertFeedData.length,
+            : AnimationLimiter(
+                child: ListView.separated(
+                  itemBuilder: (context, index) {
+                    final model = controller.expertFeedData[index];
+                    return AnimationConfiguration.staggeredList(
+                      position: index,
+                      child: SlideAnimation(
+                        child: FadeInAnimation(
+                          child: Container(
+                            padding: EdgeInsets.all(14),
+                            decoration: BoxDecoration(
+                              color: kwhite,
+                            ),
+                            child: FeedUIWidget(
+                              model: model,
+                              is_from: "expert",
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                  separatorBuilder: (context, index) => kheight8,
+                  itemCount: controller.expertFeedData.length,
+                ),
               );
       },
     );

@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/warranty_flow/model/my_products_model.dart';
 import 'package:flutter/material.dart';
@@ -312,80 +314,92 @@ class ProductVideoWidget extends StatelessWidget {
               ),
             ),
             Gap(20),
-            _RowTextWidget(
-              title: "FAQ",
-              ontap: () {},
-              subtitle: "Videos",
-              videoOntap: () {
-                if (productController.productVideos.isEmpty) {
-                  _videoEmptyPopup(context, "FAQ");
-                } else {
-                  if (productController.containsFAQ == true) {
-                    Get.to(
-                        () => YoutubePlayerWidget(
-                            details: productController.productVideos.firstWhere(
-                                orElse: () =>
-                                    productController.productVideos[0],
-                                (element) => element.videoType == "FAQ")),
-                        transition: Transition.cupertino);
-                  } else {
-                    _videoEmptyPopup(context, "FAQ");
-                  }
-                }
-              },
-              image: WarrantyAssets.faq_video_placeholder,
-            ),
+            productController.containsFAQ == false
+                ? SizedBox()
+                : _RowTextWidget(
+                    title: "FAQ",
+                    ontap: () {},
+                    subtitle: "Videos",
+                    videoOntap: () {
+                      if (productController.productVideos.isEmpty) {
+                        _videoEmptyPopup(context, "FAQ");
+                      } else {
+                        if (productController.containsFAQ == true) {
+                          Get.to(
+                              () => YoutubePlayerWidget(
+                                  details: productController.productVideos
+                                      .firstWhere(
+                                          orElse: () => productController
+                                              .productVideos[0],
+                                          (element) =>
+                                              element.videoType == "FAQ")),
+                              transition: Transition.cupertino);
+                        } else {
+                          _videoEmptyPopup(context, "FAQ");
+                        }
+                      }
+                    },
+                    image: WarrantyAssets.faq_video_placeholder,
+                  ),
             Gap(12),
-            _RowTextWidget(
-              title: "Demo",
-              ontap: () {},
-              subtitle: "of the product",
-              videoOntap: () {
-                if (productController.productVideos.isEmpty) {
-                  _videoEmptyPopup(context, "DEMO");
-                } else {
-                  if (productController.containsDemo == true) {
-                    Get.to(
-                        () => YoutubePlayerWidget(
-                              details:
-                                  productController.productVideos.firstWhere(
-                                orElse: () =>
-                                    productController.productVideos[0],
-                                (element) => element.videoType == "Demo",
-                              ),
-                            ),
-                        transition: Transition.cupertino);
-                  } else {
-                    _videoEmptyPopup(context, "DEMO");
-                  }
-                }
-              },
-              image: WarrantyAssets.demo_video_placeholder,
-            ),
+            productController.containsDemo == false
+                ? SizedBox()
+                : _RowTextWidget(
+                    title: "Demo",
+                    ontap: () {},
+                    subtitle: "of the product",
+                    videoOntap: () {
+                      if (productController.productVideos.isEmpty) {
+                        _videoEmptyPopup(context, "DEMO");
+                      } else {
+                        if (productController.containsDemo == true) {
+                          Get.to(
+                              () => YoutubePlayerWidget(
+                                    details: productController.productVideos
+                                        .firstWhere(
+                                      orElse: () =>
+                                          productController.productVideos[0],
+                                      (element) => element.videoType == "Demo",
+                                    ),
+                                  ),
+                              transition: Transition.cupertino);
+                        } else {
+                          _videoEmptyPopup(context, "DEMO");
+                        }
+                      }
+                    },
+                    image: WarrantyAssets.demo_video_placeholder,
+                  ),
             Gap(12),
-            _RowTextWidget(
-              title: "Promo",
-              ontap: () {},
-              subtitle: "of the product",
-              videoOntap: () {
-                if (productController.productVideos.isEmpty) {
-                  _videoEmptyPopup(context, "Promo");
-                } else {
-                  if (productController.containsPromo == true) {
-                    Get.to(
-                      () => YoutubePlayerWidget(
-                          details: productController.productVideos.firstWhere(
-                              orElse: () => productController.productVideos[0],
-                              (element) => element.videoType == "Promo")),
-                      transition: Transition.cupertino,
-                    );
-                  } else {
-                    _videoEmptyPopup(context, "Promo");
-                  }
-                }
-              },
-              image: WarrantyAssets.promo_video_placeholder,
-            ),
+            productController.containsPromo == false
+                ? SizedBox()
+                : _RowTextWidget(
+                    title: "Promo",
+                    ontap: () {},
+                    subtitle: "of the product",
+                    videoOntap: () {
+                      if (productController.productVideos.isEmpty) {
+                        _videoEmptyPopup(context, "Promo");
+                      } else {
+                        if (productController.containsPromo == true) {
+                          Get.to(
+                            () => YoutubePlayerWidget(
+                                details: productController
+                                    .productVideos
+                                    .firstWhere(
+                                        orElse: () =>
+                                            productController.productVideos[0],
+                                        (element) =>
+                                            element.videoType == "Promo")),
+                            transition: Transition.cupertino,
+                          );
+                        } else {
+                          _videoEmptyPopup(context, "Promo");
+                        }
+                      }
+                    },
+                    image: WarrantyAssets.promo_video_placeholder,
+                  ),
           ],
         ),
       ),
@@ -460,14 +474,14 @@ class ProductVideoWidget extends StatelessWidget {
 class _RowTextWidget extends StatelessWidget {
   final String title, subtitle, image;
   final VoidCallback ontap, videoOntap;
-  final bool isTitleEnabled;
+  // final bool isTitleEnabled;
   const _RowTextWidget({
     required this.title,
     required this.subtitle,
     required this.image,
     required this.ontap,
     required this.videoOntap,
-    this.isTitleEnabled = true,
+    // this.isTitleEnabled = true,
   });
 
   @override
@@ -487,51 +501,52 @@ class _RowTextWidget extends StatelessWidget {
             ),
           ),
           Gap(12),
-          !isTitleEnabled
-              ? SizedBox()
-              : GestureDetector(
-                  onTap: ontap,
-                  child: SizedBox(
-                    width: Get.width,
-                    height: 22,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              title,
-                              style: TextStyle(
-                                color: kblack,
-                                fontSize: 20,
-                                fontWeight: FontWeight.w700,
-                                fontFamily: poppinsFont,
-                                letterSpacing: -0.4,
-                              ),
-                            ),
-                            Gap(4),
-                            Text(
-                              subtitle,
-                              style: TextStyle(
-                                color: kblack.withOpacity(0.5),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                                fontFamily: poppinsFont,
-                                letterSpacing: -0.2,
-                              ),
-                            ),
-                          ],
+          // !isTitleEnabled
+          //     ? SizedBox()
+          //     :
+          GestureDetector(
+            onTap: ontap,
+            child: SizedBox(
+              width: Get.width,
+              height: 22,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(
+                          color: kblack,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                          fontFamily: poppinsFont,
+                          letterSpacing: -0.4,
                         ),
-                        Icon(
-                          Icons.chevron_right_outlined,
-                          size: 35,
-                        )
-                      ],
-                    ),
+                      ),
+                      Gap(4),
+                      Text(
+                        subtitle,
+                        style: TextStyle(
+                          color: kblack.withOpacity(0.5),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          fontFamily: poppinsFont,
+                          letterSpacing: -0.2,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
+                  Icon(
+                    Icons.chevron_right_outlined,
+                    size: 35,
+                  )
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
