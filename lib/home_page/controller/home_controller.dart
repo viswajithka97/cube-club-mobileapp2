@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/core/api_end_points/home_end_points.dart';
+import 'package:Dopamine.fit/user_activity/controller/user_activity_controller.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
@@ -320,8 +321,11 @@ class HomeController extends GetxController {
 
       if (is_from == "expert") {
         getExpertFeed();
-      } else {
+      } else if (is_from == "club") {
         getClubFeed();
+      } else {
+        final userActivityController = Get.find<UserActivityController>();
+        userActivityController.getMyActivities();
       }
       return true;
     }

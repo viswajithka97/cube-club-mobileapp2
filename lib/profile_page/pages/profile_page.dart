@@ -10,6 +10,7 @@ import '../../coins/pages/coins_details_page.dart';
 import '../../controllers/user_controller.dart';
 import '../../core/asset_images.dart';
 import '../../core/constants.dart';
+import '../../user_activity/pages/user_activity_page.a.dart';
 import '../../utils/button_delay.dart';
 import '../../utils/common_widgets.dart';
 import 'widgets/profile_picture_widget.dart';
@@ -92,7 +93,12 @@ class _ProfilePageState extends State<ProfilePage> {
                       image: AssetImages.totalActivitesIcon,
                       count: userController.userActivityList.length.toString(),
                       title: "Activities",
-                      ontap: () {},
+                      ontap: () {
+                        buttonOntapDelayMethod(ontap: () {
+                          Get.to(() => UserActivityPage(),
+                              transition: Transition.cupertino);
+                        });
+                      },
                     );
                   }),
                   const Gap(24),
@@ -156,7 +162,10 @@ class _ProfilePageState extends State<ProfilePage> {
                           subtitle: "Your workout logs and progress",
                           image: ActivityAssets.my_activities_icon,
                           ontap: () {
-                            buttonOntapDelayMethod(ontap: () {});
+                            buttonOntapDelayMethod(ontap: () {
+                              Get.to(() => UserActivityPage(),
+                                  transition: Transition.cupertino);
+                            });
                           },
                         ),
                       ),
