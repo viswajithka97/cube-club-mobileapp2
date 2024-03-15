@@ -127,6 +127,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
             GestureDetector(
               onTap: () {
                 Navigator.pop(context);
+                activityController.pickWorkoutProof(context);
               },
               child: Container(
                 decoration: BoxDecoration(

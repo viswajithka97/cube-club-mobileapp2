@@ -4,14 +4,20 @@ import 'dart:developer';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../core/constants.dart';
+import '../onboarding/pages/login_page.dart';
+import 'global.dart';
 
 class ApiServices {
-  static var client =
-      Dio(BaseOptions(baseUrl: BASE_URL, responseType: ResponseType.plain));
+  static var client = Dio(BaseOptions(
+    baseUrl: BASE_URL,
+    responseType: ResponseType.plain,
+    validateStatus: (status) => true,
+  ));
 
   Future apiPostMethod({
     required String apiUrl,
@@ -24,18 +30,37 @@ class ApiServices {
       'Authorization': 'Bearer $jwt',
       'Content-Type': 'application/json',
     };
+    log(headers.toString());
     try {
-      final response = await client.post(apiUrl,
-          data: json.encode(params), options: Options(headers: headers));
+      final response = await client.post(
+        apiUrl,
+        data: json.encode(params),
+        options: Options(headers: headers),
+      );
       log("Status Code: ${response.statusCode}");
       if (response.statusCode == 200) {
         return response.data.toString();
-      } else {
-        return false;
+      } else if (response.statusCode == 404) {
+        return _logOutFn();
+      } else if (response.statusCode == 401) {
+        log("token dosen't exist");
+        return _logOutFn();
       }
     } catch (e, stackTrace) {
-      log("error in $apiUrl $e$stackTrace");
+      log("error in api services  $apiUrl $e \n", stackTrace: stackTrace);
     }
+  }
+
+  Future<dynamic>? _logOutFn() {
+    GetStorage storage = GetStorage();
+
+    Get.deleteAll(force: true);
+    Get.reloadAll(force: true);
+
+    storage.erase();
+
+    GlobalBindings().dependencies();
+    return Get.offAll(() => const LoginPage());
   }
 
   static Future uploadImage({

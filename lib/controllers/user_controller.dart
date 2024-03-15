@@ -102,7 +102,6 @@ class UserController extends GetxController {
       var payload = {
         "user_id": userId,
         "api_name": "getUserDetails",
-        "type": "customer",
       };
       log("user details payload $payload");
 

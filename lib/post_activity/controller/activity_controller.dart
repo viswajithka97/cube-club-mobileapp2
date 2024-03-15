@@ -5,9 +5,11 @@ import 'dart:io';
 import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/core/api_end_points/activity_end_points.dart';
 import 'package:Dopamine.fit/post_activity/pages/widgets/earned_coins_popup.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:path_provider/path_provider.dart';
 
 // import 'package:video_compress/video_compress.dart';
@@ -496,6 +498,86 @@ class ActivityController extends GetxController {
       }
     } catch (e) {
       log("ERRRR" + e.toString());
+    }
+  }
+
+  // pick workout proof
+  pickWorkoutProof(BuildContext context) async {
+    FilePickerResult? result;
+    result = await FilePicker.platform.pickFiles(
+      type: FileType.media,
+      allowMultiple: false,
+      dialogTitle: 'Select a file',
+      allowCompression: true,
+    );
+    List<File> files = result!.paths.map((path) => File(path!)).toList();
+    String ext = files[0].path.split('.').last;
+
+    if (ext == "mp4") {
+      final compressedPath = await compressVideo(path: files[0].path);
+
+      proofsClicked.add(ProofClicked(path: compressedPath, type: "video"));
+
+      update(["proofs"]);
+      await uploadProof(
+        path: compressedPath,
+        postId: post_id.value,
+        index: proofIndex.value,
+        type: "video",
+        extension: files[0].path.split(".").last,
+      );
+    } else {
+      final CroppedFile? croppedFile = await ImageCropper().cropImage(
+        sourcePath: files[0].path,
+        aspectRatio: CropAspectRatio(ratioX: 1, ratioY: 1),
+        aspectRatioPresets: [
+          CropAspectRatioPreset.square,
+          CropAspectRatioPreset.ratio3x2,
+          CropAspectRatioPreset.original,
+          CropAspectRatioPreset.ratio4x3,
+          CropAspectRatioPreset.ratio16x9
+        ],
+        uiSettings: [
+          AndroidUiSettings(
+              toolbarTitle: 'Crop',
+              toolbarColor: Colors.deepOrange,
+              toolbarWidgetColor: Colors.white,
+              initAspectRatio: CropAspectRatioPreset.square,
+              lockAspectRatio: false),
+          IOSUiSettings(
+            title: 'Crop',
+            cancelButtonTitle: "Delete",
+            rotateClockwiseButtonHidden: false,
+          ),
+          WebUiSettings(
+            context: context,
+          ),
+        ],
+      );
+      log("crop_image" + croppedFile!.path.toString());
+      final Directory extDir = await getTemporaryDirectory();
+      final testDir = await Directory(
+        '${extDir.path}/dopamine/camera',
+      ).create(recursive: true);
+
+      final String newPath =
+          '${testDir.path}/${post_id.value}/${DateTime.now().millisecondsSinceEpoch}.jpg';
+
+      final size = await getFileSize(croppedFile.path);
+      log("file size before compression $size");
+      final file = await compressImage(
+        croppedFile.path,
+        newPath,
+      );
+      proofsClicked.add(ProofClicked(path: file.path, type: "image"));
+      update(["proofs"]);
+      await uploadProof(
+        path: file.path,
+        postId: post_id.value,
+        index: proofIndex.value,
+        extension: ext,
+        type: "image",
+      );
     }
   }
 }
