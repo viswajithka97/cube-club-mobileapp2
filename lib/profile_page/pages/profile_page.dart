@@ -1,6 +1,7 @@
 import 'package:Dopamine.fit/warranty_flow/pages/my_products_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -116,43 +117,65 @@ class _ProfilePageState extends State<ProfilePage> {
         ),
         actions: [],
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            _TileWidget(
-              title: "My Products",
-              subtitle: "Warranty and more",
-              image: WarrantyAssets.my_products_icon,
-              ontap: () {
-                buttonOntapDelayMethod(ontap: () {
-                  Get.to(
-                    () => MyProductsPage(),
-                    transition: Transition.cupertino,
-                  );
-                });
-              },
-            ),
-            kheight16,
-            _TileWidget(
-              title: "My Activities",
-              subtitle: "Your workout logs and progress",
-              image: ActivityAssets.my_activities_icon,
-              ontap: () {
-                buttonOntapDelayMethod(ontap: () {});
-              },
-            ),
-            const Gap(24),
-            Text(
-              "Version $appVersion",
-              style: TextStyle(
-                color: kblack.withOpacity(0.5),
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                fontFamily: poppinsFont,
+      body: Center(
+        child: Container(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                children: [
+                  AnimationConfiguration.staggeredList(
+                    position: 0,
+                    child: SlideAnimation(
+                      verticalOffset: 50.0,
+                      child: FadeInAnimation(
+                        child: _TileWidget(
+                          title: "My Products",
+                          subtitle: "Warranty and more",
+                          image: WarrantyAssets.my_products_icon,
+                          ontap: () {
+                            buttonOntapDelayMethod(ontap: () {
+                              Get.to(
+                                () => MyProductsPage(),
+                                transition: Transition.cupertino,
+                              );
+                            });
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                  kheight16,
+                  AnimationConfiguration.staggeredList(
+                    position: 0,
+                    child: SlideAnimation(
+                      verticalOffset: 50.0,
+                      child: FadeInAnimation(
+                        child: _TileWidget(
+                          title: "My Activities",
+                          subtitle: "Your workout logs and progress",
+                          image: ActivityAssets.my_activities_icon,
+                          ontap: () {
+                            buttonOntapDelayMethod(ontap: () {});
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                  const Gap(24),
+                  Text(
+                    "Version $appVersion",
+                    style: TextStyle(
+                      color: kblack.withOpacity(0.5),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: poppinsFont,
+                    ),
+                  )
+                ],
               ),
-            )
-          ],
+            ),
+          ),
         ),
       ),
     );
