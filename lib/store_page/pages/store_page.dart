@@ -14,8 +14,7 @@ class StorePage extends StatefulWidget {
   State<StorePage> createState() => _StorePageState();
 }
 
-class _StorePageState extends State<StorePage>
-    with AutomaticKeepAliveClientMixin {
+class _StorePageState extends State<StorePage> {
   final couponControler = Get.put(CouponController());
   bool isLoading = true;
   final userController = Get.find<UserController>();
@@ -29,11 +28,7 @@ class _StorePageState extends State<StorePage>
   }
 
   @override
-  bool get wantKeepAlive => true;
-
-  @override
   Widget build(BuildContext context) {
-    super.build(context);
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: kToolbarHeight + 20,

@@ -64,10 +64,7 @@ class _RootPageState extends State<RootPage> {
         return Scaffold(
           body: Stack(
             children: [
-              IndexedStack(
-                index: rootPageController.bottomBarSelectedIndex.value,
-                children: _widgetList,
-              ),
+              _widgetList[rootPageController.bottomBarSelectedIndex.value],
               Align(
                 alignment: Alignment.bottomCenter,
                 child: CustomBottomNavigationBar(),

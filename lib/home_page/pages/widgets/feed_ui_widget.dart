@@ -15,11 +15,13 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../core/asset_images.dart';
 import '../../../core/constants.dart';
 import '../../../profile_page/pages/widgets/profile_picture_widget.dart';
 import '../../../utils/common_widgets.dart';
+import '../../models/like_comment_image_model.dart';
 import '../../models/report_user_model.dart';
 import 'chat_video_player.dart';
 import 'workout_stats_bottom_sheet.dart';
@@ -41,6 +43,7 @@ class FeedUIWidget extends StatefulWidget {
 class _FeedUIWidgetState extends State<FeedUIWidget> {
   final commentTextController = TextEditingController();
   final homeController = Get.find<HomeController>();
+  final proofController = PageController(initialPage: 0);
 
   String formatCustomDate(DateTime date) {
     DateTime now = DateTime.now();
@@ -217,18 +220,19 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
           child: Stack(
             children: [
               PageView.builder(
+                controller: proofController,
                 onPageChanged: (value) {
-                  // final ind = challengeController.postCount.indexWhere(
-                  //   (element) => element.postId == model.id,
-                  // );
+                  final ind = homeController.postCount.indexWhere(
+                    (element) => element.postId == widget.model.id,
+                  );
 
-                  // if (ind != -1) {
-                  //   challengeController.postCount[ind] = ImgIndex(
-                  //     postId: model.id,
-                  //     index: value,
-                  //   );
-                  //   challengeController.update();
-                  // }
+                  if (ind != -1) {
+                    homeController.postCount[ind] = ImgIndex(
+                      postId: widget.model.id!,
+                      index: value,
+                    );
+                    homeController.update(["post-index"]);
+                  }
                 },
                 scrollDirection: Axis.horizontal,
                 itemCount: widget.model.proofs!.length,
@@ -249,6 +253,33 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
               ),
             ],
           ),
+        ),
+        kheight12,
+        GetBuilder<HomeController>(
+          id: "post-index",
+          builder: (controller) {
+            return widget.model.proofs!.length > 1
+                ? Container(
+                    color: kwhite,
+                    child: Center(
+                      child: AnimatedSmoothIndicator(
+                        activeIndex: homeController.checkPostIndex(
+                            widget.model.id!, widget.is_from),
+                        count: widget.model.proofs!.length,
+                        effect: ScrollingDotsEffect(
+                          maxVisibleDots: 5,
+                          activeDotColor: Color(0xff666664),
+                          dotColor: Color(0xffD9D9D9),
+                          dotHeight: 5,
+                          dotWidth: 5,
+                          spacing: 5,
+                        ),
+                        onDotClicked: (index) {},
+                      ),
+                    ),
+                  )
+                : SizedBox();
+          },
         ),
       ],
     );

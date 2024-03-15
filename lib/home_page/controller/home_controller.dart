@@ -10,6 +10,7 @@ import '../../utils/api_services.dart';
 import '../models/comments_model.dart';
 import '../models/feed_model.dart';
 import '../models/leaderboard_model.dart';
+import '../models/like_comment_image_model.dart';
 import '../models/report_user_model.dart';
 
 class HomeController extends GetxController {
@@ -31,6 +32,12 @@ class HomeController extends GetxController {
 
   final userController = Get.find<UserController>();
 
+  // for like , comment, and multiple images
+
+  var postCount = <ImgIndex>[].obs;
+
+  var postCount1 = <ImgIndex>[].obs;
+
   Future getExpertFeed() async {
     try {
       final payload = {
@@ -51,7 +58,6 @@ class HomeController extends GetxController {
             (x) => FeedDataModel.fromJson(x),
           ),
         );
-
         update(["expert"]);
         return true;
       }
@@ -80,8 +86,8 @@ class HomeController extends GetxController {
             (x) => FeedDataModel.fromJson(x),
           ),
         );
-
         update(["club"]);
+
         return true;
       }
     } catch (e, stackTrace) {
@@ -112,6 +118,7 @@ class HomeController extends GetxController {
       if (response != null) {
         log(response.toString());
         getExpertFeed();
+        update(["like"]);
         return true;
       }
     } catch (e, stackTrace) {
@@ -346,5 +353,16 @@ class HomeController extends GetxController {
     } catch (e, stackTrace) {
       log("error in deleting post $e\n", stackTrace: stackTrace);
     }
+  }
+
+  // for like , comment, and multiple images
+
+  int checkPostIndex(int postId, String is_from) {
+    for (var element in is_from == "expert" ? postCount : postCount1) {
+      if (element.postId == postId) {
+        return element.index;
+      }
+    }
+    return 0;
   }
 }

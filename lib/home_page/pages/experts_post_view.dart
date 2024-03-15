@@ -33,6 +33,7 @@ class _ExpertPostPageState extends State<ExpertPostPage> {
               )
             : AnimationLimiter(
                 child: ListView.separated(
+                  padding: EdgeInsets.only(bottom: 70),
                   itemBuilder: (context, index) {
                     final model = controller.expertFeedData[index];
                     return AnimationConfiguration.staggeredList(
