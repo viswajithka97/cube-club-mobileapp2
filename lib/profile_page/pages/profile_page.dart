@@ -1,3 +1,4 @@
+import 'package:Dopamine.fit/profile_page/pages/settings_page.dart';
 import 'package:Dopamine.fit/warranty_flow/pages/my_products_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
@@ -209,29 +210,31 @@ class _OptionsMenu extends StatelessWidget {
       )),
       icon: const Icon(Icons.more_vert, color: kblack),
       onSelected: (item) {
-        if (item == 1) {
+        if (item == 0) {
+          Get.to(() => SettingsPage(), transition: Transition.cupertino);
+        } else if (item == 1) {
           userController.logOutFun();
         }
       },
       itemBuilder: (context) => [
-        // PopupMenuItem<int>(
-        //   value: 0,
-        //   child: Row(
-        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        //     children: [
-        //       Text(
-        //         'Report',
-        //         style: TextStyle(
-        //           color: Color(0xFFFF4040),
-        //           fontSize: 16,
-        //           fontWeight: FontWeight.w500,
-        //           letterSpacing: -0.32,
-        //         ),
-        //       ),
-        //       kwidth5,
-        //     ],
-        //   ),
-        // ),
+        PopupMenuItem<int>(
+          value: 0,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Settings',
+                style: TextStyle(
+                  color: kblack,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: -0.32,
+                ),
+              ),
+              kwidth5,
+            ],
+          ),
+        ),
         PopupMenuItem<int>(
           value: 1,
           child: Text(

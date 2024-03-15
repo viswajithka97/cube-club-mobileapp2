@@ -19,10 +19,10 @@ class ApiServices {
     validateStatus: (status) => true,
   ));
 
-  Future apiPostMethod({
-    required String apiUrl,
-    required Map<String, dynamic> params,
-  }) async {
+  Future apiPostMethod(
+      {required String apiUrl,
+      required Map<String, dynamic> params,
+      bool isHeadersDisabled = false}) async {
     log("api url + $BASE_URL$apiUrl");
     GetStorage storage = GetStorage();
     String jwt = storage.read('jwt') ?? "";
@@ -30,12 +30,16 @@ class ApiServices {
       'Authorization': 'Bearer $jwt',
       'Content-Type': 'application/json',
     };
+    Map<String, String> disabledHeaders = {
+      'Content-Type': 'application/json',
+    };
     log(headers.toString());
     try {
       final response = await client.post(
         apiUrl,
         data: json.encode(params),
-        options: Options(headers: headers),
+        options:
+            Options(headers: isHeadersDisabled ? disabledHeaders : headers),
       );
       log("Status Code: ${response.statusCode}");
       if (response.statusCode == 200) {

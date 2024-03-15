@@ -2,8 +2,10 @@
 
 import 'dart:io';
 
+import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../utils/env_config.dart';
 
@@ -14,11 +16,15 @@ const Color scaffoldColor1 = Color(0xffF7F5F2);
 
 const Color primaryBGG = Color(0xffE5E5E5);
 const Color primaryTextColor = Color(0xff1A1F26);
+const Color primaryBGGreyNew = Color(0xffF8F8F8);
+
 const Color borderColor = Color(0xffF7F5F2);
 Color primaryTextGrey = const Color(0xff0B0B0B).withOpacity(0.5);
 
 const Color primaryColor = Color(0xFFFFDF00);
 const Color primaryBlue = Color(0xff2988F6);
+const Color primaryLightCharcoalColor = Color(0xff9AA0A9);
+
 const Color transparent = Colors.transparent;
 
 const Color kblack = Colors.black;
@@ -87,6 +93,9 @@ SystemUiOverlayStyle appbarOverLay = Platform.isIOS
         statusBarBrightness: Brightness.dark,
       );
 
+const style14Blackw400 =
+    TextStyle(fontSize: 14, color: primaryBGBlack, fontWeight: FontWeight.w400);
+
 // Height Constants
 const kheight2 = SizedBox(height: 2);
 const kheight3 = SizedBox(height: 3);
@@ -143,3 +152,18 @@ BorderRadius kradius37 = BorderRadius.circular(37.0);
 Radius singleRadius4 = const Radius.circular(4);
 Radius singleRadius6 = const Radius.circular(6);
 Radius singleRadius10 = const Radius.circular(10);
+
+// Arrow Back Icon
+
+arrowBackNew({required VoidCallback ontap, Color color = primaryBGBlack}) {
+  return GestureDetector(
+    onTap: ontap,
+    child: Padding(
+      padding: const EdgeInsets.all(15.0),
+      child: SvgPicture.asset(
+        AssetImages.arrow_left,
+        color: color,
+      ),
+    ),
+  );
+}

@@ -8,6 +8,10 @@ class AssetImages {
   static const String editIcon = "assets/icons/edit_icon.svg";
   static const String ic_warning = "assets/icons/ic_warning.svg";
   static const String messageForwardIcon = "assets/icons/forward_icon.svg";
+  static const String accountdelete = "assets/icons/accountdelete.svg";
+  static const String arrow_left = "assets/icons/arrow-left_new.svg";
+  static const String delete_account_icon =
+      "assets/icons/delete_account_icon.svg";
   static const String profilePlaceHolder =
       "assets/images/profile_pic_placeholder.png";
 
