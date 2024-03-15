@@ -185,7 +185,7 @@ class _CameraVideoPageState extends State<CameraVideoPage>
           log("crop_image${croppedFile!.path}");
           final Directory extDir = await getTemporaryDirectory();
           final testDir = await Directory(
-            '${extDir.path}/dopamine/camera',
+            '${extDir.path}/cubeclub/camera',
           ).create(recursive: true);
 
           final String newPath =
@@ -202,7 +202,7 @@ class _CameraVideoPageState extends State<CameraVideoPage>
 
           activityController.proofsClicked
               .add(ProofClicked(path: file.path, type: "image"));
-          activityController.update(["proofs"]);
+          activityController.update(["proof"]);
           await activityController.uploadProof(
             path: file.path,
             postId: activityController.post_id.value,
@@ -211,7 +211,7 @@ class _CameraVideoPageState extends State<CameraVideoPage>
             type: "image",
           );
           print("Isssss${widget.isFromActivityDose}");
-          activityController.update(["proofs"]);
+          activityController.update(["proof"]);
         }
       }
     });
@@ -344,7 +344,7 @@ class _CameraVideoPageState extends State<CameraVideoPage>
             await activityController.compressVideo(path: file.path);
         activityController.proofsClicked
             .add(ProofClicked(path: compressedPath, type: "video"));
-        activityController.update(["proofs"]);
+        activityController.update(["proof"]);
         await activityController.uploadProof(
           path: compressedPath,
           postId: activityController.post_id.value,

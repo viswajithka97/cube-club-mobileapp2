@@ -518,7 +518,7 @@ class ActivityController extends GetxController {
 
       proofsClicked.add(ProofClicked(path: compressedPath, type: "video"));
 
-      update(["proofs"]);
+      update(["proof"]);
       await uploadProof(
         path: compressedPath,
         postId: post_id.value,
@@ -570,7 +570,7 @@ class ActivityController extends GetxController {
         newPath,
       );
       proofsClicked.add(ProofClicked(path: file.path, type: "image"));
-      update(["proofs"]);
+      update(["proof"]);
       await uploadProof(
         path: file.path,
         postId: post_id.value,
