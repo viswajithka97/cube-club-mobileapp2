@@ -62,10 +62,6 @@
 	<string>This app requires contacts access to function properly.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>App wants to use your local network</string>
-	<key>NSLocationUsageDescription</key>
-	<string>Your location is needed for comprehensive tracking and recommendations on older devices.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Access your location when using the app to track your workouts and suggest nearby fitness activities.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>App wants to use your microphone</string>
 	<key>NSPhotoLibraryUsageDescription</key>
