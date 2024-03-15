@@ -83,7 +83,6 @@ class _VideoPreviewWidgetState extends State<VideoPreviewWidget> {
               alignment: Alignment.center,
               child: GestureDetector(
                 onTap: () {
-                  log("sfasd");
                   Get.to(
                     () => VideoFullScreen(
                       path: widget.videoUrl,

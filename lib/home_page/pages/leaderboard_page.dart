@@ -36,13 +36,13 @@ class _LeaderBoardPageState extends State<LeaderBoardPage> {
       body: GetBuilder<HomeController>(
           id: "leaderboard",
           builder: (controller) {
-            return SingleChildScrollView(
-              padding: EdgeInsets.all(16),
-              child: controller.leaderBoardData.isEmpty
-                  ? Center(
-                      child: CircularProgressIndicator.adaptive(),
-                    )
-                  : Column(
+            return controller.leaderBoardData.isEmpty
+                ? Center(
+                    child: CircularProgressIndicator.adaptive(),
+                  )
+                : SingleChildScrollView(
+                    padding: EdgeInsets.all(16),
+                    child: Column(
                       children: [
                         _TopParticipantsWidget(),
                         kheight12,
@@ -84,7 +84,7 @@ class _LeaderBoardPageState extends State<LeaderBoardPage> {
                         )
                       ],
                     ),
-            );
+                  );
           }),
     );
   }

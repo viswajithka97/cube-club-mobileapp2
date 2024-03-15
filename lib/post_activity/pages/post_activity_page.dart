@@ -12,6 +12,7 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../core/constants.dart';
 import '../../utils/common_widgets.dart';
@@ -216,7 +217,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
               children: [
                 kheight12,
                 GetBuilder<ActivityController>(
-                  id: "proofs",
+                  id: "proof",
                   builder: (controller) {
                     return Container(
                       padding: const EdgeInsets.only(
@@ -242,9 +243,8 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                         itemCount: activityController
                                             .uploadedProofs.length,
                                         onPageChanged: (value) {
-                                          // workoutController.proofIndex.value =
-                                          //     value;
-                                          // workoutController.update();
+                                          controller.proofIndex.value = value;
+                                          controller.update(["proof"]);
                                         },
                                         scrollDirection: Axis.horizontal,
                                         itemBuilder: (context, index) {
@@ -383,34 +383,39 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                         ),
                                       ),
                                     ),
-                                    // GetBuilder<UserController>(builder: (co) {
-                                    //   return
-                                    //   workoutController.overallProofModelList.length > 1
-                                    //       ? Container(
-                                    //           color: kwhite,
-                                    //           child: Center(
-                                    //             child: AnimatedSmoothIndicator(
-                                    //               activeIndex: workoutController.proofIndex.value,
-                                    //               count: workoutController
-                                    //                   .overallProofModelList.length,
-                                    //               effect: ScrollingDotsEffect(
-                                    //                 maxVisibleDots: 5,
-                                    //                 activeDotColor: kblack.withOpacity(0.7),
-                                    //                 dotColor: kblack.withOpacity(0.2),
-                                    //                 dotHeight: 5,
-                                    //                 dotWidth: 5,
-                                    //                 spacing: 5,
-                                    //               ),
-                                    //               onDotClicked: (index) {},
-                                    //             ),
-                                    //           ),
-                                    //         )
-                                    //       : const SizedBox();
-                                    // }),
                                     kheight12,
                                   ],
                                 ),
                           kheight12,
+                          GetBuilder<ActivityController>(
+                            id: "proof",
+                            builder: (co) {
+                              return activityController.uploadedProofs.length >
+                                      1
+                                  ? Container(
+                                      height: 20,
+                                      color: transparent,
+                                      child: Center(
+                                        child: AnimatedSmoothIndicator(
+                                          activeIndex: activityController
+                                              .proofIndex.value,
+                                          count: activityController
+                                              .uploadedProofs.length,
+                                          effect: ScrollingDotsEffect(
+                                            maxVisibleDots: 5,
+                                            activeDotColor: kblack,
+                                            dotColor: Color(0xffD9D9D9),
+                                            dotHeight: 5,
+                                            dotWidth: 5,
+                                            spacing: 5,
+                                          ),
+                                          onDotClicked: (index) {},
+                                        ),
+                                      ),
+                                    )
+                                  : const SizedBox();
+                            },
+                          ),
                           Obx(() => GestureDetector(
                                 onTap: () {
                                   // selectCategorySheet(is_selected: true);

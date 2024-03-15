@@ -491,7 +491,7 @@ class ActivityController extends GetxController {
         print(img.toString());
         // log("" + uploadedProofImageList.toString());
 
-        uploadedProofs.add(UploadedProofModel(url: img, proofType: extension));
+        uploadedProofs.add(UploadedProofModel(url: img, proofType: type));
 
         proofIndex + 1;
         update(["proof"]);

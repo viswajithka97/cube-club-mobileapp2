@@ -910,16 +910,6 @@ class _CameraVideoPageState extends State<CameraVideoPage>
                     ),
                   ),
           ),
-
-          Align(
-            alignment: Alignment.topLeft,
-            child: IconButton(
-              onPressed: () {},
-              icon: const Icon(
-                Icons.arrow_back_ios_outlined,
-              ),
-            ),
-          )
         ],
       ),
     );
@@ -1034,10 +1024,11 @@ class PreviewWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kblack,
+      backgroundColor: transparent,
       // extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: transparent,
+        iconTheme: IconThemeData(color: kwhite),
       ),
       body: controller.proofsClicked[index].type == "video"
           ? MiniVideoPlayer(
@@ -1072,70 +1063,70 @@ class PhotoVideoWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Bounceable(
-              onTap: () {
-                controller.update(["proofs"]);
-                controller.isVideoSelected.value = false;
-              },
-              child: Container(
-                height: 26,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(
-                    borderRadius: kradius6,
-                    color: controller.isVideoSelected.value == true
-                        ? null
-                        : kwhite.withOpacity(0.3)),
-                child: const Center(
-                  child: Text(
-                    'Photo',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontFamily: 'Poppins',
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: -0.48,
-                    ),
+    return Obx(
+      () => Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Bounceable(
+            onTap: () {
+              controller.update(["proof"]);
+              controller.isVideoSelected.value = false;
+            },
+            child: Container(
+              height: 26,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              decoration: BoxDecoration(
+                  borderRadius: kradius6,
+                  color: controller.isVideoSelected.value == true
+                      ? null
+                      : kwhite.withOpacity(0.3)),
+              child: const Center(
+                child: Text(
+                  'Photo',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontFamily: 'Poppins',
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.48,
                   ),
                 ),
               ),
             ),
-            kwidth20,
-            Bounceable(
-              onTap: () {
-                controller.update(["proofs"]);
-                controller.isVideoSelected.value = true;
-              },
-              child: Container(
-                height: 26,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(
-                    borderRadius: kradius6,
-                    color: controller.isVideoSelected.value == false
-                        ? null
-                        : kwhite.withOpacity(0.3)),
-                child: const Center(
-                  child: Text(
-                    'Video',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontFamily: 'Poppins',
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: -0.48,
-                    ),
+          ),
+          kwidth20,
+          Bounceable(
+            onTap: () {
+              controller.update(["proof"]);
+              controller.isVideoSelected.value = true;
+            },
+            child: Container(
+              height: 26,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              decoration: BoxDecoration(
+                  borderRadius: kradius6,
+                  color: controller.isVideoSelected.value == false
+                      ? null
+                      : kwhite.withOpacity(0.3)),
+              child: const Center(
+                child: Text(
+                  'Video',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontFamily: 'Poppins',
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.48,
                   ),
                 ),
               ),
-            )
-          ],
-        ));
+            ),
+          )
+        ],
+      ),
+    );
   }
 }
 
@@ -1208,10 +1199,14 @@ class _MiniVideoPlayer extends State<MiniVideoPlayer> {
 
   @override
   Widget build(BuildContext context) {
-    return VideoPlayer(
-      _controller!
-        ..initialize()
-        ..play(),
+    return Scaffold(
+      backgroundColor: kwhite,
+      // appBar: AppBar(),
+      body: VideoPlayer(
+        _controller!
+          ..initialize()
+          ..play(),
+      ),
     );
   }
 }
