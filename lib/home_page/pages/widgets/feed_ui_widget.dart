@@ -183,7 +183,9 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
         widget.model.activityDetails!.isNotEmpty
             ? Bounceable(
                 onTap: () {
+                  // log(widget.model.postType);
                   buttonOntapDelayMethod(ontap: () {
+                    log(widget.model.toJson().toString());
                     workoutActivityBottomSheet(widget.model);
                   });
                 },
