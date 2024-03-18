@@ -306,20 +306,22 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
               ),
             ),
             alignment: Alignment.bottomLeft,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 16, bottom: 16),
-              child: Row(
-                children: [
-                  SvgPicture.asset(
-                    HomePageAssets.dose_time_spent_icon,
-                    color: kwhite,
-                    height: 30,
+            child: model.duration == null
+                ? SizedBox()
+                : Padding(
+                    padding: const EdgeInsets.only(left: 16, bottom: 16),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          HomePageAssets.dose_time_spent_icon,
+                          color: kwhite,
+                          height: 30,
+                        ),
+                        kwidth10,
+                        _timeSpentWidget(model)
+                      ],
+                    ),
                   ),
-                  kwidth10,
-                  _timeSpentWidget(model)
-                ],
-              ),
-            ),
           ),
         ),
         // Container(
