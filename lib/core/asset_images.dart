@@ -77,6 +77,8 @@ class HomePageAssets {
   static const String done_icon = "assets/icons/done_icon.svg";
   static const String like_icon = "assets/icons/like_icon.svg";
   static const String mute_report_icon = "assets/icons/mute_report_icon.svg";
+  static const String dose_time_spent_icon =
+      "assets/icons/dose_time_spent_icon.svg";
   static const String radio_button_active =
       "assets/icons/radio_button_active.svg";
 

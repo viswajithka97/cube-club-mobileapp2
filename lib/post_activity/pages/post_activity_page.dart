@@ -418,7 +418,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                           ),
                           Obx(() => GestureDetector(
                                 onTap: () {
-                                  // selectCategorySheet(is_selected: true);
+                                  selectCategorySheet(is_selected: true);
                                 },
                                 child: Container(
                                   padding: EdgeInsets.symmetric(horizontal: 12),

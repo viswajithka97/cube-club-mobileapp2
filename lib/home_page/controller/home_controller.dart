@@ -43,6 +43,8 @@ class HomeController extends GetxController {
 
   var isCubeFeedLoading = false.obs;
 
+  var dropdownValue = 'Last 7 days'.obs;
+
   Future getExpertFeed() async {
     try {
       isFeedLoading.value = true;
@@ -231,10 +233,11 @@ class HomeController extends GetxController {
     }
   }
 
-  Future getLeaderBoardData() async {
+  Future getLeaderBoardData({int days = 7}) async {
     var payload = {
       "api_name": "getLeaderboardStats",
       "user_id": userController.user.value.userId,
+      "filter": days,
     };
     log(payload.toString());
     try {
@@ -388,5 +391,46 @@ class HomeController extends GetxController {
       }
     }
     return 0;
+  }
+
+  String convertMinutesToHours(String time) {
+    if (time.isEmpty) {
+      return "";
+    } else {
+      if (time.contains(":")) {
+        List<String> parts = time.split(":");
+
+        // Convert to integers
+        int hours = int.parse(parts[0]);
+        int minutes = int.parse(parts[1]);
+
+        // Ensure that all components are non-negative
+        if (hours < 0 || minutes < 0) {
+          return "N/A";
+        }
+
+        // Display the time
+        if (hours > 0 && minutes >= 0) {
+          return "${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')} hrs";
+        } else if (hours == 0) {
+          return "${minutes.toString().padLeft(2, '0')} Mins";
+        } else {
+          return "N/A";
+        }
+      } else {
+        final minutes = int.parse(time);
+        if (minutes < 0) {
+          return "Invalid input";
+        } else if (minutes < 60) {
+          return '${minutes.toString().padLeft(2, '0')} Mins';
+        } else {
+          int hours = minutes ~/ 60;
+          int remainingMinutes = minutes % 60;
+          String formattedHours = hours.toString().padLeft(2, '0');
+          String formattedMinutes = remainingMinutes.toString().padLeft(2, '0');
+          return '$formattedHours:$formattedMinutes hrs';
+        }
+      }
+    }
   }
 }

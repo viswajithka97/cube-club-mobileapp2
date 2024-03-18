@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/core/constants.dart';
@@ -281,8 +283,17 @@ class _UserDetailsWidget extends StatelessWidget {
   }
 }
 
-class _TopParticipantsWidget extends StatelessWidget {
-  const _TopParticipantsWidget();
+class _TopParticipantsWidget extends StatefulWidget {
+  _TopParticipantsWidget();
+
+  @override
+  State<_TopParticipantsWidget> createState() => _TopParticipantsWidgetState();
+}
+
+class _TopParticipantsWidgetState extends State<_TopParticipantsWidget> {
+  String dropdownValue = 'Last 7 days';
+
+  final homeController = Get.find<HomeController>();
 
   @override
   Widget build(BuildContext context) {
@@ -304,25 +315,55 @@ class _TopParticipantsWidget extends StatelessWidget {
               fontFamily: poppinsFont,
             ),
           ),
-          Row(
-            children: [
-              Text(
-                "June",
-                style: TextStyle(
-                  color: primaryBlue,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 14,
-                  letterSpacing: -0.2,
-                  fontFamily: poppinsFont,
+          DropdownButton<String>(
+            value: dropdownValue,
+            underline: SizedBox(),
+            onChanged: (String? newValue) {
+              setState(() {
+                dropdownValue = newValue!;
+                homeController.getLeaderBoardData(
+                    days: dropdownValue == "Last 7 days" ? 7 : 30);
+                log(dropdownValue);
+              });
+            },
+            items: <String>[
+              'Last 7 days',
+              'Last 30 days',
+            ].map<DropdownMenuItem<String>>((String value) {
+              return DropdownMenuItem<String>(
+                value: value,
+                child: Text(
+                  value,
+                  style: TextStyle(
+                    color: primaryBlue,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                    letterSpacing: -0.2,
+                    fontFamily: poppinsFont,
+                  ),
                 ),
-              ),
-              kwidth2,
-              Icon(
-                Icons.keyboard_arrow_down_outlined,
-                color: primaryBlue,
-              )
-            ],
+              );
+            }).toList(),
           )
+          // Row(
+          //   children: [
+          //     Text(
+          //       "Last 7 days",
+          //       style: TextStyle(
+          // color: primaryBlue,
+          // fontWeight: FontWeight.w600,
+          // fontSize: 14,
+          // letterSpacing: -0.2,
+          // fontFamily: poppinsFont,
+          //       ),
+          //     ),
+          //     kwidth2,
+          //     Icon(
+          //       Icons.keyboard_arrow_down_outlined,
+          //       color: primaryBlue,
+          //     )
+          //   ],
+          // )
         ],
       ),
     );
