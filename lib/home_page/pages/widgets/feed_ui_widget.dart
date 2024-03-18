@@ -263,7 +263,7 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
                     color: kwhite,
                     child: Center(
                       child: AnimatedSmoothIndicator(
-                        activeIndex: homeController.checkPostIndex(
+                        activeIndex: controller.checkPostIndex(
                             widget.model.id!, widget.is_from),
                         count: widget.model.proofs!.length,
                         effect: ScrollingDotsEffect(

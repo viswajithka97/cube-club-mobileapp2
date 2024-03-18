@@ -59,6 +59,13 @@ class HomeController extends GetxController {
             (x) => FeedDataModel.fromJson(x),
           ),
         );
+
+        postCount.clear();
+        for (var element in expertFeedData) {
+          if (element.proofs!.length > 1) {
+            postCount.add(ImgIndex(postId: element.id!, index: 0));
+          }
+        }
         update(["expert"]);
         return true;
       }
@@ -87,8 +94,13 @@ class HomeController extends GetxController {
             (x) => FeedDataModel.fromJson(x),
           ),
         );
+        postCount1.clear();
+        for (var element in clubFeedData) {
+          if (element.proofs!.length > 1) {
+            postCount1.add(ImgIndex(postId: element.id!, index: 0));
+          }
+        }
         update(["club"]);
-
         return true;
       }
     } catch (e, stackTrace) {
