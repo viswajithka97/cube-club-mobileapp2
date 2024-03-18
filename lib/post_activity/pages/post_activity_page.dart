@@ -499,7 +499,12 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                       ),
                                       Bounceable(
                                         onTap: () {
-                                          selectActivityWidget([], []);
+                                          activityController
+                                                  .searchActivityListModel =
+                                              activityController
+                                                  .activityListModel;
+                                          activityController.update();
+                                          selectActivityWidget();
                                         },
                                         child: Container(
                                           width: 20,

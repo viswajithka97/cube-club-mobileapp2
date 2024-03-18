@@ -111,7 +111,7 @@ void earnedCoinsPopup({
                   title: "Done",
                   onTap: () async {
                     Get.back();
-                    Get.off(
+                    Get.offAll(
                       () => RootPage(),
                       transition: Transition.cupertino,
                     );

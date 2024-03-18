@@ -9,9 +9,7 @@ import '../../../core/constants.dart';
 import '../../../utils/common_widgets.dart';
 import 'select_tracking_type_widget.dart';
 
-Future<dynamic> selectActivityWidget(
-  List<TextEditingController> mealTextControllers,
-  List<TextEditingController> portionTextControllers, {
+Future<dynamic> selectActivityWidget({
   bool isFromActivityDose = false,
   bool isFromLogPage = false,
 }) {
@@ -103,174 +101,167 @@ Future<dynamic> selectActivityWidget(
               itemCount: activityController.subCatModel.length,
               itemBuilder: (context, index) {
                 final model = activityController.subCatModel[index];
-                return GetBuilder<ActivityController>(
-                    id: "activities",
-                    builder: (controller) {
-                      return Bounceable(
-                        onTap: () {
-                          print("object" + model.subCatId.toString());
-                          if (activityController.filteredSubCatIdList
-                              .contains(model.subCatId)) {
-                            print("true");
-                            activityController.filteredSubCatIdList
-                                .remove(model.subCatId);
-                            activityController.getActivityList(
-                                // category_id:
-                                //     activityController.selectedCategoryId.value,
-                                );
-                            activityController.update();
-                          } else {
-                            print("false");
-                            activityController.filteredSubCatIdList
-                                .add(model.subCatId);
-                            activityController.filterActivityList(
-                              category_id:
-                                  activityController.selectedCategoryId.value,
-                            );
-                            activityController.update();
-                          }
-                        },
-                        child: Container(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: activityController.filteredSubCatIdList
-                                    .contains(model.subCatId)
-                                ? primaryColor
-                                : Color(0xffCACACA),
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                          child: Text(
-                            model.subCatName,
-                            style: TextStyle(
-                              color: activityController.filteredSubCatIdList
-                                      .contains(model.subCatId)
-                                  ? kwhite
-                                  : primaryBGBlack,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
+                return GetBuilder<ActivityController>(builder: (controller) {
+                  return Bounceable(
+                    onTap: () {
+                      print("object" + model.subCatId.toString());
+                      if (activityController.filteredSubCatIdList
+                          .contains(model.subCatId)) {
+                        print("true");
+                        activityController.filteredSubCatIdList
+                            .remove(model.subCatId);
+                        activityController.getActivityList(
+                          category_id:
+                              activityController.selectedCategoryId.value,
+                        );
+                        activityController.update();
+                      } else {
+                        print("false");
+                        activityController.filteredSubCatIdList
+                            .add(model.subCatId);
+                        activityController.filterActivityList(
+                          category_id:
+                              activityController.selectedCategoryId.value,
+                        );
+                        activityController.update();
+                      }
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: activityController.filteredSubCatIdList
+                                .contains(model.subCatId)
+                            ? primaryColor
+                            : Color(0xffCACACA),
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: Text(
+                        model.subCatName,
+                        style: TextStyle(
+                          color: activityController.filteredSubCatIdList
+                                  .contains(model.subCatId)
+                              ? kwhite
+                              : primaryBGBlack,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
                         ),
-                      );
-                    });
+                      ),
+                    ),
+                  );
+                });
               },
             ),
           ),
           kheight20,
           Expanded(
             flex: 6,
-            child: GetBuilder<ActivityController>(
-                id: "activities",
-                builder: (controller) {
-                  return ListView.builder(
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    itemCount:
-                        activityController.searchActivityListModel.length,
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      final model =
-                          activityController.searchActivityListModel[index];
-                      return Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 12,
-                            ),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                SizedBox(
-                                  width: 200,
-                                  child: Text(
-                                    model.activityName,
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      color: kblack,
-                                      fontWeight: FontWeight.w400,
-                                      letterSpacing: -0.36,
-                                    ),
-                                  ),
+            child: GetBuilder<ActivityController>(builder: (controller) {
+              return ListView.builder(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                itemCount: activityController.searchActivityListModel.length,
+                shrinkWrap: true,
+                itemBuilder: (context, index) {
+                  final model =
+                      activityController.searchActivityListModel[index];
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 12,
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            SizedBox(
+                              width: 200,
+                              child: Text(
+                                model.activityName,
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  color: kblack,
+                                  fontWeight: FontWeight.w400,
+                                  letterSpacing: -0.36,
                                 ),
-                                GestureDetector(
-                                  onTap: () async {
-                                    activityController.repsCount = 10.obs;
-                                    activityController.setsCount = 3.obs;
-                                    activityController.trackingType.value = "";
-                                    // if (activityController
-                                    //         .selectedCategoryId.value ==
-                                    //     "Nutrition") {
-                                    //   activityController.trackingType.value =
-                                    //       "nutrition";
-                                    //   activityController.mealCount.value = 1;
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () async {
+                                activityController.repsCount = 10.obs;
+                                activityController.setsCount = 3.obs;
+                                activityController.trackingType.value = "";
+                                // if (activityController
+                                //         .selectedCategoryId.value ==
+                                //     "Nutrition") {
+                                //   activityController.trackingType.value =
+                                //       "nutrition";
+                                //   activityController.mealCount.value = 1;
 
-                                    //   //Create_workout
-                                    //   // await activityController.startWorkOut(
-                                    //   //     categoryName: activityController
-                                    //   //         .selectedCategory.value);
-                                    //   // print("workout_id" +
-                                    //   //     activityController
-                                    //   //         .individualWorkOutId.value
-                                    //   //         .toString());
-                                    //   getNutritionSheet(
-                                    //     model,
-                                    //     context,
-                                    //     mealTextControllers,
-                                    //     portionTextControllers,
-                                    //   );
-                                    // } else {
-                                    getTrackingTypeSheet(model, context,
-                                        isFromActivityDose: isFromActivityDose);
-                                    // }
-                                  },
-                                  child:
-                                      activityController.checkIsActivityAdded(
-                                                  model.activityId) ==
-                                              true
-                                          ? Container(
-                                              width: 25,
-                                              height: 25,
-                                              alignment: Alignment.center,
-                                              padding: EdgeInsets.all(3),
-                                              decoration: BoxDecoration(
-                                                color: primaryColor,
-                                              ),
-                                              child: Icon(
-                                                Icons.done,
-                                                color: kwhite,
-                                                size: 18,
-                                              ),
-                                            )
-                                          : Container(
-                                              alignment: Alignment.center,
-                                              width: 25,
-                                              height: 25,
-                                              decoration: BoxDecoration(
-                                                border: Border.all(
-                                                  width: 2,
-                                                  color: primaryColor,
-                                                ),
-                                              ),
-                                              child: Icon(
-                                                Icons.add,
-                                                size: 20,
-                                                color: primaryColor,
-                                              ),
-                                            ),
-                                ),
-                              ],
+                                //   //Create_workout
+                                //   // await activityController.startWorkOut(
+                                //   //     categoryName: activityController
+                                //   //         .selectedCategory.value);
+                                //   // print("workout_id" +
+                                //   //     activityController
+                                //   //         .individualWorkOutId.value
+                                //   //         .toString());
+                                //   getNutritionSheet(
+                                //     model,
+                                //     context,
+                                //     mealTextControllers,
+                                //     portionTextControllers,
+                                //   );
+                                // } else {
+                                getTrackingTypeSheet(model, context,
+                                    isFromActivityDose: isFromActivityDose);
+                                // }
+                              },
+                              child: activityController.checkIsActivityAdded(
+                                          model.activityId) ==
+                                      true
+                                  ? Container(
+                                      width: 25,
+                                      height: 25,
+                                      alignment: Alignment.center,
+                                      padding: EdgeInsets.all(3),
+                                      decoration: BoxDecoration(
+                                        color: primaryColor,
+                                      ),
+                                      child: Icon(
+                                        Icons.done,
+                                        color: kwhite,
+                                        size: 18,
+                                      ),
+                                    )
+                                  : Container(
+                                      alignment: Alignment.center,
+                                      width: 25,
+                                      height: 25,
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                          width: 2,
+                                          color: primaryColor,
+                                        ),
+                                      ),
+                                      child: Icon(
+                                        Icons.add,
+                                        size: 20,
+                                        color: primaryColor,
+                                      ),
+                                    ),
                             ),
-                          ),
-                          Divider(),
-                        ],
-                      );
-                    },
+                          ],
+                        ),
+                      ),
+                      Divider(),
+                    ],
                   );
-                }),
+                },
+              );
+            }),
           ),
           Expanded(
             flex: 1,
