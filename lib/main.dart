@@ -65,7 +65,7 @@ class _MyAppState extends State<MyApp> {
 
   Future<bool> getOnboardingData() async {
     final sharePref = await SharedPreferences.getInstance();
-    final val = await sharePref.getBool("is_intro_viewed") ?? true;
+    final val = await sharePref.getBool("is_intro_viewed") ?? false;
 
     log("is_intro_viewed " + val.toString());
 
