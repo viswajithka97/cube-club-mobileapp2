@@ -39,8 +39,13 @@ class HomeController extends GetxController {
 
   var postCount1 = <ImgIndex>[].obs;
 
+  var isFeedLoading = false.obs;
+
+  var isCubeFeedLoading = false.obs;
+
   Future getExpertFeed() async {
     try {
+      isFeedLoading.value = true;
       final payload = {
         "api_name": "getChatFeed",
         "user_id": userController.user.value.userId.toString(),
@@ -66,6 +71,7 @@ class HomeController extends GetxController {
             postCount.add(ImgIndex(postId: element.id!, index: 0));
           }
         }
+        isFeedLoading.value = false;
         update(["expert"]);
         return true;
       }
@@ -76,6 +82,7 @@ class HomeController extends GetxController {
 
   Future getClubFeed() async {
     try {
+      isCubeFeedLoading.value = true;
       final payload = {
         "api_name": "getChatFeed",
         "user_id": userController.user.value.userId.toString(),
@@ -100,6 +107,7 @@ class HomeController extends GetxController {
             postCount1.add(ImgIndex(postId: element.id!, index: 0));
           }
         }
+        isCubeFeedLoading.value = false;
         update(["club"]);
         return true;
       }
