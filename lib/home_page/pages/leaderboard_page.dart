@@ -317,6 +317,10 @@ class _TopParticipantsWidgetState extends State<_TopParticipantsWidget> {
           ),
           DropdownButton<String>(
             value: dropdownValue,
+            icon: Icon(
+              Icons.arrow_drop_down,
+              color: primaryBlue,
+            ),
             underline: SizedBox(),
             onChanged: (String? newValue) {
               setState(() {
