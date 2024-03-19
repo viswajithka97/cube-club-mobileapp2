@@ -94,8 +94,8 @@ class CouponController extends GetxController {
     LoadingHelper.showLoading("", "", "", true);
     try {
       final payload = {
-        "api_name": "redeemCoupon",
-        "user_id": userController.user.value.userId,
+        // "api_name": "redeemCoupon",
+        // "user_id": userController.user.value.userId,
         "user": {
           "email": addedEmail.value == ""
               ? userController.user.value.email
