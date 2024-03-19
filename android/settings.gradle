@@ -1,4 +1,4 @@
-include ':app', ':spotify-app-remote'
+include ':app', ':bluetoothlib_ts_1.0.3'
 
 def localPropertiesFile = new File(rootProject.projectDir, "local.properties")
 def properties = new Properties()

@@ -1,0 +1,2 @@
+configurations.maybeCreate("default")
+artifacts.add("default", file('bluetoothlib_ts_1.0.3.aar'))

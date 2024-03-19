@@ -34,6 +34,10 @@
         android:icon="@mipmap/ic_launcher"
         android:enableOnBackInvokedCallback="true"
         android:usesCleartextTraffic="true">
+         <activity
+            android:name=".BlutoothActivity"
+            android:theme="@style/Theme.Transparent"
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
