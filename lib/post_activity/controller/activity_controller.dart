@@ -98,12 +98,14 @@ class ActivityController extends GetxController {
   Future sharePost({
     required String feedback,
     required BuildContext context,
+    bool isFromDispose = false,
   }) async {
     final payload = {
       "api_name": "sharePost",
       "user_id": userController.user.value.userId,
       "post_id": post_id.value,
       "feedback": feedback,
+      "is_delete": isFromDispose == true ? 1 : 0,
       "duration":
           "${activityTotalHour.value}:${activityTotalMinute.value == 0 ? "00" : activityTotalMinute.value}",
     };
