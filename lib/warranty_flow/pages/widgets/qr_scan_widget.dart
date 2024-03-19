@@ -211,6 +211,7 @@ class MisMatchpopup extends StatelessWidget {
           GestureDetector(
             onTap: () {
               Get.back();
+              Get.back();
             },
             child: Container(
               width: Get.width,
