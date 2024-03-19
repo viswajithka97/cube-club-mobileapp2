@@ -3,6 +3,7 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:Dopamine.fit/core/constants.dart';
 import 'package:Dopamine.fit/warranty_flow/controller/cube_warranty_controller.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -55,6 +56,12 @@ class _QRScanPageState extends State<QRScanPage> {
           Get.back(result: true);
         } else {
           log("not equal");
+          showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return MisMatchpopup();
+            },
+          );
         }
       }
     }
@@ -139,5 +146,105 @@ class _QRScanPageState extends State<QRScanPage> {
   void dispose() {
     controller?.dispose();
     super.dispose();
+  }
+}
+
+class MisMatchpopup extends StatelessWidget {
+  const MisMatchpopup({
+    Key? key,
+  }) : super(key: key);
+
+  dialogContent(BuildContext context) {
+    return Container(
+      width: Get.width,
+      padding: EdgeInsets.only(bottom: 16, top: 33),
+      decoration: BoxDecoration(
+        color: kwhite,
+        shape: BoxShape.rectangle,
+        borderRadius: kradius12,
+        boxShadow: const [
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 10.0,
+            offset: Offset(0.0, 10.0),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min, // To make the card compact
+        children: [
+          Container(
+            // margin: EdgeInsets.only(top: 33),
+            width: 45,
+            height: 45,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: misMatchPopupColor,
+            ),
+            child: Icon(
+              Icons.close,
+              color: kwhite,
+              size: 30,
+            ),
+          ),
+          kheight15,
+          Text(
+            "Mismatch",
+            style: TextStyle(
+              fontSize: 24,
+              color: misMatchPopupColor,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          kheight12,
+          Text(
+            "The scanned QR code does not match the selected product. Please try again.",
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          kheight30,
+          GestureDetector(
+            onTap: () {
+              Get.back();
+            },
+            child: Container(
+              width: Get.width,
+              height: 50,
+              margin: EdgeInsets.symmetric(horizontal: 29),
+              decoration: BoxDecoration(
+                color: kblack,
+                borderRadius: BorderRadius.circular(4),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                "Try Again",
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: primaryColor,
+                  fontSize: 14,
+                ),
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      elevation: 0.0,
+      backgroundColor: Colors.transparent,
+      child: dialogContent(context),
+    );
   }
 }

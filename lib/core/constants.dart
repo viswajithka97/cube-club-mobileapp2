@@ -17,6 +17,7 @@ const Color scaffoldColor1 = Color(0xffF7F5F2);
 const Color primaryBGG = Color(0xffE5E5E5);
 const Color primaryTextColor = Color(0xff1A1F26);
 const Color primaryBGGreyNew = Color(0xffF8F8F8);
+const Color misMatchPopupColor = Color(0xffFF3D3D);
 
 const Color borderColor = Color(0xffF7F5F2);
 Color primaryTextGrey = const Color(0xff0B0B0B).withOpacity(0.5);
