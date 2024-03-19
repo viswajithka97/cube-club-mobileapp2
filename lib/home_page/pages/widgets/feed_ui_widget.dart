@@ -31,10 +31,12 @@ class FeedUIWidget extends StatefulWidget {
     super.key,
     required this.model,
     required this.is_from,
+    required this.index,
   });
 
   final String is_from;
   final FeedDataModel model;
+  final int index;
 
   @override
   State<FeedUIWidget> createState() => _FeedUIWidgetState();
@@ -151,35 +153,77 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            _ImgTextWidget(
-              img: HomePageAssets.like_icon,
-              count: widget.model.likes.toString(),
-              ontap: () {
-                homeController.likePost(
-                  post_id: model.id!,
-                  is_liked: model.isLiked!,
-                  userId: model.userId!,
-                );
-              },
-            ),
-            kwidth12,
-            _ImgTextWidget(
-              ontap: () {
-                homeController.getComments(
-                  post_id: model.id!,
-                );
-                homeController.commentId.value = 0;
-                homeController.commentViewMoreIndex = null;
+        GetBuilder<HomeController>(
+            id: "interactions",
+            builder: (context) {
+              return Row(
+                children: [
+                  _ImgTextWidget(
+                    img: homeController
+                                .isLikedPostModel[widget.index].is_liked ==
+                            1
+                        ? HomePageAssets.like_icon
+                        : HomePageAssets.like_icon_disabled,
+                    count: homeController
+                        .isLikedPostModel[widget.index].is_liked_count
+                        .toString(),
+                    ontap: () {
+                      log("post id" +
+                          homeController.isLikedPostModel[widget.index].postId
+                              .toString());
+                      if (homeController
+                              .isLikedPostModel[widget.index].is_liked ==
+                          1) {
+                        homeController.isLikedPostModel[widget.index].is_liked =
+                            0;
+                        homeController
+                            .isLikedPostModel[widget.index].is_liked_count -= 1;
+                        homeController.update(["interactions"]);
+                        homeController.update();
+                        log("is liked ${homeController.isLikedPostModel[widget.index].is_liked_count}");
+                      } else {
+                        homeController.isLikedPostModel[widget.index].is_liked =
+                            1;
+                        homeController
+                            .isLikedPostModel[widget.index].is_liked_count += 1;
+                        homeController.update(["interactions"]);
+                        homeController.update();
+                        log("not liked ${homeController.isLikedPostModel[widget.index].is_liked}");
+                        log("not liked count ${homeController.isLikedPostModel[widget.index].is_liked_count}");
+                      }
 
-                commentWidget(model, commentTextController);
-              },
-              img: HomePageAssets.comment_icon,
-              count: widget.model.comments.toString(),
-            ),
-          ],
-        ),
+                      homeController.likePost(
+                        post_id: model.id!,
+                        is_liked: homeController
+                            .isLikedPostModel[widget.index].is_liked,
+                        userId: model.userId!,
+                        is_from: widget.is_from,
+                      );
+                    },
+                  ),
+                  kwidth12,
+                  _ImgTextWidget(
+                    ontap: () {
+                      homeController.getComments(
+                        post_id: model.id!,
+                      );
+                      homeController.commentId.value = 0;
+                      homeController.commentViewMoreIndex = null;
+
+                      commentWidget(model, commentTextController);
+                    },
+                    img: homeController
+                                .isLikedPostModel[widget.index].is_commented ==
+                            1
+                        ? HomePageAssets.comment_icon
+                        : HomePageAssets.comment_icon_disabled,
+                    count: homeController
+                        .isLikedPostModel[widget.index].is_commented_count
+                        .toString(),
+                  ),
+                ],
+              );
+            }),
         widget.model.activityDetails!.isNotEmpty
             ? Bounceable(
                 onTap: () {

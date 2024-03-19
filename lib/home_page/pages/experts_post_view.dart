@@ -71,9 +71,9 @@ class _ExpertPostPageState extends State<ExpertPostPage> {
                                       color: kwhite,
                                     ),
                                     child: FeedUIWidget(
-                                      model: model,
-                                      is_from: "expert",
-                                    ),
+                                        model: model,
+                                        is_from: "expert",
+                                        index: index),
                                   ),
                                 ),
                               ),

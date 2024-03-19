@@ -72,7 +72,8 @@ class _ClubPostViewState extends State<ClubPostView> {
                                     ),
                                     child: FeedUIWidget(
                                       model: model,
-                                      is_from: "expert",
+                                      is_from: "club",
+                                      index: index,
                                     ),
                                   ),
                                 ),

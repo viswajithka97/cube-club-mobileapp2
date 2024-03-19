@@ -33,7 +33,6 @@ class ApiServices {
     Map<String, String> disabledHeaders = {
       'Content-Type': 'application/json',
     };
-    log(headers.toString());
     try {
       final response = await client.post(
         apiUrl,

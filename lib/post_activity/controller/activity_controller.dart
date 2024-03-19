@@ -257,7 +257,8 @@ class ActivityController extends GetxController {
         ),
       );
       searchActivityListModel = activityListModel;
-      update(["activities"]);
+      // update(["activities"]);
+      update();
       return true;
     }
   }
@@ -286,7 +287,8 @@ class ActivityController extends GetxController {
         ),
       );
 
-      update(["activities"]);
+      // update(["activities"]);
+      update();
       return true;
     }
   }

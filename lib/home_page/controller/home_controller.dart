@@ -45,9 +45,14 @@ class HomeController extends GetxController {
 
   var dropdownValue = 'Last 7 days'.obs;
 
-  Future getExpertFeed() async {
+  List<PostLikedModel> isLikedPostModel = [];
+
+  Future getExpertFeed({bool isFromLike = false}) async {
     try {
-      isFeedLoading.value = true;
+      if (isFromLike == false) {
+        isFeedLoading.value = true;
+      }
+
       final payload = {
         "api_name": "getChatFeed",
         "user_id": userController.user.value.userId.toString(),
@@ -66,14 +71,24 @@ class HomeController extends GetxController {
             (x) => FeedDataModel.fromJson(x),
           ),
         );
-
+        isLikedPostModel.clear();
         postCount.clear();
         for (var element in expertFeedData) {
+          isLikedPostModel.add(PostLikedModel(
+            postId: element.id!,
+            is_liked: element.isLiked!,
+            is_liked_count: element.likes!,
+            is_commented: element.isCommented!,
+            is_commented_count: element.comments!,
+          ));
           if (element.proofs!.length > 1) {
             postCount.add(ImgIndex(postId: element.id!, index: 0));
           }
         }
-        isFeedLoading.value = false;
+        if (isFromLike == false) {
+          isFeedLoading.value = false;
+        }
+
         update(["expert"]);
         return true;
       }
@@ -82,9 +97,11 @@ class HomeController extends GetxController {
     }
   }
 
-  Future getClubFeed() async {
+  Future getClubFeed({bool isLiked = false}) async {
     try {
-      isCubeFeedLoading.value = true;
+      if (isLiked == false) {
+        isCubeFeedLoading.value = true;
+      }
       final payload = {
         "api_name": "getChatFeed",
         "user_id": userController.user.value.userId.toString(),
@@ -103,8 +120,16 @@ class HomeController extends GetxController {
             (x) => FeedDataModel.fromJson(x),
           ),
         );
+        isLikedPostModel.clear();
         postCount1.clear();
-        for (var element in clubFeedData) {
+        for (var element in expertFeedData) {
+          isLikedPostModel.add(PostLikedModel(
+            postId: element.id!,
+            is_liked: element.isLiked!,
+            is_liked_count: element.likes!,
+            is_commented: element.isCommented!,
+            is_commented_count: element.comments!,
+          ));
           if (element.proofs!.length > 1) {
             postCount1.add(ImgIndex(postId: element.id!, index: 0));
           }
@@ -122,8 +147,10 @@ class HomeController extends GetxController {
     required int post_id,
     required int is_liked,
     required int userId,
+    required String is_from,
   }) async {
     try {
+      log("isliked $is_liked");
       GetStorage getStorage = GetStorage();
 
       final payload = {
@@ -131,8 +158,10 @@ class HomeController extends GetxController {
         "interacted_by": getStorage.read('user_id'),
         "user_id": userId,
         "post_id": post_id,
-        "likes": is_liked == 1 ? 0 : 1,
+        "likes": is_liked,
       };
+
+      log("paylod " + payload.toString());
       final response = await ApiServices().apiPostMethod(
         apiUrl: HomePageApiEndPoints.updatePost,
         params: payload,
@@ -140,8 +169,12 @@ class HomeController extends GetxController {
 
       if (response != null) {
         log(response.toString());
-        getExpertFeed();
-        update(["like"]);
+        if (is_from == "expert") {
+          getExpertFeed(isFromLike: true);
+        } else {
+          getClubFeed(isLiked: true);
+        }
+        // update(["expert"]);
         return true;
       }
     } catch (e, stackTrace) {
