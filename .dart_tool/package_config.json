@@ -134,6 +134,12 @@
       "languageVersion": "2.18"
     },
     {
+      "name": "countup",
+      "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/countup-0.1.4",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "cross_file",
       "rootUri": "file:///Users/viswajithka/.pub-cache/hosted/pub.dev/cross_file-0.3.3+8",
       "packageUri": "lib/",
@@ -1262,7 +1268,7 @@
       "languageVersion": "2.18"
     }
   ],
-  "generated": "2024-03-20T07:01:50.172437Z",
+  "generated": "2024-03-20T07:29:00.494088Z",
   "generator": "pub",
   "generatorVersion": "3.3.1"
 }

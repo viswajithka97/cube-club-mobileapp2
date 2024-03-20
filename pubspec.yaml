@@ -32,6 +32,7 @@ dependencies:
   better_player_plus: ^1.0.5
   cached_network_image: ^3.3.1
   camera: ^0.10.5+9
+  countup: ^0.1.4
   cupertino_icons: ^1.0.6
   dio: ^5.4.1
   dotted_border: ^2.1.0
