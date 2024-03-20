@@ -299,9 +299,23 @@ class HomeController extends GetxController {
 
       if (response != null) {
         log(response.toString());
+
+        final index =
+            isLikedPostModel.indexWhere((element) => element.postId == post_id);
+
+        if (index != -1) {
+          isLikedPostModel[index].is_commented = 1;
+
+          isLikedPostModel[index].is_commented_count += 1;
+
+          update(["interactions"]);
+
+          update();
+        }
+
         getComments(post_id: post_id);
-        getExpertFeed();
-        getClubFeed();
+        // getExpertFeed();
+        // getClubFeed();
         return true;
       }
     } catch (e, stackTrace) {

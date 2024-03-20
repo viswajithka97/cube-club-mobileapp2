@@ -221,7 +221,7 @@ class WorkoutsListPage extends StatelessWidget {
         child: PrimaryButton(
           title: "Post Activity",
           onTap: () {
-            Get.to(
+            Get.off(
               () => const PostActivityPage(is_ai: true),
               transition: Transition.cupertino,
             );

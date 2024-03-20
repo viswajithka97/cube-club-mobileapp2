@@ -52,7 +52,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
   void dispose() {
     super.dispose();
     if (isPostDispose == false) {
-      activityController.sharePost(
+      activityController.disposePost(
         feedback: textController.text,
         context: context,
         isFromDispose: true,
@@ -61,8 +61,6 @@ class _PostActivityPageState extends State<PostActivityPage> {
 
     Get.delete<ActivityController>(force: true);
   }
-
-  // int workOutId = 0;
 
   @override
   void initState() {

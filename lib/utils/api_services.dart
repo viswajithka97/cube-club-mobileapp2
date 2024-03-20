@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:Dopamine.fit/utils/common_widgets.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
@@ -41,7 +43,27 @@ class ApiServices {
             Options(headers: isHeadersDisabled ? disabledHeaders : headers),
       );
       log("Status Code: ${response.statusCode}");
-      if (response.statusCode == 200) {
+      log("Status Code: ${response.statusMessage}");
+      log("Status Code: ${response.data}");
+      final data = json.decode(response.data);
+
+      final status_msg = data["msg"].toString();
+
+      if (status_msg == "otp incorrect.") {
+        log("otp incorrect");
+        return showDialog(
+          context: Get.context!,
+          builder: (BuildContext context) {
+            return WarningDialog(
+              description: 'OTP verification failed, please try again',
+              btnTitle: 'okay',
+              onTap: () {
+                Get.back();
+              },
+            );
+          },
+        );
+      } else if (response.statusCode == 200) {
         return response.data.toString();
       } else if (response.statusCode == 404) {
         return _logOutFn();

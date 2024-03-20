@@ -143,27 +143,42 @@ void aiWorkoutPopup(BuildContext context, ActivityController controller) {
               PrimaryButton(
                 title: "Generate  Workout",
                 onTap: () async {
-                  Get.back();
-                  controller
-                      .getAIWorkout(
-                    catId: controller.selectedCategoryId.value,
-                    catName: controller.selectedCategoryName.value,
-                    level: controller.workOutlevel.value,
-                    time: "10",
-                    post_id: controller.post_id.value,
-                  )
-                      .then((value) {
-                    if (controller.selectedActivityModelList.isEmpty) {
-                      Get.to(() => PostActivityPage(
-                            is_ai: true,
-                          ));
-                    } else {
-                      Get.to(
-                        () => WorkoutsListPage(),
-                        transition: Transition.cupertino,
-                      );
-                    }
-                  });
+                  if (controller.selectedCategoryId.value != 0) {
+                    Get.back();
+                    controller
+                        .getAIWorkout(
+                      catId: controller.selectedCategoryId.value,
+                      catName: controller.selectedCategoryName.value,
+                      level: controller.workOutlevel.value,
+                      time: "10",
+                      post_id: controller.post_id.value,
+                    )
+                        .then((value) {
+                      if (controller.selectedActivityModelList.isEmpty) {
+                        Get.to(() => PostActivityPage(
+                              is_ai: true,
+                            ));
+                      } else {
+                        Get.to(
+                          () => WorkoutsListPage(),
+                          transition: Transition.cupertino,
+                        );
+                      }
+                    });
+                  } else {
+                    showDialog(
+                      context: Get.context!,
+                      builder: (BuildContext context) {
+                        return WarningDialog(
+                          description: 'Please select Category',
+                          btnTitle: 'Okay',
+                          onTap: () {
+                            Get.back();
+                          },
+                        );
+                      },
+                    );
+                  }
                 },
               ),
 
@@ -171,7 +186,11 @@ void aiWorkoutPopup(BuildContext context, ActivityController controller) {
                   onPressed: () {
                     Get.back();
                     if (controller.post_id.value != 0) {
-                      controller.disposeId(controller.post_id.value);
+                      controller.disposePost(
+                        feedback: "",
+                        context: context,
+                        isFromDispose: true,
+                      );
                     }
                   },
                   style: const ButtonStyle(
