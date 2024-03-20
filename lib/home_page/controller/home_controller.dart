@@ -122,7 +122,7 @@ class HomeController extends GetxController {
         );
         isLikedPostModel.clear();
         postCount1.clear();
-        for (var element in expertFeedData) {
+        for (var element in clubFeedData) {
           isLikedPostModel.add(PostLikedModel(
             postId: element.id!,
             is_liked: element.isLiked!,
@@ -169,11 +169,11 @@ class HomeController extends GetxController {
 
       if (response != null) {
         log(response.toString());
-        if (is_from == "expert") {
-          getExpertFeed(isFromLike: true);
-        } else {
-          getClubFeed(isLiked: true);
-        }
+        // if (is_from == "expert") {
+        //   getExpertFeed(isFromLike: true);
+        // } else {
+        //   getClubFeed(isLiked: true);
+        // }
         // update(["expert"]);
         return true;
       }
