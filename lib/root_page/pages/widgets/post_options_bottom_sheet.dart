@@ -62,7 +62,7 @@ openPostBottomSheet(BuildContext context, RootPageController controller) {
                       ontap: () {
                         final activityController =
                             Get.put(ActivityController(), permanent: true);
-                        activityController.getCategory();
+                        activityController.getCategory(is_ai: true);
                         Get.back();
                         aiWorkoutPopup(context, activityController);
                       },

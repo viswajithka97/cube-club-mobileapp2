@@ -3,5 +3,5 @@ class WarrantyEndPoinst {
   static const String getMyProducts = "/api/v1/dashboard/userProdInvoice";
   static const String getAllProducts = "/api/v1/dashboard/addProductDetails";
   static const String getProductVideos = "/api/v1/circle/getProductVideos";
-  static const String addProductDetails = "/api/v1/cubeclub/uploadProdInvoice";
+  static const String addProductDetails = "/api/v1/cubeclub/addWarranty";
 }

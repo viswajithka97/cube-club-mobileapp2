@@ -57,8 +57,8 @@ int transform_category_id = 45;
 String BASE_URL = EnvConfig.ENV.toLowerCase() == 'local'
     ? localHostUrl
     : EnvConfig.ENV.toLowerCase() == 'dev'
-        ? "http://cubeclub-stag-api.eba-umag6muz.ap-south-1.elasticbeanstalk.com"
-        : "http://cubeclub-prod-api.eba-umag6muz.ap-south-1.elasticbeanstalk.com";
+        ? "https://stag-api-cube.dopamine.fit/"
+        : "https://api-cube.dopamine.fit/";
 
 // overlay style
 
