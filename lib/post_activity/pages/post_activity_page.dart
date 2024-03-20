@@ -25,10 +25,11 @@ class PostActivityPage extends StatefulWidget {
     this.isWorkout = false,
     this.isFromSyncData = false,
     this.trackingType = "",
+    this.is_ai = false,
   });
 
   final bool isFromSyncData;
-  final bool isWorkout;
+  final bool isWorkout, is_ai;
   final String trackingType;
 
   @override
@@ -57,6 +58,8 @@ class _PostActivityPageState extends State<PostActivityPage> {
         isFromDispose: true,
       );
     }
+
+    Get.delete<ActivityController>(force: true);
   }
 
   // int workOutId = 0;
@@ -65,11 +68,19 @@ class _PostActivityPageState extends State<PostActivityPage> {
   void initState() {
     isPostDispose = false;
     super.initState();
-    activityController.getCategory();
 
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      selectCategorySheet();
-    });
+    if (widget.is_ai == false) {
+      activityController.getCategory();
+
+      SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+        selectCategorySheet();
+      });
+    } else {
+      // ai workout
+      activityController.getPostId(
+          categoryName: activityController.selectedCategoryName.value,
+          categoryId: activityController.selectedCategoryId.value);
+    }
   }
 
   Future<dynamic> _showProofPickupOptions() {

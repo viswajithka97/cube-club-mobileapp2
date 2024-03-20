@@ -6,7 +6,10 @@ import 'package:get/get.dart';
 import '../../../core/constants.dart';
 import '../../controller/activity_controller.dart';
 
-Future<dynamic> selectCategorySheet({bool is_selected = false}) {
+Future<dynamic> selectCategorySheet({
+  bool is_selected = false,
+  bool is_ai = false,
+}) {
   final activityController = Get.find<ActivityController>();
   return Get.bottomSheet(
     isScrollControlled: true,
@@ -108,10 +111,13 @@ Future<dynamic> selectCategorySheet({bool is_selected = false}) {
                                 categoryName: model.catName,
                                 categoryId: model.catId,
                               );
-                              controller.getActivityList(
-                                  category_id: model.catId);
-                              controller.getSubCategoryData(
-                                  category_id: model.catId);
+                              if (is_ai == false) {
+                                controller.getActivityList(
+                                    category_id: model.catId);
+                                controller.getSubCategoryData(
+                                    category_id: model.catId);
+                              }
+
                               controller.selectedCategoryName.value =
                                   model.catName;
                               controller.selectedCategoryId.value = model.catId;

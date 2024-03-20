@@ -8,6 +8,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:rive/rive.dart' as rv;
 
 import '../core/constants.dart';
 
@@ -1197,41 +1198,51 @@ class LoadingHelper {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   padding: const EdgeInsets.all(20),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      title.isNotEmpty
-                          ? Text(title,
-                              style: const TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w600,
-                                color: primaryBGCharcoal,
-                              ))
-                          : const SizedBox(),
-                      // const SizedBox(height: 20),
+                  child: isRive
+                      ? Center(
+                          child: SizedBox(
+                            height: 200,
+                            width: 200,
+                            child: rv.RiveAnimation.asset(
+                              RiveAssets.loading_rive,
+                            ),
+                          ),
+                        )
+                      : Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            title.isNotEmpty
+                                ? Text(title,
+                                    style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w600,
+                                      color: primaryBGCharcoal,
+                                    ))
+                                : const SizedBox(),
+                            // const SizedBox(height: 20),
 
-                      const SizedBox(height: 20),
-                      description.isNotEmpty
-                          ? Text(description,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w400,
-                                color: primaryBGBlack,
-                              ))
-                          : const SizedBox(),
-                      // const SizedBox(height: 20),
-                      isTextEnabled == ""
-                          ? SizedBox()
-                          : Text(
-                              "It will take approximately 12 seconds, please wait...",
-                              style: TextStyle(
-                                  fontSize: 14, color: primaryBGCharcoal),
-                              textAlign: TextAlign.center,
-                            ).paddingSymmetric(horizontal: 16)
-                    ],
-                  ),
+                            const SizedBox(height: 20),
+                            description.isNotEmpty
+                                ? Text(description,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w400,
+                                      color: primaryBGBlack,
+                                    ))
+                                : const SizedBox(),
+                            // const SizedBox(height: 20),
+                            isTextEnabled == ""
+                                ? SizedBox()
+                                : Text(
+                                    "It will take approximately 12 seconds, please wait...",
+                                    style: TextStyle(
+                                        fontSize: 14, color: primaryBGCharcoal),
+                                    textAlign: TextAlign.center,
+                                  ).paddingSymmetric(horizontal: 16)
+                          ],
+                        ),
                 );
               },
               openBuilder: (context, _) {

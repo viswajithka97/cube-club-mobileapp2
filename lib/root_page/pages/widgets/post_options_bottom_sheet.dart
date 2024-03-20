@@ -1,4 +1,5 @@
 import 'package:Dopamine.fit/core/asset_images.dart';
+import 'package:Dopamine.fit/post_activity/controller/activity_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
@@ -8,6 +9,7 @@ import '../../../core/constants.dart';
 import '../../../post_activity/pages/post_activity_page.dart';
 import '../../../utils/button_delay.dart';
 import '../../controller/root_page_controller.dart';
+import 'surpise_with_ai_popup.dart';
 
 openPostBottomSheet(BuildContext context, RootPageController controller) {
   Get.bottomSheet(
@@ -52,18 +54,21 @@ openPostBottomSheet(BuildContext context, RootPageController controller) {
                   },
                 ),
                 kheight30,
-                // _ImageTextWidget(
-                //   icon: ActivityAssets.ai_workout_icon,
-                //   text: "Generate AI workout",
-                //   ontap: () {
-                //     buttonOntapDelayMethod(
-                //       ontap: () {
-                //         Get.back();
-                //         aiWorkoutPopup(context, controller);
-                //       },
-                //     );
-                //   },
-                // ),
+                _ImageTextWidget(
+                  icon: ActivityAssets.ai_workout_icon,
+                  text: "Generate AI workout",
+                  ontap: () {
+                    buttonOntapDelayMethod(
+                      ontap: () {
+                        final activityController =
+                            Get.put(ActivityController(), permanent: true);
+                        activityController.getCategory();
+                        Get.back();
+                        aiWorkoutPopup(context, activityController);
+                      },
+                    );
+                  },
+                ),
               ],
             ),
           )

@@ -15,6 +15,7 @@ import 'package:path_provider/path_provider.dart';
 // import 'package:video_compress/video_compress.dart';
 
 import '../../utils/api_services.dart';
+import '../../utils/common_widgets.dart';
 import '../models/activity_list_model.dart';
 import '../models/category_list_model.dart';
 import '../models/selected_activity_model.dart';
@@ -47,6 +48,10 @@ class ActivityController extends GetxController {
 
 // for tracking sets/reps/time
   var repsCount = 10.obs;
+
+// for ai workout
+
+  var workOutlevel = "Beginner".obs;
 
   List<ActivityListModel> searchActivityListModel = [];
   List<CategoryListModel> searchCategoryList = [];
@@ -582,6 +587,53 @@ class ActivityController extends GetxController {
         extension: ext,
         type: "image",
       );
+    }
+  }
+
+  // ai workout
+
+  Future getAIWorkout({
+    required int catId,
+    required String catName,
+    required String level,
+    required String time,
+    required int post_id,
+  }) async {
+    // activityType.value = "surprise_me_with_ai";
+    LoadingHelper.showLoading("", "", "", true);
+
+    final payload = {
+      "api_name": "getWorkoutSuggestion",
+      "user_id": userController.user.value.userId,
+      "subcategory_id": catId,
+      "category_name": catName,
+      "level": level.toLowerCase(),
+      "time": time
+    };
+
+    log("getWorkoutSuggestion" + payload.toString());
+
+    final response = await ApiServices().apiPostMethod(
+      apiUrl: ActivityApiEndPoints.getAIWorkout,
+      params: payload,
+    );
+
+    if (response != null) {
+      log("getWorkoutSuggestion" + response.toString());
+      final jsonMap = json.decode(response);
+
+      selectedActivityModelList = List<SelectedActivityModel>.from(
+        jsonMap["data"].map(
+          (x) => SelectedActivityModel.fromJson(x),
+        ),
+      );
+      log("Exc_name" + selectedActivityModelList.toString());
+
+      LoadingHelper.hideLoading();
+      update();
+
+      // log("dataaa" + surpriseWithAiModel.first.exercises.to);
+      return true;
     }
   }
 }
