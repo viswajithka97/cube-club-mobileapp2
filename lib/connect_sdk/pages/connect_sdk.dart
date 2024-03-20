@@ -1,10 +1,7 @@
+import 'package:Dopamine.fit/core/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-
-import '../../core/asset_images.dart';
-import '../../core/constants.dart';
 
 class ConnectSDK extends StatefulWidget {
   const ConnectSDK({super.key});
@@ -16,66 +13,44 @@ class ConnectSDK extends StatefulWidget {
 class _ConnectSDKState extends State<ConnectSDK> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-        child: Scaffold(
+    return Scaffold(
+      backgroundColor: primaryColor,
+      // backgroundColor: Color(
+      // 0xffFCFBF8,
+      // ),
       appBar: AppBar(
-        title: Row(
-          children: [
-            SvgPicture.asset(
-              AssetImages.cubeLogoSvg,
-              height: 30,
-              width: 30,
-            ),
-            kwidth4,
-            const Text(
-              "Connected Devices",
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 20,
-                color: kblack,
-                letterSpacing: -0.4,
-                fontFamily: "poppins",
-              ),
-            )
-          ],
-        ),
+        toolbarHeight: 0,
+        backgroundColor: transparent,
+        automaticallyImplyLeading: false,
       ),
-      backgroundColor: Color(
-        0xffF7F5F2,
-      ),
-      body: Container(
-        height: Get.height,
-        width: Get.width,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-              image: AssetImage(SDKAssets.coming_soon), fit: BoxFit.cover),
-        ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Gap(60),
-            Text(
-              "COMING SOON",
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 21,
-                letterSpacing: 5,
-                fontFamily: poppinsFont,
-              ),
+            Stack(
+              children: [
+                Align(
+                  alignment: Alignment.center,
+                  child: Text(
+                    "Smart Devices",
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 24,
+                      color: kblack,
+                      letterSpacing: -0.4,
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Icon(Icons.info_outline).paddingOnly(top: 6),
+                )
+              ],
             ),
-            kheight10,
-            Text(
-              "Exciting features are on the way",
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 14,
-                color: primaryBGCharcoal,
-                fontFamily: poppinsFont,
-              ),
-            )
+            Gap(23),
           ],
         ),
       ),
-    ));
+    );
   }
 }

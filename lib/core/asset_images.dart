@@ -67,7 +67,7 @@ class BottomNavIcons {
 }
 
 class SDKAssets {
-  static const String coming_soon = "assets/images/sdk_coming_soon.png";
+  // static const String coming_soon = "assets/images/sdk_coming_soon.png";
 }
 
 class HomePageAssets {

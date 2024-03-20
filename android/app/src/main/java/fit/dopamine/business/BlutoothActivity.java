@@ -230,7 +230,7 @@ public class BlutoothActivity extends BaseBlueToothActivity implements Broadcast
                 finish();
             }
         }
-    }, 5000); // 5000 milliseconds delay for 5 seconds
+    }, 3000); // 3000 milliseconds delay for 3 seconds
 }
 
 
