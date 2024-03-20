@@ -11,6 +11,7 @@
 	<key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:dopaminedotfit.page.link</string>
+		<string>applinks:cubeclub.page.link</string>
 	</array>
 </dict>
 </plist>

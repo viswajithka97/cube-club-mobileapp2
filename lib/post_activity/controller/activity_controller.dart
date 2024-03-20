@@ -243,7 +243,11 @@ class ActivityController extends GetxController {
   Future getCategory({bool is_ai = false}) async {
     try {
       final payload = is_ai
-          ? {"api_name": "getActivityList", "challenge_cat": 1, "is_ai": 1}
+          ? {
+              "api_name": "getActivityList",
+              "challenge_cat": 1,
+              "is_ai": 1,
+            }
           : {
               "api_name": "getActivityList",
               "challenge_cat": 1,
