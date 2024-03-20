@@ -35,15 +35,10 @@
 @implementation BroadcastScaleViewController
 
 
-
 - (void)buttonTapped:(UIButton *)sender {
-    NSLog(@"application: Button tapped");
-//    [self.delegate passData:(NSString *)@"Sending data hehe haha"];
-//    [self.delegate passData:self.dataToSend];
     NSLog(@"weight: %.1f\n",self.weight);
     AlgorithmModel *alg = [AlgorithmSDK getBodyfatWithWeight:self.weight adc:501 sex:(self.gender) age:self.age height:self.heightCm algNum:1];
-        BfsCalculateItem *item = [BfsCalculateSDK getBodyfatItemWithSex:(BfsUserSex_Male) height:self.heightCm weight:self.weight bfr:alg.bfr rom:alg.rom pp:alg.pp];
-    
+    BfsCalculateItem *item = [BfsCalculateSDK getBodyfatItemWithSex:(BfsUserSex_Male) height:self.heightCm weight:self.weight bfr:alg.bfr rom:alg.rom pp:alg.pp];
     
     NSDictionary *dataDictionary = @{
         @"weight": @(self.weight),
@@ -60,58 +55,42 @@
         @"pp": alg.pp
     };
 
-           NSError *error;
-           // Convert the dictionary to JSON data
-           NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dataDictionary
-                                                              options:NSJSONWritingPrettyPrinted
-                                                                error:&error];
-           
-           if (!jsonData) {
-               NSLog(@"Error creating JSON data: %@", error.localizedDescription);
-               return;
-           }
-           
-           // Convert JSON data to an NSString
-           NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
-    self.dataToSend = jsonString;
-           
-           NSLog(@"JSON String: %@", jsonString);
+    NSError *error;
+    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:dataDictionary options:NSJSONWritingPrettyPrinted error:&error];
     
-        
-//    self.dataToSend  = [NSString stringWithFormat:@"Test Algorithm Result:\n\n bfr:%@  sfr:%@\n standardWeight:%.1f \n weightControl:%.1f",alg.bfr, alg.sfr, item.standardWeight, item.weightControl];
-    AppDelegate *appDelegate = (AppDelegate *)[[UIApplication sharedApplication] delegate];
-            if (appDelegate.dataHandler != nil) {
-                appDelegate.dataHandler(self.dataToSend);
-                NSLog(@"application: data: %@",self.dataToSend);
-                printf("\n application: closing viewController.m\n");
-                [self dismissViewControllerAnimated:YES completion:nil];
-            }
-    [self dismissViewControllerAnimated:YES completion:nil];
-    // Handle button tap event here
+    if (!jsonData) {
+        NSLog(@"Error creating JSON data: %@", error.localizedDescription);
+        return;
+    }
+    
+    NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
+    self.dataToSend = jsonString;
+    
+    NSLog(@"JSON String: %@", jsonString);
+    
+    // Delay the execution
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        AppDelegate *appDelegate = (AppDelegate *)[[UIApplication sharedApplication] delegate];
+        if (appDelegate.dataHandler != nil) {
+            appDelegate.dataHandler(self.dataToSend);
+            NSLog(@"application: data: %@", self.dataToSend);
+            printf("\n application: closing viewController.m\n");
+        }
+    });
 }
 
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    printf("innnnnn broadcasstttt");
-    
-    self.view.backgroundColor = [UIColor whiteColor];
-    
-    self.myButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [self.myButton setTitle:@"Done" forState:UIControlStateNormal];
-//    myButton.frame = CGRectMake(100, 100, 200, 50);
-    [self.myButton addTarget:self action:@selector(buttonTapped:) forControlEvents:UIControlEventTouchUpInside];
-    [self.view addSubview:self.myButton];
-    [self.myButton mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.offset(50);
-        make.height.mas_equalTo(40);
-//        make.left.mas_equalTo(10);
-        make.right.mas_equalTo(-10);
-    }];
-    
+    // Start scanning and set delegate as usual
     [ELBroadcastScaleBleManager shareManager].broadcastScaleBleDelegate = self;
     [[ELBroadcastScaleBleManager shareManager] startScan];
-    [self setupUI];
+}
+- (void)scanBle {
+    // [super viewDidLoad];
+    // Start scanning and set delegate as usual
+    [ELBroadcastScaleBleManager shareManager].broadcastScaleBleDelegate = self;
+    [[ELBroadcastScaleBleManager shareManager] startScan];
 }
 
 
@@ -139,13 +118,16 @@
             
             break;
         }
+           
     }
+    
     
     NSString *testData = [NSString stringWithFormat:@"{\"weight\":%@,\"unit\":%@}",model.weight,AiLinkBleWeightUnitDic[@(model.weightUnit)]];
     self.dataToSend = testData;
     self.weight = [model.weight doubleValue];
     self.unit = AiLinkBleWeightUnitDic[@(model.weightUnit)];
     [self addLog:testData];
+    [self buttonTapped:nil];
 }
 
 -(void)broadcastScaleBleUpdateState:(ELBluetoothState)state{
@@ -161,36 +143,36 @@
     self.textView.text = [NSString stringWithFormat:@"%@\n",log];
 }
 
--(void)setupUI{
+// -(void)setupUI{
     
-    self.statusLbl = [[UILabel alloc] init];
-    self.statusLbl.text = @"Connecting";
-    self.statusLbl.adjustsFontSizeToFitWidth = YES;
-    self.statusLbl.font = [UIFont boldSystemFontOfSize:20];
-    self.statusLbl.textColor = [UIColor redColor];
-    self.statusLbl.textAlignment = NSTextAlignmentCenter;
-    [self.view addSubview:self.statusLbl];
-    [self.statusLbl mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.offset(90);
-        make.height.mas_equalTo(40);
-        make.left.mas_equalTo(10);
-        make.right.mas_equalTo(-10);
-    }];
+//     self.statusLbl = [[UILabel alloc] init];
+//     self.statusLbl.text = @"Connecting";
+//     self.statusLbl.adjustsFontSizeToFitWidth = YES;
+//     self.statusLbl.font = [UIFont boldSystemFontOfSize:20];
+//     self.statusLbl.textColor = [UIColor redColor];
+//     self.statusLbl.textAlignment = NSTextAlignmentCenter;
+//     [self.view addSubview:self.statusLbl];
+//     [self.statusLbl mas_makeConstraints:^(MASConstraintMaker *make) {
+//         make.top.offset(90);
+//         make.height.mas_equalTo(40);
+//         make.left.mas_equalTo(10);
+//         make.right.mas_equalTo(-10);
+//     }];
     
-    self.textView = [[UITextView alloc] init];
-    self.textView.backgroundColor = [UIColor lightGrayColor];
-    self.textView.text = @"Log";
-    self.textView.textColor = [UIColor redColor];
-    [self.view addSubview:self.textView];
-    [self.textView mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(self.statusLbl.mas_bottom).offset(20);
-        make.centerX.offset(0);
-        make.width.equalTo(self.statusLbl);
-        make.bottom.offset(-34);
-    }];
+//     self.textView = [[UITextView alloc] init];
+//     self.textView.backgroundColor = [UIColor lightGrayColor];
+//     self.textView.text = @"Log";
+//     self.textView.textColor = [UIColor redColor];
+//     [self.view addSubview:self.textView];
+//     [self.textView mas_makeConstraints:^(MASConstraintMaker *make) {
+//         make.top.equalTo(self.statusLbl.mas_bottom).offset(20);
+//         make.centerX.offset(0);
+//         make.width.equalTo(self.statusLbl);
+//         make.bottom.offset(-34);
+//     }];
     
     
-}
+// }
 
 -(void)dealloc{
     

@@ -14,6 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface BroadcastScaleViewController : UIViewController
 @property (nonatomic, weak) NSString<DataDelegate>* delegate;
 - (void)receiveDataWithgender:(int)gender age:(int) age heightCm: (int) heightCm;
+- (void)scanBle;
 @end
 
 NS_ASSUME_NONNULL_END

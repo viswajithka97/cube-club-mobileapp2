@@ -22,7 +22,7 @@
     BroadcastScaleViewController *vc = [[BroadcastScaleViewController alloc] init];
     vc.delegate = self;
 //    vc.receiveData()
-    [self presentViewController:vc animated:YES completion:nil];
+    // [self presentViewController:vc animated:YES completion:nil];
 }
 - (IBAction)click:(id)sender {
     printf("in clikcinngngngngnngasd");
@@ -42,7 +42,7 @@
         if (appDelegate.dataHandler != nil) {
             appDelegate.dataHandler(data);
             printf("\nclosing viewController.m\n");
-            [self dismissViewControllerAnimated:YES completion:nil];
+            // [self dismissViewControllerAnimated:YES completion:nil];
         }
 }
 

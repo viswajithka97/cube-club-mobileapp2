@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -73,7 +74,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 data = result.toString();
               }
 
-              print('$result');
+              log('fetchData $result');
               setState(() {});
             });
           } on PlatformException catch (e) {

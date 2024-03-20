@@ -55,14 +55,18 @@ import Foundation
     
     // Present a view controller with appropriate settings
     private func presentViewController(_ vc: UIViewController) {
-        vc.modalPresentationStyle = .popover // Consider adjusting for different devices or presentations
+//        vc.modalPresentationStyle = .popover 
+        // Consider adjusting for different devices or presentations
         
         // Special handling if the view controller is of type BroadcastScaleViewController
         if let viewController = vc as? BroadcastScaleViewController {
-            viewController.receiveDataWithgender(1, age: 18, heightCm: 170)
+           viewController.receiveDataWithgender(1, age: 18, heightCm: 170)
+           viewController.scanBle()
+            
+            
         }
         
         // Present the view controller
-        self.window?.rootViewController?.present(vc, animated: true, completion: nil)
+//        self.window?.rootViewController?.present(vc, animated: true, completion: nil)
     }
 }
