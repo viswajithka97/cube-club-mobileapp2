@@ -3,7 +3,6 @@ import 'dart:developer';
 
 import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/core/api_end_points/home_end_points.dart';
-import 'package:Dopamine.fit/user_activity/controller/user_activity_controller.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
@@ -24,6 +23,8 @@ class HomeController extends GetxController {
   List<FeedDataModel> expertFeedData = [];
   bool isCommentLoading = false;
   List<LeaderBoardModel> leaderBoardData = [];
+  List<FeedDataModel> myFeedData = [];
+
   // reply
   var reply_user_name = "".obs;
 
@@ -140,6 +141,48 @@ class HomeController extends GetxController {
       }
     } catch (e, stackTrace) {
       log("error in get club feed $e \n", stackTrace: stackTrace);
+    }
+  }
+
+  Future getMyActivities() async {
+    try {
+      final payload = {
+        "api_name": "getChatFeed",
+        "user_id": userController.user.value.userId.toString(),
+        "is_selfactivities": 1,
+      };
+      log(payload.toString());
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: HomePageApiEndPoints.getFeedData,
+        params: payload,
+      );
+
+      if (response != null) {
+        final jsonMap = json.decode(response);
+        myFeedData = List<FeedDataModel>.from(
+          jsonMap["data"].map(
+            (x) => FeedDataModel.fromJson(x),
+          ),
+        );
+        isLikedPostModel.clear();
+        postCount1.clear();
+        for (var element in myFeedData) {
+          isLikedPostModel.add(PostLikedModel(
+            postId: element.id!,
+            is_liked: element.isLiked!,
+            is_liked_count: element.likes!,
+            is_commented: element.isCommented!,
+            is_commented_count: element.comments!,
+          ));
+          if (element.proofs!.length > 1) {
+            postCount1.add(ImgIndex(postId: element.id!, index: 0));
+          }
+        }
+        update();
+        return true;
+      }
+    } catch (e, stackTrace) {
+      log("error in get my activity feed $e \n", stackTrace: stackTrace);
     }
   }
 
@@ -380,8 +423,7 @@ class HomeController extends GetxController {
       } else if (is_from == "club") {
         getClubFeed();
       } else {
-        final userActivityController = Get.find<UserActivityController>();
-        userActivityController.getMyActivities();
+        getMyActivities();
       }
       return true;
     }

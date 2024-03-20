@@ -135,6 +135,7 @@ class ActivityController extends GetxController {
             earned_coins: earnedCoins.value,
             total_coins: userTotalCoins.value,
           );
+          userController.getUserDetails();
         }
       }
     } catch (e, stackTrace) {

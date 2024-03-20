@@ -335,9 +335,7 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
     return Stack(
       children: [
         GestureDetector(
-          onTap: () {
-            log(model.duration.toString());
-          },
+          onTap: () {},
           child: Container(
             width: Get.width,
             height: Get.height / 2.2,

@@ -1,4 +1,4 @@
-import 'package:Dopamine.fit/user_activity/controller/user_activity_controller.dart';
+import 'package:Dopamine.fit/home_page/controller/home_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
@@ -14,6 +14,15 @@ class UserActivityPage extends StatefulWidget {
 }
 
 class _UserActivityPageState extends State<UserActivityPage> {
+  final homeController = Get.isRegistered<HomeController>()
+      ? Get.find<HomeController>()
+      : Get.put(HomeController());
+  @override
+  void initState() {
+    super.initState();
+    homeController.getMyActivities();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,8 +37,7 @@ class _UserActivityPageState extends State<UserActivityPage> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 0.0),
-          child: GetBuilder<UserActivityController>(
-            init: UserActivityController(),
+          child: GetBuilder<HomeController>(
             builder: (controller) {
               return controller.myFeedData.isEmpty
                   ? Center(
