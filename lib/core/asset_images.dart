@@ -33,6 +33,7 @@ class VideoAssets {
 
 class RiveAssets {
   static const String typing_rive = "assets/rive/typing_anim.riv";
+  static const String loading_rive = "assets/rive/loading_rive.riv";
 }
 
 class LoginAssets {

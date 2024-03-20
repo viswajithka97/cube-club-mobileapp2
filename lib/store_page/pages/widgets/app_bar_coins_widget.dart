@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
+import 'package:get/get.dart';
 
 import '../../../controllers/user_controller.dart';
 import '../../../core/asset_images.dart';
@@ -41,17 +42,19 @@ class AppBarCoinsWidget extends StatelessWidget {
               width: 24,
             ),
             kwidth10,
-            Text(
-              userController.user.value.totalCoins.toString(),
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                fontStyle: FontStyle.italic,
-                letterSpacing: -0.4,
-                color: kblack,
-                fontFamily: poppinsFont,
-              ),
-            )
+            Obx(() {
+              return Text(
+                userController.user.value.totalCoins.toString(),
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  fontStyle: FontStyle.italic,
+                  letterSpacing: -0.4,
+                  color: kblack,
+                  fontFamily: poppinsFont,
+                ),
+              );
+            })
           ],
         ),
       ),

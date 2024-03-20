@@ -1,4 +1,5 @@
 import 'package:Dopamine.fit/core/asset_images.dart';
+import 'package:Dopamine.fit/post_activity/controller/activity_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -8,7 +9,8 @@ import '../../post_activity/pages/post_activity_page.dart';
 import '../../utils/common_widgets.dart';
 
 class WorkoutsListPage extends StatelessWidget {
-  const WorkoutsListPage({super.key});
+  final activityController = Get.find<ActivityController>();
+  WorkoutsListPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -47,151 +49,165 @@ class WorkoutsListPage extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
                 child: Text(
-                  "Strength Training",
+                  activityController.selectedCategoryName.value,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
               kheight10,
-              ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return Container(
-                    padding: const EdgeInsets.only(
-                        top: 16, left: 16, right: 8, bottom: 16),
-                    decoration: BoxDecoration(
-                      color: kwhite,
-                      borderRadius: kradius8,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
+              GetBuilder<ActivityController>(
+                builder: (context) {
+                  return ListView.separated(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      final model =
+                          activityController.selectedActivityModelList[index];
+                      return Container(
+                        padding: const EdgeInsets.only(
+                            top: 16, left: 16, right: 8, bottom: 16),
+                        decoration: BoxDecoration(
+                          color: kwhite,
+                          borderRadius: kradius8,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            SvgPicture.asset(
-                              ActivityAssets.log_icon,
-                            ),
-                            kwidth16,
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                            Row(
                               children: [
-                                SizedBox(
-                                  width: Get.width / 1.9,
-                                  child: const Text(
-                                    "Bench Press",
-                                    style: TextStyle(
-                                      color: Color(0xFF1A1F26),
-                                      fontSize: 16,
-                                      fontFamily: 'Outfit',
-                                      fontWeight: FontWeight.w500,
-                                      letterSpacing: -0.24,
-                                    ),
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
+                                SvgPicture.asset(
+                                  ActivityAssets.log_icon,
                                 ),
-                                kheight8,
-                                // model.trackingType == "Time"
-                                //     ? Row(
-                                //         children: [
-                                //           const Text(
-                                //             // workoutController.returnTime(
-                                //             //   model.selectedTime.toString(),
-                                //             // ),
-                                //             "",
-                                //             style: TextStyle(
-                                //               color: Color(0x7F1A1F26),
-                                //               fontSize: 14,
-                                //               fontFamily: 'Outfit',
-                                //               fontWeight: FontWeight.w500,
-                                //               letterSpacing: -0.21,
-                                //             ),
-                                //           ),
-                                //           kwidth3,
-                                //           Text(
-                                //             model.timeFormat == "Hr"
-                                //                 ? "Hour"
-                                //                 : 'Minutes',
-                                //             style: const TextStyle(
-                                //               color: Color(0x7F1A1F26),
-                                //               fontSize: 14,
-                                //               fontFamily: 'Outfit',
-                                //               fontWeight: FontWeight.w500,
-                                //               letterSpacing: -0.21,
-                                //             ),
-                                //           ),
-                                //         ],
-                                //       )
-                                //         :
-                                const Row(
+                                kwidth16,
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Row(
-                                      children: [
-                                        Text(
-                                          "10",
-                                          style: TextStyle(
-                                            color: Color(0x7F1A1F26),
-                                            fontSize: 14,
-                                            fontFamily: 'Outfit',
-                                            fontWeight: FontWeight.w500,
-                                            letterSpacing: -0.21,
-                                          ),
+                                    SizedBox(
+                                      width: Get.width / 1.9,
+                                      child: Text(
+                                        model.activityName,
+                                        style: TextStyle(
+                                          color: Color(0xFF1A1F26),
+                                          fontSize: 16,
+                                          fontFamily: 'Outfit',
+                                          fontWeight: FontWeight.w500,
+                                          letterSpacing: -0.24,
                                         ),
-                                        Text(
-                                          ' Sets',
-                                          style: TextStyle(
-                                            color: Color(0x7F1A1F26),
-                                            fontSize: 14,
-                                            fontFamily: 'Outfit',
-                                            fontWeight: FontWeight.w500,
-                                            letterSpacing: -0.21,
-                                          ),
-                                        ),
-                                      ],
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
-                                    kwidth10,
-                                    Row(
-                                      children: [
-                                        Text(
-                                          "10",
-                                          style: TextStyle(
-                                            color: Color(0x7F1A1F26),
-                                            fontSize: 14,
-                                            fontFamily: 'Outfit',
-                                            fontWeight: FontWeight.w500,
-                                            letterSpacing: -0.21,
-                                          ),
-                                        ),
-                                        Text(
-                                          ' Reps',
-                                          style: TextStyle(
-                                            color: Color(0x7F1A1F26),
-                                            fontSize: 14,
-                                            fontFamily: 'Outfit',
-                                            fontWeight: FontWeight.w500,
-                                            letterSpacing: -0.21,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                                    kheight8,
+                                    model.trackingType == "Time"
+                                        ? Row(
+                                            children: [
+                                              const Text(
+                                                // workoutController.returnTime(
+                                                //   model.selectedTime.toString(),
+                                                // ),
+                                                "",
+                                                style: TextStyle(
+                                                  color: Color(0x7F1A1F26),
+                                                  fontSize: 14,
+                                                  fontFamily: 'Outfit',
+                                                  fontWeight: FontWeight.w500,
+                                                  letterSpacing: -0.21,
+                                                ),
+                                              ),
+                                              kwidth3,
+                                              Text(
+                                                model.timeFormat == "Hr"
+                                                    ? "Hour"
+                                                    : 'Minutes',
+                                                style: const TextStyle(
+                                                  color: Color(0x7F1A1F26),
+                                                  fontSize: 14,
+                                                  fontFamily: 'Outfit',
+                                                  fontWeight: FontWeight.w500,
+                                                  letterSpacing: -0.21,
+                                                ),
+                                              ),
+                                            ],
+                                          )
+                                        : Row(
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  Text(
+                                                    model.sets.toString(),
+                                                    style: TextStyle(
+                                                      color: Color(0x7F1A1F26),
+                                                      fontSize: 14,
+                                                      fontFamily: 'Outfit',
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      letterSpacing: -0.21,
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    ' Sets',
+                                                    style: TextStyle(
+                                                      color: Color(0x7F1A1F26),
+                                                      fontSize: 14,
+                                                      fontFamily: 'Outfit',
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      letterSpacing: -0.21,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              kwidth10,
+                                              Row(
+                                                children: [
+                                                  Text(
+                                                    model.reps.toString(),
+                                                    style: TextStyle(
+                                                      color: Color(0x7F1A1F26),
+                                                      fontSize: 14,
+                                                      fontFamily: 'Outfit',
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      letterSpacing: -0.21,
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    ' Reps',
+                                                    style: TextStyle(
+                                                      color: Color(0x7F1A1F26),
+                                                      fontSize: 14,
+                                                      fontFamily: 'Outfit',
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      letterSpacing: -0.21,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          )
                                   ],
                                 )
                               ],
+                            ),
+                            IconButton(
+                              onPressed: () {
+                                activityController.selectedActivityModelList
+                                    .removeAt(index);
+                                activityController.update();
+                              },
+                              icon: Icon(
+                                Icons.close,
+                                color: const Color(0xff1A1F26).withOpacity(0.4),
+                              ),
                             )
                           ],
                         ),
-                        IconButton(
-                          onPressed: () {},
-                          icon: Icon(
-                            Icons.close,
-                            color: const Color(0xff1A1F26).withOpacity(0.4),
-                          ),
-                        )
-                      ],
-                    ),
+                      );
+                    },
+                    separatorBuilder: (context, index) => kheight8,
+                    itemCount:
+                        activityController.selectedActivityModelList.length,
                   );
                 },
-                separatorBuilder: (context, index) => kheight8,
-                itemCount: 10,
               ),
               kheight30,
             ],
@@ -205,8 +221,8 @@ class WorkoutsListPage extends StatelessWidget {
         child: PrimaryButton(
           title: "Post Activity",
           onTap: () {
-            Get.to(
-              () => const PostActivityPage(),
+            Get.off(
+              () => const PostActivityPage(is_ai: true),
               transition: Transition.cupertino,
             );
           },

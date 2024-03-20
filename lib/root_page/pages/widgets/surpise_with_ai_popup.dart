@@ -3,6 +3,9 @@
 import 'dart:developer';
 
 import 'package:Dopamine.fit/core/asset_images.dart';
+import 'package:Dopamine.fit/post_activity/controller/activity_controller.dart';
+import 'package:Dopamine.fit/post_activity/pages/post_activity_page.dart';
+import 'package:Dopamine.fit/post_activity/pages/widgets/select_activity_category_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
@@ -11,10 +14,9 @@ import 'package:get/get.dart';
 import '../../../core/constants.dart';
 import '../../../utils/button_delay.dart';
 import '../../../utils/common_widgets.dart';
-import '../../controller/root_page_controller.dart';
 import '../workouts_list_page.dart';
 
-void aiWorkoutPopup(BuildContext context, RootPageController controller) {
+void aiWorkoutPopup(BuildContext context, ActivityController controller) {
   showDialog(
     context: context,
     builder: (BuildContext context) => Dialog(
@@ -62,35 +64,45 @@ void aiWorkoutPopup(BuildContext context, RootPageController controller) {
                   letterSpacing: -0.2,
                 ),
               ),
-              kheight12,
-              const _ProductSelectWidget(),
+              // kheight12,
+              // const _ProductSelectWidget(),
 
               kheight16,
 
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: const Color(0xffEDEFF1),
-                  ),
-                  borderRadius: kradius8,
-                ),
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Select Category",
-                      style: TextStyle(
-                        color: Color(0xffCCCCC9),
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                      ),
+              GestureDetector(
+                onTap: () {
+                  selectCategorySheet(is_ai: true, is_selected: true);
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: const Color(0xffEDEFF1),
                     ),
-                    Icon(
-                      Icons.keyboard_arrow_down,
-                      color: Color(0xff2B2B2B),
-                    )
-                  ],
+                    borderRadius: kradius8,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Obx(() => Text(
+                            controller.selectedCategoryName.value == ""
+                                ? "Select Category"
+                                : controller.selectedCategoryName.value,
+                            style: TextStyle(
+                              color: controller.selectedCategoryName.value ==
+                                      "Select Category"
+                                  ? Color(0xffCCCCC9)
+                                  : kblack,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 14,
+                            ),
+                          )),
+                      Icon(
+                        Icons.keyboard_arrow_down,
+                        color: Color(0xff2B2B2B),
+                      )
+                    ],
+                  ),
                 ),
               ),
               kheight16,
@@ -131,17 +143,55 @@ void aiWorkoutPopup(BuildContext context, RootPageController controller) {
               PrimaryButton(
                 title: "Generate  Workout",
                 onTap: () async {
-                  Get.back();
-                  Get.to(
-                    () => const WorkoutsListPage(),
-                    transition: Transition.cupertino,
-                  );
+                  if (controller.selectedCategoryId.value != 0) {
+                    Get.back();
+                    controller
+                        .getAIWorkout(
+                      catId: controller.selectedCategoryId.value,
+                      catName: controller.selectedCategoryName.value,
+                      level: controller.workOutlevel.value,
+                      time: "10",
+                      post_id: controller.post_id.value,
+                    )
+                        .then((value) {
+                      if (controller.selectedActivityModelList.isEmpty) {
+                        Get.to(() => PostActivityPage(
+                              is_ai: true,
+                            ));
+                      } else {
+                        Get.to(
+                          () => WorkoutsListPage(),
+                          transition: Transition.cupertino,
+                        );
+                      }
+                    });
+                  } else {
+                    showDialog(
+                      context: Get.context!,
+                      builder: (BuildContext context) {
+                        return WarningDialog(
+                          description: 'Please select Category',
+                          btnTitle: 'Okay',
+                          onTap: () {
+                            Get.back();
+                          },
+                        );
+                      },
+                    );
+                  }
                 },
               ),
 
               TextButton(
                   onPressed: () {
                     Get.back();
+                    if (controller.post_id.value != 0) {
+                      controller.disposePost(
+                        feedback: "",
+                        context: context,
+                        isFromDispose: true,
+                      );
+                    }
                   },
                   style: const ButtonStyle(
                     enableFeedback: false,
@@ -238,7 +288,7 @@ class _ProductSelectWidget extends StatelessWidget {
 class _LevelWidget extends StatelessWidget {
   final String title;
   final VoidCallback ontap;
-  final RootPageController controller;
+  final ActivityController controller;
 
   const _LevelWidget({
     required this.title,
