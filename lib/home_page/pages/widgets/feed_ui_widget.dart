@@ -31,10 +31,12 @@ class FeedUIWidget extends StatefulWidget {
     super.key,
     required this.model,
     required this.is_from,
+    required this.index,
   });
 
   final String is_from;
   final FeedDataModel model;
+  final int index;
 
   @override
   State<FeedUIWidget> createState() => _FeedUIWidgetState();
@@ -151,39 +153,83 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            _ImgTextWidget(
-              img: HomePageAssets.like_icon,
-              count: widget.model.likes.toString(),
-              ontap: () {
-                homeController.likePost(
-                  post_id: model.id!,
-                  is_liked: model.isLiked!,
-                  userId: model.userId!,
-                );
-              },
-            ),
-            kwidth12,
-            _ImgTextWidget(
-              ontap: () {
-                homeController.getComments(
-                  post_id: model.id!,
-                );
-                homeController.commentId.value = 0;
-                homeController.commentViewMoreIndex = null;
+        GetBuilder<HomeController>(
+            id: "interactions",
+            builder: (context) {
+              return Row(
+                children: [
+                  _ImgTextWidget(
+                    img: homeController
+                                .isLikedPostModel[widget.index].is_liked ==
+                            1
+                        ? HomePageAssets.like_icon
+                        : HomePageAssets.like_icon_disabled,
+                    count: homeController
+                        .isLikedPostModel[widget.index].is_liked_count
+                        .toString(),
+                    ontap: () {
+                      log("post id" +
+                          homeController.isLikedPostModel[widget.index].postId
+                              .toString());
+                      if (homeController
+                              .isLikedPostModel[widget.index].is_liked ==
+                          1) {
+                        homeController.isLikedPostModel[widget.index].is_liked =
+                            0;
+                        homeController
+                            .isLikedPostModel[widget.index].is_liked_count -= 1;
+                        homeController.update(["interactions"]);
+                        homeController.update();
+                        log("is liked ${homeController.isLikedPostModel[widget.index].is_liked_count}");
+                      } else {
+                        homeController.isLikedPostModel[widget.index].is_liked =
+                            1;
+                        homeController
+                            .isLikedPostModel[widget.index].is_liked_count += 1;
+                        homeController.update(["interactions"]);
+                        homeController.update();
+                        log("not liked ${homeController.isLikedPostModel[widget.index].is_liked}");
+                        log("not liked count ${homeController.isLikedPostModel[widget.index].is_liked_count}");
+                      }
 
-                commentWidget(model, commentTextController);
-              },
-              img: HomePageAssets.comment_icon,
-              count: widget.model.comments.toString(),
-            ),
-          ],
-        ),
+                      homeController.likePost(
+                        post_id: model.id!,
+                        is_liked: homeController
+                            .isLikedPostModel[widget.index].is_liked,
+                        userId: model.userId!,
+                        is_from: widget.is_from,
+                      );
+                    },
+                  ),
+                  kwidth12,
+                  _ImgTextWidget(
+                    ontap: () {
+                      homeController.getComments(
+                        post_id: model.id!,
+                      );
+                      homeController.commentId.value = 0;
+                      homeController.commentViewMoreIndex = null;
+
+                      commentWidget(model, commentTextController);
+                    },
+                    img: homeController
+                                .isLikedPostModel[widget.index].is_commented ==
+                            1
+                        ? HomePageAssets.comment_icon
+                        : HomePageAssets.comment_icon_disabled,
+                    count: homeController
+                        .isLikedPostModel[widget.index].is_commented_count
+                        .toString(),
+                  ),
+                ],
+              );
+            }),
         widget.model.activityDetails!.isNotEmpty
             ? Bounceable(
                 onTap: () {
+                  // log(widget.model.postType);
                   buttonOntapDelayMethod(ontap: () {
+                    log(widget.model.toJson().toString());
                     workoutActivityBottomSheet(widget.model);
                   });
                 },
@@ -288,18 +334,40 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
   Stack _proofImageWidget(FeedDataModel model, int indexx) {
     return Stack(
       children: [
-        Container(
-          width: Get.width,
-          height: Get.height / 2.2,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(
-              10,
+        GestureDetector(
+          onTap: () {
+            log(model.duration.toString());
+          },
+          child: Container(
+            width: Get.width,
+            height: Get.height / 2.2,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(
+                10,
+              ),
+              image: DecorationImage(
+                image: CachedNetworkImageProvider(
+                    model.proofs![indexx].proof.toString()),
+                fit: BoxFit.cover,
+              ),
             ),
-            image: DecorationImage(
-              image: CachedNetworkImageProvider(
-                  model.proofs![indexx].proof.toString()),
-              fit: BoxFit.cover,
-            ),
+            alignment: Alignment.bottomLeft,
+            child: model.duration == null
+                ? SizedBox()
+                : Padding(
+                    padding: const EdgeInsets.only(left: 16, bottom: 16),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          HomePageAssets.dose_time_spent_icon,
+                          color: kwhite,
+                          height: 30,
+                        ),
+                        kwidth10,
+                        _timeSpentWidget(model)
+                      ],
+                    ),
+                  ),
           ),
         ),
         // Container(
@@ -346,6 +414,64 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
         _bottomSection(model: widget.model)
       ],
     );
+  }
+
+  Widget _timeSpentWidget(FeedDataModel model) {
+    String text =
+        homeController.convertMinutesToHours(model.duration.toString());
+
+// Splitting the text into words
+    List<String> words = text.split(' ');
+
+// Checking if there are at least two words to style the second one
+    if (text.isEmpty) {
+      return Text("N/A");
+    } else {
+      if (words.length >= 2) {
+        return RichText(
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: words[0] + ' ', // First word with original style
+                style: TextStyle(
+                  color: kwhite,
+                  fontSize: 28,
+                  fontFamily: 'Outfit',
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -1.12,
+                ),
+              ),
+              TextSpan(
+                text: words[1] + ' ', // Second word with a different style
+                style: TextStyle(
+                  color: kwhite,
+                  fontSize: 14,
+                  fontFamily: 'Poppins',
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: -0.56,
+                ),
+              ),
+              // If there are more words, add them here
+              if (words.length > 2)
+                TextSpan(
+                  text: words.sublist(2).join(' '),
+                  style: TextStyle(
+                      // You can continue with the original style or define a new one
+                      ),
+                ),
+            ],
+          ),
+        );
+      } else {
+        // If there is only one word or none, just return a normal Text widget
+        return Text(
+          text,
+          style: TextStyle(
+              // Your original style
+              ),
+        );
+      }
+    }
   }
 }
 

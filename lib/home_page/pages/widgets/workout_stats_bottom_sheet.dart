@@ -72,13 +72,16 @@ void workoutActivityBottomSheet(FeedDataModel model) {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            model.activityNames![index],
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              fontFamily: poppinsFont,
-                              letterSpacing: -0.4,
+                          SizedBox(
+                            width: Get.width / 1.3,
+                            child: Text(
+                              model.activityNames![index],
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                fontFamily: poppinsFont,
+                                letterSpacing: -0.4,
+                              ),
                             ),
                           ),
                           model.activityDetails![index].trackingType == "Time"
@@ -86,8 +89,8 @@ void workoutActivityBottomSheet(FeedDataModel model) {
                                   children: [
                                     Text(
                                       returnTime(
-                                        model.activityDetails![index].duraton
-                                            .toString(),
+                                        model.activityDetails![index].duraton ??
+                                            "",
                                       ),
                                       style: const TextStyle(
                                         color: Color(0x7F1A1F26),

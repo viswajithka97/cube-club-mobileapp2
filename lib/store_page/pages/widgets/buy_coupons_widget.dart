@@ -74,8 +74,7 @@ class BuyCouponWidget extends StatelessWidget {
                                     userName:
                                         userController.user.value.firstName!);
                                 cont.redeemCoupon(
-                                  id: int.parse(cont
-                                      .couponsModelList[index].priceRuleId!),
+                                  id: cont.couponsModelList[index].id!,
                                   endsAt: cont.extractDate(cont
                                       .couponsModelList[index].endDate!
                                       .toString()),

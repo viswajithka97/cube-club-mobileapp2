@@ -52,6 +52,7 @@ class _UserActivityPageState extends State<UserActivityPage> {
                                   child: FeedUIWidget(
                                     model: model,
                                     is_from: "self",
+                                    index: index,
                                   ),
                                 ),
                               ),

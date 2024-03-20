@@ -45,15 +45,25 @@ class _PostActivityPageState extends State<PostActivityPage> {
 
   final _formKey = GlobalKey<FormState>();
 
+  bool isPostDispose = false;
+
   @override
   void dispose() {
     super.dispose();
+    if (isPostDispose == false) {
+      activityController.sharePost(
+        feedback: textController.text,
+        context: context,
+        isFromDispose: true,
+      );
+    }
   }
 
   // int workOutId = 0;
 
   @override
   void initState() {
+    isPostDispose = false;
     super.initState();
     activityController.getCategory();
 
@@ -169,6 +179,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
         actions: [
           Bounceable(
             onTap: () {
+              isPostDispose = true;
               if (_formKey.currentState!.validate()) {
                 activityController.sharePost(
                   feedback: textController.text,
@@ -418,7 +429,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                           ),
                           Obx(() => GestureDetector(
                                 onTap: () {
-                                  // selectCategorySheet(is_selected: true);
+                                  selectCategorySheet(is_selected: true);
                                 },
                                 child: Container(
                                   padding: EdgeInsets.symmetric(horizontal: 12),
@@ -499,7 +510,12 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                       ),
                                       Bounceable(
                                         onTap: () {
-                                          selectActivityWidget([], []);
+                                          activityController
+                                                  .searchActivityListModel =
+                                              activityController
+                                                  .activityListModel;
+                                          activityController.update();
+                                          selectActivityWidget();
                                         },
                                         child: Container(
                                           width: 20,

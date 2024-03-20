@@ -61,7 +61,7 @@ void welcomePopup(
               ),
               kheight12,
               GradientText(
-                text: "2500",
+                text: "100",
                 style: TextStyle(
                   fontSize: 48,
                   fontWeight: FontWeight.w700,

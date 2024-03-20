@@ -62,10 +62,9 @@ class ClaimedCouponsWidget extends StatelessWidget {
               itemBuilder: (context, index) {
                 return Container(
                   width: Get.width,
-                  padding: EdgeInsets.symmetric(
-                    vertical: 10,
-                    horizontal: 16,
-                  ),
+                  padding: EdgeInsets.only(left: 10, bottom: 10, top: 10
+                      // horizontal: 16,
+                      ),
                   decoration: BoxDecoration(
                     borderRadius: kradius6,
                     border: Border.all(
@@ -106,15 +105,19 @@ class ClaimedCouponsWidget extends StatelessWidget {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    couponController.claimedCouponsModel[index]
-                                        .couponTitle!,
-                                    style: TextStyle(
-                                      color: kblack,
-                                      fontSize: 16,
-                                      fontFamily: 'Poppins',
-                                      fontWeight: FontWeight.w500,
-                                      letterSpacing: -0.40,
+                                  SizedBox(
+                                    width: Get.width / 2,
+                                    child: Text(
+                                      couponController
+                                          .claimedCouponsModel[index]
+                                          .couponTitle!,
+                                      style: TextStyle(
+                                        color: kblack,
+                                        fontSize: 16,
+                                        fontFamily: 'Poppins',
+                                        fontWeight: FontWeight.w500,
+                                        letterSpacing: -0.40,
+                                      ),
                                     ),
                                   ),
                                 ],

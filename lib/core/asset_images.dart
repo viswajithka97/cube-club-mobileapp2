@@ -73,10 +73,16 @@ class SDKAssets {
 class HomePageAssets {
   static const String block_user_icon = "assets/icons/block-user-icon.svg";
   static const String comment_icon = "assets/icons/comment_icon.svg";
+  static const String comment_icon_disabled =
+      "assets/icons/comment_icon_disabled.svg";
   static const String comment_send_icon = "assets/icons/send_icon_black.svg";
   static const String done_icon = "assets/icons/done_icon.svg";
   static const String like_icon = "assets/icons/like_icon.svg";
+  static const String like_icon_disabled =
+      "assets/icons/like_icon_disabled.svg";
   static const String mute_report_icon = "assets/icons/mute_report_icon.svg";
+  static const String dose_time_spent_icon =
+      "assets/icons/dose_time_spent_icon.svg";
   static const String radio_button_active =
       "assets/icons/radio_button_active.svg";
 
