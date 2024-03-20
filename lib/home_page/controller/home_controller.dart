@@ -314,8 +314,6 @@ class HomeController extends GetxController {
         }
 
         getComments(post_id: post_id);
-        // getExpertFeed();
-        // getClubFeed();
         return true;
       }
     } catch (e, stackTrace) {
