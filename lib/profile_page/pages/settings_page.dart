@@ -32,7 +32,7 @@ class SettingsPage extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            _PersonalizationWidget(),
+            // _PersonalizationWidget(),
             Gap(18),
             _appAboutWidget(context),
             Gap(18),
