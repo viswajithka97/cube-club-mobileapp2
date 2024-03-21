@@ -21,10 +21,10 @@ import '../models/user_model.dart';
 import '../onboarding/pages/collect_user_details_page.dart';
 import '../onboarding/pages/login_page.dart';
 import '../root_page/pages/root_page.dart';
+import '../root_page/pages/widgets/cube_welcome_popup.dart';
 import '../root_page/pages/widgets/welcome_popup.dart';
 import '../utils/api_services.dart';
 import '../utils/common_widgets.dart';
-import '../utils/cube_welcome_popup.dart';
 import '../utils/global.dart';
 import '../warranty_flow/model/my_products_model.dart';
 
@@ -398,11 +398,17 @@ class UserController extends GetxController {
 
         if (popupType != "" && myproductsModel.isNotEmpty) {
           // new user + claime warranty popup
-          showWelome_ProductPopup(myproductsModel);
-          // if (myproductsModel.isNotEmpty) {}
+          showWelome_ProductPopup(
+            myproductsModel: myproductsModel,
+            popupType: "cube+welcome",
+          );
         } else if (myproductsModel.isNotEmpty) {
           // show product claim cashback popup
-        } else {
+          showWelome_ProductPopup(
+            myproductsModel: myproductsModel,
+            popupType: "product",
+          );
+        } else if (popupType == "welcome") {
           // new user
           welcomePopup(context);
         }

@@ -671,6 +671,7 @@ class ActivityController extends GetxController {
       "user_id": userController.user.value.userId,
       "subcategory_id": catId,
       "category_name": catName,
+      "post_id": post_id,
       "level": level.toLowerCase(),
       "time": time
     };

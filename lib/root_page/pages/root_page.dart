@@ -49,7 +49,9 @@ class _RootPageState extends State<RootPage> {
         // showing popups while user opens the app
 
         userController.showWelcomePopup(
-            popupType: widget.popupType, context: context);
+          popupType: widget.popupType,
+          context: context,
+        );
       },
     );
   }
