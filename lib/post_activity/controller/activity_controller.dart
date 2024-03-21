@@ -4,7 +4,6 @@ import 'dart:io';
 
 import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/core/api_end_points/activity_end_points.dart';
-import 'package:Dopamine.fit/post_activity/pages/widgets/earned_coins_popup.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -14,6 +13,7 @@ import 'package:path_provider/path_provider.dart';
 
 // import 'package:video_compress/video_compress.dart';
 
+import '../../root_page/pages/root_page.dart';
 import '../../utils/api_services.dart';
 import '../../utils/common_widgets.dart';
 import '../models/activity_list_model.dart';
@@ -98,9 +98,6 @@ class ActivityController extends GetxController {
     }
   }
 
-  var earnedCoins = 0.obs;
-  var userTotalCoins = 0.obs;
-
   Future sharePost({
     required String feedback,
     required BuildContext context,
@@ -127,17 +124,18 @@ class ActivityController extends GetxController {
       if (response != null) {
         log("share post response \n $response");
         final jsonMap = json.decode(response);
-        earnedCoins.value = jsonMap["data"]["result"][0]["earned_coins"];
-        userTotalCoins.value = jsonMap["data"]["userCoins"][0]["user_coins"];
+        userController.earnedCoins.value =
+            jsonMap["data"]["result"][0]["earned_coins"];
+        userController.userTotalCoins.value =
+            jsonMap["data"]["userCoins"][0]["user_coins"];
 
-        if (earnedCoins.value != 0) {
-          earnedCoinsPopup(
-            context: context,
-            earned_coins: earnedCoins.value,
-            total_coins: userTotalCoins.value,
-          );
-          userController.getUserDetails();
-        }
+        userController.getUserDetails();
+        Get.offAll(
+          () => RootPage(
+            popupType: "workout_cashback",
+          ),
+          transition: Transition.cupertino,
+        );
       }
     } catch (e, stackTrace) {
       log("error in share post $e \n", stackTrace: stackTrace);
