@@ -477,9 +477,7 @@ class _LikeCommentWidget extends StatelessWidget {
           img: like_commentModel[widget.index].is_commented == 1
               ? HomePageAssets.comment_icon
               : HomePageAssets.comment_icon_disabled,
-          count: homeController
-              .isLikedPostModel[widget.index].is_commented_count
-              .toString(),
+          count: like_commentModel[widget.index].is_commented_count.toString(),
         ),
       ],
     );
