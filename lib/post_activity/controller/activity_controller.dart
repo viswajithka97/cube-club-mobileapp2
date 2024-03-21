@@ -565,11 +565,6 @@ class ActivityController extends GetxController {
       if (response != null) {
         log("Res" + response.toString());
 
-        // final jsonRes = json.decode(response);
-        // final img = jsonRes["data"];
-        // uploadedProofImageList.add(img);
-        // log("proof_img" + uploadedProofImageList.toString());
-
         uploadedProofs.removeWhere((element) => element.url == imageUrl);
 
         update(["proof"]);

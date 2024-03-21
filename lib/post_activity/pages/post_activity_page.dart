@@ -545,7 +545,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       const Text(
-                                        "• Routine Plan Log",
+                                        "• Workout Log",
                                         style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.w600,
