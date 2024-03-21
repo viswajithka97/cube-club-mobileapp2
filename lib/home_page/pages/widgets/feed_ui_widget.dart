@@ -939,13 +939,13 @@ class _OptionsMenuState extends State<_OptionsMenu> {
         } else {
           log("Second Item" + item.toString());
           if (widget.model.userId == userController.user.value.userId) {
-            homeController.hidePost(
-              archUserId: widget.model.userId!,
+            homeController.deletePost(
               postId: widget.model.id!,
               is_from: widget.is_from,
             );
           } else {
-            homeController.deletePost(
+            homeController.hidePost(
+              archUserId: widget.model.userId!,
               postId: widget.model.id!,
               is_from: widget.is_from,
             );
