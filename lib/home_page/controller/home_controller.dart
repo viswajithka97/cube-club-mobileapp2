@@ -324,12 +324,17 @@ class HomeController extends GetxController {
     }
   }
 
-  Future getLeaderBoardData({int days = 7}) async {
-    var payload = {
-      "api_name": "getLeaderboardStats",
-      "user_id": userController.user.value.userId,
-      "filter": days,
-    };
+  Future getLeaderBoardData({int days = 7, bool is_global = false}) async {
+    var payload = is_global
+        ? {
+            "api_name": "getLeaderboardStats",
+            "user_id": userController.user.value.userId,
+          }
+        : {
+            "api_name": "getLeaderboardStats",
+            "user_id": userController.user.value.userId,
+            "filter": days,
+          };
     log(payload.toString());
     try {
       final response = await ApiServices().apiPostMethod(

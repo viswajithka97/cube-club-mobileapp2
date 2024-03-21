@@ -325,14 +325,22 @@ class _TopParticipantsWidgetState extends State<_TopParticipantsWidget> {
             onChanged: (String? newValue) {
               setState(() {
                 dropdownValue = newValue!;
-                homeController.getLeaderBoardData(
-                    days: dropdownValue == "Last 7 days" ? 7 : 30);
+
+                if (newValue == "Global") {
+                  homeController.getLeaderBoardData(is_global: true);
+                } else {
+                  homeController.getLeaderBoardData(
+                    days: dropdownValue == "Last 7 days" ? 7 : 30,
+                  );
+                }
+
                 log(dropdownValue);
               });
             },
             items: <String>[
               'Last 7 days',
               'Last 30 days',
+              'Global',
             ].map<DropdownMenuItem<String>>((String value) {
               return DropdownMenuItem<String>(
                 value: value,
