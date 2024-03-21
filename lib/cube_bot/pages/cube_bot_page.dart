@@ -258,8 +258,11 @@ class _CubeBotPageState extends State<CubeBotPage> {
                   Text(
                     "Cube Coach",
                     style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 20,
                       color: kblack,
-                      fontStyle: FontStyle.italic,
+                      letterSpacing: -0.4,
+                      fontFamily: "poppins",
                     ),
                   ),
                   kheight2,

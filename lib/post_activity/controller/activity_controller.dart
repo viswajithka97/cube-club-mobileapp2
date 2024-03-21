@@ -546,6 +546,39 @@ class ActivityController extends GetxController {
     }
   }
 
+  Future deleteWorkoutProof({
+    required String imageUrl,
+    required int postId,
+  }) async {
+    var payload = {
+      "api_name": "uploadWorkoutProofs",
+      "user_id": userController.user.value.userId.toString(),
+      "category": "proof",
+      "image_url": imageUrl.toString(),
+      "post_id": postId.toString(),
+    };
+    log("uploadWorkOutproof" + payload.toString());
+    try {
+      final response = await ApiServices().apiPostMethod(
+          apiUrl: ActivityApiEndPoints.uploadProof, params: payload);
+
+      if (response != null) {
+        log("Res" + response.toString());
+
+        // final jsonRes = json.decode(response);
+        // final img = jsonRes["data"];
+        // uploadedProofImageList.add(img);
+        // log("proof_img" + uploadedProofImageList.toString());
+
+        uploadedProofs.removeWhere((element) => element.url == imageUrl);
+
+        update(["proof"]);
+      }
+    } catch (e) {
+      log("ERRRR" + e.toString());
+    }
+  }
+
   // pick workout proof
   pickWorkoutProof(BuildContext context) async {
     FilePickerResult? result;
