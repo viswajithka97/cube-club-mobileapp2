@@ -76,7 +76,7 @@ dependencies:
   socket_io_client: ^1.0.1
   url_launcher: ^6.2.5
   video_player: ^2.8.3
-  webview_flutter: ^3.0.4
+  webview_flutter: ^4.7.0
 
 dependency_overrides:
   web: ^0.5.0
@@ -88,13 +88,13 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 flutter_native_splash:
-  image: assets/icons/logo_icon.png
+  image: assets/icons/splash_logo.png
   color: "#FFDF00"
   android_12:
-    image: assets/icons/logo_icon.png
+    image: assets/icons/splash_logo.png
     icon_background_color: "#FFDF00"
 flutter_icons:
-  image_path: assets/icons/logo_icon.png
+  image_path: assets/icons/splash_logo.png
   android: true
   ios: true
   remove_alpha_ios: true

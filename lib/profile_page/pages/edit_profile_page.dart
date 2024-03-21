@@ -57,6 +57,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   void initState() {
     super.initState();
+    userController.getUserDetails();
     addValues();
   }
 
@@ -233,11 +234,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
                 log(payload.toString());
                 userController.addUserDetails(payload);
-
-                // Get.off(
-                //   () => const AddInterestsPage(),
-                //   transition: Transition.cupertino,
-                // );
+                Get.back();
               }
             },
           ),

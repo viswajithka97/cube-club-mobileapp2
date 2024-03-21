@@ -60,7 +60,9 @@ String BASE_URL = EnvConfig.ENV.toLowerCase() == 'local'
         ? "https://stag-api-cube.dopamine.fit"
         : "https://api-cube.dopamine.fit";
 
-// overlay style
+// store url
+
+const String storeUrl = "https://thecubeclub.com/collections/inapp";
 
 final String localHostUrl =
     Platform.isAndroid ? "http://10.0.2.2:4444" : "http://127.0.0.1:4444";

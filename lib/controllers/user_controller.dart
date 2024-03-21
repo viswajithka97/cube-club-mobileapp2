@@ -137,33 +137,10 @@ class UserController extends GetxController {
       final response = await ApiServices().apiPostMethod(
           apiUrl: UserEndPoints.editUserDetails, params: payload);
       log(response);
-    } catch (e) {
-      log("$e");
+      getUserDetails();
+    } catch (e, stackTrace) {
+      log("error in add user details ap $e", stackTrace: stackTrace);
     }
-  }
-
-  Future getUserConfig() async {
-    // try {
-    //   GetStorage storage = GetStorage();
-    //   var payload = {
-    //     "api_name": "getUserConfig",
-    //     "user_id": storage.read('user_id'),
-    //   };
-    //   log("value3$payload");
-
-    //   var response = await UserServices.getUserConfigAPI(payload);
-    //   log("payload$response");
-    //   if (response != null) {
-    //     userConfig.value = response;
-    //     log("value3 ${response.toJson()}");
-
-    //     return true;
-    //   } else {
-    //     return false;
-    //   }
-    // } catch (e, stackTrace) {
-    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
-    // }
   }
 
   void saveDeviceFirebaseToken(

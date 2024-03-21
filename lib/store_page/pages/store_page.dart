@@ -18,13 +18,33 @@ class _StorePageState extends State<StorePage> {
   final couponControler = Get.put(CouponController());
   bool isLoading = true;
   final userController = Get.find<UserController>();
+  late final WebViewController controller;
 
   @override
   void initState() {
     super.initState();
+    if (mounted) {
+      controller = WebViewController()
+        ..setJavaScriptMode(JavaScriptMode.unrestricted)
+        ..setNavigationDelegate(
+          NavigationDelegate(
+            onProgress: (int progress) {},
+            onPageFinished: (String url) {
+              setState(() {
+                isLoading = false;
+              });
+            },
+          ),
+        )
+        ..loadRequest(Uri.parse(storeUrl));
+      couponControler.getAvailableCoupons();
+      couponControler.getClaimedCoupons();
+    }
+  }
 
-    couponControler.getAvailableCoupons();
-    couponControler.getClaimedCoupons();
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   @override
@@ -50,15 +70,8 @@ class _StorePageState extends State<StorePage> {
       body: SafeArea(
         child: Stack(
           children: [
-            WebView(
-              key: const PageStorageKey('myWebView'),
-              onPageFinished: (url) {
-                setState(() {
-                  isLoading = false;
-                });
-              },
-              javascriptMode: JavascriptMode.unrestricted,
-              initialUrl: "https://thecubeclub.com/collections/inapp",
+            WebViewWidget(
+              controller: controller,
             ),
             isLoading
                 ? const Center(
