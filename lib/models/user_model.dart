@@ -9,8 +9,8 @@ class UserModel {
   int? isEmailVisible;
   int? isActive;
   int? roleId;
-  int? height;
-  int? weight;
+  String height;
+  String weight;
   String? username;
   String? gender;
   String? dob;
@@ -63,8 +63,8 @@ class UserModel {
     this.userProfileImage,
     this.dopescore,
     this.token,
-    this.height,
-    this.weight,
+    this.height = "",
+    this.weight = "",
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
@@ -88,8 +88,8 @@ class UserModel {
         isDeleted: json["is_deleted"],
         totalCoins: json["total_coins"],
         status: json["status"],
-        height: json["height"],
-        weight: json["weight"],
+        height: json["height"] == null ? "" : json["height"].toString(),
+        weight: json["weight"] == null ? "" : json["weight"].toString(),
         interests: json["interests"] == null
             ? []
             : List<int>.from(json["interests"]!.map((x) => x)),

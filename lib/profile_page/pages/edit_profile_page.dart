@@ -28,10 +28,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
     "Prefer not to say",
   ];
 
-  String gender = "";
+  String? gender;
   String dob = "";
-  String height = "";
-  String weight = "";
+  String? height;
+  String? weight;
   List<DropdownMenuItem<String>> getHeightDropdownItems() {
     List<DropdownMenuItem<String>> dropdownItems = [];
     for (int i = 100; i <= 220; i++) {
@@ -64,13 +64,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
   addValues() {
     setState(() {
       nameController.text = userController.user.value.firstName!;
-      weight = userController.user.value.weight!.toString();
-      dob = userController.user.value.dob!;
-      height = userController.user.value.height!.toString();
-      gender = userController.user.value.gender!.capitalize!;
-      log(gender);
-      log(height);
-      log(weight);
+      weight = userController.user.value.weight;
+      dob = userController.user.value.dob.toString();
+      height = userController.user.value.height;
+      gender = userController.user.value.gender?.capitalize!;
     });
   }
 
@@ -180,7 +177,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             child: CommonDropDownWidget(
                               isRequired: true,
                               title: "Height",
-                              value: height,
+                              value: height == "" ? null : height,
                               hint: "Select Here",
                               onChanged: (value) {
                                 setState(() {
@@ -194,7 +191,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           Expanded(
                             child: CommonDropDownWidget(
                               isRequired: true,
-                              value: weight,
+                              value: weight == "" ? null : weight,
                               title: "Weight",
                               hint: "Select Here",
                               onChanged: (value) {
