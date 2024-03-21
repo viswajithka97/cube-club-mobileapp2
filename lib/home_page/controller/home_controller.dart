@@ -47,12 +47,15 @@ class HomeController extends GetxController {
   var dropdownValue = 'Last 7 days'.obs;
 
   List<PostLikedModel> isLikedPostModel = [];
+  List<PostLikedModel> isLikedPostModel1 = [];
 
   Future getExpertFeed({bool isFromLike = false}) async {
     try {
       if (isFromLike == false) {
         isFeedLoading.value = true;
       }
+      isLikedPostModel.clear();
+      postCount.clear();
 
       final payload = {
         "api_name": "getChatFeed",
@@ -72,8 +75,7 @@ class HomeController extends GetxController {
             (x) => FeedDataModel.fromJson(x),
           ),
         );
-        isLikedPostModel.clear();
-        postCount.clear();
+
         for (var element in expertFeedData) {
           isLikedPostModel.add(PostLikedModel(
             postId: element.id!,
@@ -103,6 +105,8 @@ class HomeController extends GetxController {
       if (isLiked == false) {
         isCubeFeedLoading.value = true;
       }
+      isLikedPostModel1.clear();
+      postCount1.clear();
       final payload = {
         "api_name": "getChatFeed",
         "user_id": userController.user.value.userId.toString(),
@@ -121,10 +125,9 @@ class HomeController extends GetxController {
             (x) => FeedDataModel.fromJson(x),
           ),
         );
-        isLikedPostModel.clear();
-        postCount1.clear();
+
         for (var element in clubFeedData) {
-          isLikedPostModel.add(PostLikedModel(
+          isLikedPostModel1.add(PostLikedModel(
             postId: element.id!,
             is_liked: element.isLiked!,
             is_liked_count: element.likes!,

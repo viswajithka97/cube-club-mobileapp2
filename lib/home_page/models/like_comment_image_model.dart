@@ -2,7 +2,7 @@ class ImgIndex {
   final int postId;
   final int index;
 
-  ImgIndex({required this.postId, required this.index});
+  ImgIndex({this.postId = 0, this.index = 0});
 }
 
 class PostLikedModel {
@@ -13,10 +13,10 @@ class PostLikedModel {
   int is_commented_count;
 
   PostLikedModel({
-    required this.postId,
-    required this.is_liked,
-    required this.is_liked_count,
-    required this.is_commented,
-    required this.is_commented_count,
+    this.postId = 0,
+    this.is_liked = 0,
+    this.is_liked_count = 0,
+    this.is_commented = 0,
+    this.is_commented_count = 0,
   });
 }

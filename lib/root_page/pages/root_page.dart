@@ -41,15 +41,16 @@ class _RootPageState extends State<RootPage> {
   @override
   void initState() {
     super.initState();
-    getCameras();
-    userController.getUserActivityList();
 
     SchedulerBinding.instance.addPostFrameCallback(
       (timeStamp) {
+        getCameras();
+        userController.getUserActivityList();
         // showing popups while user opens the app
 
         userController.showWelcomePopup(
           popupType: widget.popupType,
+          // popupType: "welcome",
           context: context,
         );
       },
