@@ -417,6 +417,7 @@ class CommonDropDownWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField2<String>(
+      alignment: Alignment.bottomCenter,
       buttonStyleData: const ButtonStyleData(width: 0),
       hint: Text(
         hint,
@@ -478,8 +479,15 @@ class CommonDropDownWidget extends StatelessWidget {
       },
       onChanged: onChanged,
       dropdownStyleData: DropdownStyleData(
+        maxHeight: Get.height / 2,
+        elevation: 0,
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12), color: kwhite),
+          borderRadius: BorderRadius.circular(12),
+          color: kwhite,
+          border: Border.all(
+            color: Color(0xffCDD2D6),
+          ),
+        ),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
