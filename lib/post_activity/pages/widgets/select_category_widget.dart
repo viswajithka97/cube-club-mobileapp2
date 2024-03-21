@@ -1,6 +1,4 @@
-import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants.dart';
@@ -40,56 +38,56 @@ Future<dynamic> selectCategorySheet({
             ),
           ),
           kheight20,
-          GetBuilder<ActivityController>(
-              id: "category",
-              builder: (controller) {
-                return Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 17,
-                    vertical: 20,
-                  ),
-                  child: Container(
-                    margin: EdgeInsets.only(right: 15),
-                    height: 53,
-                    decoration: BoxDecoration(
-                      color: Color(0xFFF4F4F4),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: Color(0xFFC9C9C9),
-                      ),
-                    ),
-                    child: TextFormField(
-                      decoration: InputDecoration(
-                        contentPadding: EdgeInsets.symmetric(horizontal: 24),
-                        suffixIcon: Padding(
-                          padding: const EdgeInsets.all(15.0),
-                          child: SvgPicture.asset(
-                            ActivityAssets.search_icon,
-                          ),
-                        ),
-                        border: OutlineInputBorder(
-                          borderSide: BorderSide.none,
-                        ),
-                        hintText: "Search Workouts",
-                        hintStyle: TextStyle(
-                          color: Color(0xFFC9C9C9),
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      onChanged: (val) {
-                        controller.searchCategoryList =
-                            controller.categoryList.where(
-                          (u) {
-                            return u.catName.toLowerCase().contains(val);
-                          },
-                        ).toList();
-                        controller.update();
-                      },
-                    ),
-                  ),
-                );
-              }),
+          // GetBuilder<ActivityController>(
+          //     id: "category",
+          //     builder: (controller) {
+          //       return Padding(
+          //         padding: EdgeInsets.symmetric(
+          //           horizontal: 17,
+          //           vertical: 20,
+          //         ),
+          //         child: Container(
+          //           margin: EdgeInsets.only(right: 15),
+          //           height: 53,
+          //           decoration: BoxDecoration(
+          //             color: Color(0xFFF4F4F4),
+          //             borderRadius: BorderRadius.circular(12),
+          //             border: Border.all(
+          //               color: Color(0xFFC9C9C9),
+          //             ),
+          //           ),
+          //           child: TextFormField(
+          //             decoration: InputDecoration(
+          //               contentPadding: EdgeInsets.symmetric(horizontal: 24),
+          //               suffixIcon: Padding(
+          //                 padding: const EdgeInsets.all(15.0),
+          //                 child: SvgPicture.asset(
+          //                   ActivityAssets.search_icon,
+          //                 ),
+          //               ),
+          //               border: OutlineInputBorder(
+          //                 borderSide: BorderSide.none,
+          //               ),
+          //               hintText: "Search Workouts",
+          //               hintStyle: TextStyle(
+          //                 color: Color(0xFFC9C9C9),
+          //                 fontSize: 16,
+          //                 fontWeight: FontWeight.w400,
+          //               ),
+          //             ),
+          //             onChanged: (val) {
+          //               controller.searchCategoryList =
+          //                   controller.categoryList.where(
+          //                 (u) {
+          //                   return u.catName.toLowerCase().contains(val);
+          //                 },
+          //               ).toList();
+          //               controller.update();
+          //             },
+          //           ),
+          //         ),
+          //       );
+          //     }),
           Expanded(
             child: GetBuilder<ActivityController>(
               id: "category",

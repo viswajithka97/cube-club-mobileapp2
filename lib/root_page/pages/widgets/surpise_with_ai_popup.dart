@@ -5,7 +5,7 @@ import 'dart:developer';
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/post_activity/controller/activity_controller.dart';
 import 'package:Dopamine.fit/post_activity/pages/post_activity_page.dart';
-import 'package:Dopamine.fit/post_activity/pages/widgets/select_activity_category_widget.dart';
+import 'package:Dopamine.fit/post_activity/pages/widgets/select_category_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';

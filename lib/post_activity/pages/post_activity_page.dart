@@ -2,8 +2,8 @@
 
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/post_activity/controller/activity_controller.dart';
-import 'package:Dopamine.fit/post_activity/pages/widgets/select_activity_category_widget.dart';
 import 'package:Dopamine.fit/post_activity/pages/widgets/select_activity_widget.dart';
+import 'package:Dopamine.fit/post_activity/pages/widgets/select_category_widget.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
