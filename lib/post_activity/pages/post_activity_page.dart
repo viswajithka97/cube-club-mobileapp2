@@ -22,15 +22,10 @@ import 'widgets/video_player.dart';
 class PostActivityPage extends StatefulWidget {
   const PostActivityPage({
     super.key,
-    this.isWorkout = false,
-    this.isFromSyncData = false,
-    this.trackingType = "",
     this.is_ai = false,
   });
 
-  final bool isFromSyncData;
-  final bool isWorkout, is_ai;
-  final String trackingType;
+  final bool is_ai;
 
   @override
   State<PostActivityPage> createState() => _PostActivityPageState();
@@ -73,11 +68,6 @@ class _PostActivityPageState extends State<PostActivityPage> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         selectCategorySheet();
       });
-    } else {
-      // ai workout
-      activityController.getPostId(
-          categoryName: activityController.selectedCategoryName.value,
-          categoryId: activityController.selectedCategoryId.value);
     }
   }
 

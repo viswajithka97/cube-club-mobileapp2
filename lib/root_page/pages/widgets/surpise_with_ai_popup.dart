@@ -9,6 +9,7 @@ import 'package:Dopamine.fit/post_activity/pages/widgets/select_category_widget.
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants.dart';
@@ -20,7 +21,7 @@ void aiWorkoutPopup(BuildContext context, ActivityController controller) {
   showDialog(
     context: context,
     builder: (BuildContext context) => Dialog(
-      // insetPadding: EdgeInsets.all(16),
+      insetPadding: EdgeInsets.symmetric(horizontal: 20),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
       child: Container(
         // padding: EdgeInsets.all(8),
@@ -106,6 +107,40 @@ void aiWorkoutPopup(BuildContext context, ActivityController controller) {
                 ),
               ),
               kheight16,
+
+              GetBuilder<ActivityController>(
+                  id: "activities",
+                  builder: (control) {
+                    return CommonDropDownWidget(
+                        hint: "Select Sub Category",
+                        title: "Sub Category",
+                        onChanged: (value) {
+                          controller.subCatId.value = int.parse(value!);
+                        },
+                        items: controller.subCatModel
+                            .map<DropdownMenuItem<String>>((model) {
+                          return DropdownMenuItem<String>(
+                            value: model.subCatId.toString(),
+                            child: Text(
+                              model.subCatName.toString(),
+                              style: const TextStyle(
+                                color: Color(0xFF0A0A0A),
+                                fontSize: 14,
+                                fontFamily: 'Poppins',
+                                fontWeight: FontWeight.w600,
+                                height: 0,
+                              ),
+                            ),
+                            // onTap: () {},
+                          );
+                        }).toList());
+                  }),
+              kheight16,
+              _TotalDurationWidget(
+                activityController: controller,
+              ),
+              kheight16,
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -149,8 +184,10 @@ void aiWorkoutPopup(BuildContext context, ActivityController controller) {
                         .getAIWorkout(
                       catId: controller.selectedCategoryId.value,
                       catName: controller.selectedCategoryName.value,
+                      sub_cat_id: controller.subCatId.value,
                       level: controller.workOutlevel.value,
-                      time: "10",
+                      time: _convertTimeToTotalMinutes(
+                          "${controller.activityTotalHour.value}:${controller.activityTotalMinute.value == 0 ? "00" : controller.activityTotalMinute.value}"),
                       post_id: controller.post_id.value,
                     )
                         .then((value) {
@@ -213,6 +250,127 @@ void aiWorkoutPopup(BuildContext context, ActivityController controller) {
       ),
     ),
   );
+}
+
+String _convertTimeToTotalMinutes(String time) {
+  // Remove the " hrs" part and split the time by ":"
+  List<String> parts = time.replaceAll(" hrs", "").split(":");
+
+  // Convert the hours and minutes to integers
+  int hours = int.parse(parts[0]);
+  int minutes = int.parse(parts[1]);
+
+  // Calculate total minutes
+  int totalMinutes = (hours * 60) + minutes;
+
+  return totalMinutes.toString();
+}
+
+class _TotalDurationWidget extends StatelessWidget {
+  const _TotalDurationWidget({
+    required this.activityController,
+  });
+
+  final ActivityController activityController;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            color: kwhite,
+          ),
+          child: Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    "Time",
+                    style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 18,
+                        letterSpacing: -0.4,
+                        fontFamily: poppinsFont),
+                  ),
+                  Gap(4),
+                  Text(
+                    "(hrs)",
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                      color: Color(0xffB2B2B0),
+                      letterSpacing: -0.4,
+                      fontFamily: poppinsFont,
+                    ),
+                  ).paddingOnly(bottom: 2),
+                ],
+              ),
+              kheight16,
+              Row(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      activityController.decreaseTotalTime();
+                    },
+                    child: Container(
+                      height: 30,
+                      width: 30,
+                      padding: EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: Color(0xffE4F0FF),
+                        shape: BoxShape.circle,
+                      ),
+                      child: SvgPicture.asset(
+                        ActivityAssets.remove_icon,
+                        color: Color(0xff2988F6),
+                      ),
+                    ),
+                  ),
+                  kwidth16,
+                  Obx(() {
+                    return Text(
+                      "${activityController.activityTotalHour.value}:${activityController.activityTotalMinute.value == 0 ? "00" : activityController.activityTotalMinute.value}",
+                      style: TextStyle(
+                        color: kblack,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    );
+                  }),
+                  kwidth16,
+                  GestureDetector(
+                    onTap: () {
+                      activityController.increaseTotalTime();
+                    },
+                    child: Container(
+                      height: 30,
+                      width: 30,
+                      // padding: EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: Color(0xffE4F0FF),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: Icon(
+                          Icons.add,
+                          color: Color(0xff2988F6),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 class _ProductSelectWidget extends StatelessWidget {

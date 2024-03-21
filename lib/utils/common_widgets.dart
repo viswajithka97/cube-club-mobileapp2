@@ -417,7 +417,6 @@ class CommonDropDownWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField2<String>(
-      alignment: Alignment.bottomCenter,
       buttonStyleData: const ButtonStyleData(width: 0),
       hint: Text(
         hint,

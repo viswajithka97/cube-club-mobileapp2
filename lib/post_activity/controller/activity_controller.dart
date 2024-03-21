@@ -52,6 +52,7 @@ class ActivityController extends GetxController {
 // for ai workout
 
   var workOutlevel = "Beginner".obs;
+  var subCatId = 0.obs;
 
   List<ActivityListModel> searchActivityListModel = [];
   List<CategoryListModel> searchCategoryList = [];
@@ -658,6 +659,7 @@ class ActivityController extends GetxController {
 
   Future getAIWorkout({
     required int catId,
+    required int sub_cat_id,
     required String catName,
     required String level,
     required String time,
@@ -669,7 +671,8 @@ class ActivityController extends GetxController {
     final payload = {
       "api_name": "getWorkoutSuggestion",
       "user_id": userController.user.value.userId,
-      "subcategory_id": catId,
+      "subcategory_id": sub_cat_id,
+      // "category_id": catId,
       "category_name": catName,
       "post_id": post_id,
       "level": level.toLowerCase(),

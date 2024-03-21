@@ -109,12 +109,12 @@ Future<dynamic> selectCategorySheet({
                                 categoryName: model.catName,
                                 categoryId: model.catId,
                               );
-                              if (is_ai == false) {
-                                controller.getActivityList(
-                                    category_id: model.catId);
-                                controller.getSubCategoryData(
-                                    category_id: model.catId);
-                              }
+                              // if (is_ai == false) {
+                              controller.getActivityList(
+                                  category_id: model.catId);
+                              controller.getSubCategoryData(
+                                  category_id: model.catId);
+                              // }
 
                               controller.selectedCategoryName.value =
                                   model.catName;
