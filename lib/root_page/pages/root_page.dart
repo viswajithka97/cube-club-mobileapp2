@@ -12,7 +12,6 @@ import '../../profile_page/pages/profile_page.dart';
 import '../../store_page/pages/store_page.dart';
 import '../controller/root_page_controller.dart';
 import 'widgets/bottom_nav_bar_widget.dart';
-import 'widgets/welcome_popup.dart';
 
 class RootPage extends StatefulWidget {
   const RootPage({
@@ -45,11 +44,14 @@ class _RootPageState extends State<RootPage> {
     getCameras();
     userController.getUserActivityList();
 
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      if (widget.popupType == "welcome") {
-        welcomePopup(context);
-      }
-    });
+    SchedulerBinding.instance.addPostFrameCallback(
+      (timeStamp) {
+        // showing popups while user opens the app
+
+        userController.showWelcomePopup(
+            popupType: widget.popupType, context: context);
+      },
+    );
   }
 
   getCameras() async {

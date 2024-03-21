@@ -5,5 +5,6 @@ class UserEndPoints {
   static const saveDeviceToken = "/api/v1/user/updateFirebaseID";
   static const editUserDetails = "/api/v1/user/editProfile";
   static const getUserActivities = "/api/v1/circle/getUserActivities";
+  static const showProductPopup = "/api/v1/user/showPopUpForCubes";
   static const deleteAccountApi = "/api/v1/user/restoreUserAccount";
 }
