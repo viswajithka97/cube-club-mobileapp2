@@ -21,9 +21,12 @@ import '../models/user_model.dart';
 import '../onboarding/pages/collect_user_details_page.dart';
 import '../onboarding/pages/login_page.dart';
 import '../root_page/pages/root_page.dart';
+import '../root_page/pages/widgets/welcome_popup.dart';
 import '../utils/api_services.dart';
 import '../utils/common_widgets.dart';
+import '../utils/cube_welcome_popup.dart';
 import '../utils/global.dart';
+import '../warranty_flow/model/my_products_model.dart';
 
 class UserController extends GetxController {
   var otp = ''.obs;
@@ -36,6 +39,10 @@ class UserController extends GetxController {
   var userActivityList = <GetActivityList>[].obs;
 
   // var userConfig = UserConfig().obs;
+
+  // show product popup
+
+  List<MyproductsModel> myproductsModel = [];
 
   var deviceType = 'android';
 
@@ -363,6 +370,46 @@ class UserController extends GetxController {
       backgroundColor: primaryBGBlack,
     );
     ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
+  }
+
+  Future showWelcomePopup(
+      {required String popupType, required BuildContext context}) async {
+    log("showPopUpForCube called");
+    try {
+      GetStorage getStorage = GetStorage();
+      var userId = getStorage.read('user_id');
+      var payload = {
+        "api_name": "showPopUpForCube",
+        "user_id": userId,
+      };
+      log(payload.toString());
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: UserEndPoints.showProductPopup,
+        params: payload,
+      );
+      if (response != null) {
+        log("getMyProducts_res" + response.toString());
+        final jsonMap = json.decode(response);
+        myproductsModel = List<MyproductsModel>.from(
+          jsonMap["data"].map(
+            (x) => MyproductsModel.fromJson(x),
+          ),
+        );
+
+        if (popupType != "" && myproductsModel.isNotEmpty) {
+          // new user + claime warranty popup
+          showWelome_ProductPopup(myproductsModel);
+          // if (myproductsModel.isNotEmpty) {}
+        } else if (myproductsModel.isNotEmpty) {
+          // show product claim cashback popup
+        } else {
+          // new user
+          welcomePopup(context);
+        }
+        update();
+        return true;
+      }
+    } catch (e) {}
   }
 
   logOutFun() {
