@@ -64,7 +64,7 @@ class CompleteWeightDataPage extends StatelessWidget {
                                   Row(
                                     children: [
                                       Text(
-                                        model.data!.weight!.toString(),
+                                        "${model.data!.weight}",
                                         style: TextStyle(
                                           fontWeight: FontWeight.w600,
                                           fontSize: 24,
