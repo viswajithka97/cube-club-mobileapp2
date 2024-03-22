@@ -51,7 +51,7 @@ class HomeController extends GetxController {
 
   Future getExpertFeed({bool isFromLike = false}) async {
     try {
-      if (isFromLike == false) {
+      if (isFromLike == false && expertFeedData.isEmpty) {
         isFeedLoading.value = true;
       }
       isLikedPostModel.clear();
@@ -102,7 +102,7 @@ class HomeController extends GetxController {
 
   Future getClubFeed({bool isLiked = false}) async {
     try {
-      if (isLiked == false) {
+      if (isLiked == false && clubFeedData.isEmpty) {
         isCubeFeedLoading.value = true;
       }
       isLikedPostModel1.clear();
