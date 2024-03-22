@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:Dopamine.fit/connect_sdk/controller/connect_sdk_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -24,21 +22,9 @@ class SdkValuesWidget extends StatelessWidget {
                 title1: "BMI",
                 title2: "FAT(%)",
                 title3: "BMR(Kcal/day)",
-                value1: Platform.isAndroid
-                    ? connectSdkController
-                        .weightDataAndroid.value.bodyFatData!.bmi
-                        .toString()
-                    : connectSdkController.weightDataios.value.bmi.toString(),
-                value2: Platform.isAndroid
-                    ? connectSdkController
-                        .weightDataAndroid.value.bodyFatData!.bfr
-                        .toString()
-                    : connectSdkController.weightDataios.value.bfr.toString(),
-                value3: Platform.isAndroid
-                    ? connectSdkController
-                        .weightDataAndroid.value.bodyFatData!.bmr
-                        .toString()
-                    : connectSdkController.weightDataios.value.bmr.toString(),
+                value1: connectSdkController.weightData.value.bmi.toString(),
+                value2: connectSdkController.weightData.value.bfr.toString(),
+                value3: connectSdkController.weightData.value.bmr.toString(),
                 stats1: "stats1",
                 stats2: "stats2",
                 stats3: "stats3",
@@ -48,22 +34,10 @@ class SdkValuesWidget extends StatelessWidget {
                 title1: "Water(%)",
                 title2: "Body Age",
                 title3: "Muscle(%)",
-                value1: Platform.isAndroid
-                    ? connectSdkController
-                        .weightDataAndroid.value.bodyFatData!.vwc
-                        .toString()
-                    : connectSdkController.weightDataios.value.vwc.toString(),
-                value2: Platform.isAndroid
-                    ? connectSdkController
-                        .weightDataAndroid.value.bodyFatData!.bodyAge
-                        .toString()
-                    : connectSdkController.weightDataios.value.physicalAge
-                        .toString(),
-                value3: Platform.isAndroid
-                    ? connectSdkController
-                        .weightDataAndroid.value.bodyFatData!.rom
-                        .toString()
-                    : connectSdkController.weightDataios.value.rom.toString(),
+                value1: connectSdkController.weightData.value.vwc.toString(),
+                value2: connectSdkController.weightData.value.physicalAge
+                    .toString(),
+                value3: connectSdkController.weightData.value.rom.toString(),
                 stats1: "stats1",
                 stats2: "stats2",
                 stats3: "stats3",
@@ -73,21 +47,9 @@ class SdkValuesWidget extends StatelessWidget {
                 title1: "Obesity(%)",
                 title2: "Visceral Fat(%)",
                 title3: "Protein(%)",
-                value1: Platform.isAndroid
-                    ? connectSdkController
-                        .weightDataAndroid.value.bodyFatData!.sfr
-                        .toString()
-                    : connectSdkController.weightDataios.value.sfr.toString(),
-                value2: Platform.isAndroid
-                    ? connectSdkController
-                        .weightDataAndroid.value.bodyFatData!.uvi
-                        .toString()
-                    : connectSdkController.weightDataios.value.uvi.toString(),
-                value3: Platform.isAndroid
-                    ? connectSdkController
-                        .weightDataAndroid.value.bodyFatData!.pp
-                        .toString()
-                    : connectSdkController.weightDataios.value.pp.toString(),
+                value1: connectSdkController.weightData.value.sfr.toString(),
+                value2: connectSdkController.weightData.value.uvi.toString(),
+                value3: connectSdkController.weightData.value.pp.toString(),
                 stats1: "stats1",
                 stats2: "stats2",
                 stats3: "stats3",

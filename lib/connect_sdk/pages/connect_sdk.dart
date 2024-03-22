@@ -18,7 +18,7 @@ class ConnectSDK extends StatefulWidget {
 }
 
 class _ConnectSDKState extends State<ConnectSDK> {
-  final connectSdkController = Get.put(ConnectSDKController());
+  final connectSdkController = Get.find<ConnectSDKController>();
 
   @override
   void initState() {
@@ -28,64 +28,62 @@ class _ConnectSDKState extends State<ConnectSDK> {
 
   @override
   Widget build(BuildContext context) {
-    return Builder(builder: (context) {
-      return Scaffold(
-        backgroundColor: transparent,
-        body: Stack(
-          children: [
-            _BodyWidget(connectSdkController: connectSdkController),
-            // rive animation widget
+    return Scaffold(
+      backgroundColor: transparent,
+      body: Stack(
+        children: [
+          _BodyWidget(connectSdkController: connectSdkController),
+          // rive animation widget
 
-            Align(
-                alignment: Alignment.topCenter,
-                child: WeightRiveWidget(
-                    connectSdkController: connectSdkController)),
-
-            // weight ui widget
-            Align(
+          Align(
               alignment: Alignment.topCenter,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Column(
-                  children: [
-                    Gap(kToolbarHeight),
-                    Stack(
-                      children: [
-                        Align(
-                          alignment: Alignment.center,
-                          child: Text(
-                            "Smart Devices",
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 24,
-                              color: kblack,
-                              letterSpacing: -0.4,
-                            ),
+              child:
+                  WeightRiveWidget(connectSdkController: connectSdkController)),
+
+          // weight ui widget
+          Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Column(
+                children: [
+                  Gap(kToolbarHeight),
+                  Stack(
+                    children: [
+                      Align(
+                        alignment: Alignment.center,
+                        child: Text(
+                          "Smart Devices",
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 24,
+                            color: kblack,
+                            letterSpacing: -0.4,
                           ),
                         ),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: Icon(Icons.info_outline).paddingOnly(top: 6),
-                        ),
-                      ],
-                    ),
-                    Gap(24),
-                    GetBuilder<ConnectSDKController>(
-                      id: "connect",
-                      builder: (controller) {
-                        return controller.isConnected
-                            ? SDKConnectedWidget()
-                            : SDKDisableWidget();
-                      },
-                    )
-                  ],
-                ),
+                      ),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Icon(Icons.info_outline).paddingOnly(top: 6),
+                      ),
+                    ],
+                  ),
+                  Gap(24),
+                  GetBuilder<ConnectSDKController>(
+                    id: "connect",
+                    builder: (controller) {
+                      return controller.isConnected
+                          ? SDKConnectedWidget()
+                          : SDKDisableWidget();
+                    },
+                  )
+                ],
               ),
             ),
-          ],
-        ),
-      );
-    });
+          ),
+        ],
+      ),
+    );
   }
 }
 

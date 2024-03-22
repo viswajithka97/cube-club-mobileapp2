@@ -57,7 +57,9 @@ class SDKConnectedWidget extends StatelessWidget {
         kheight10,
         FittedBox(
           child: KContainer(
-            ontap: () {},
+            ontap: () {
+              sdkController.createSdkTrack();
+            },
             borderRadius: BorderRadius.circular(24),
             color: kblack,
             padding: EdgeInsets.symmetric(vertical: 8, horizontal: 30),

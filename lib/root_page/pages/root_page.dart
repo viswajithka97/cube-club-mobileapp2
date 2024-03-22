@@ -2,6 +2,7 @@
 
 import 'dart:developer';
 
+import 'package:Dopamine.fit/connect_sdk/controller/connect_sdk_controller.dart';
 import 'package:camera/camera.dart';
 import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +39,7 @@ class _RootPageState extends State<RootPage> {
 
   final rootPageController = Get.put(RootPageController());
   final userController = Get.find<UserController>();
+  final sdkController = Get.find<ConnectSDKController>();
 
   final _widgetList = [
     const HomePage(),
@@ -54,6 +56,7 @@ class _RootPageState extends State<RootPage> {
       (timeStamp) {
         getCameras();
         userController.getUserActivityList();
+        sdkController.getTrackData();
         // showing popups while user opens the app
 
         userController.showWelcomePopup(

@@ -1,4 +1,4 @@
-class WeightDataiOsModel {
+class WeightDataModel {
   String? vwc;
   String? physicalAge;
   String? weightUnit;
@@ -12,7 +12,7 @@ class WeightDataiOsModel {
   String? bmr;
   String? bfr;
 
-  WeightDataiOsModel({
+  WeightDataModel({
     this.vwc,
     this.physicalAge,
     this.weightUnit,
@@ -27,8 +27,8 @@ class WeightDataiOsModel {
     this.bfr,
   });
 
-  factory WeightDataiOsModel.fromJson(Map<String, dynamic> json) =>
-      WeightDataiOsModel(
+  factory WeightDataModel.fromJson(Map<String, dynamic> json) =>
+      WeightDataModel(
         vwc: json["vwc"],
         physicalAge: json["physicalAge"],
         weightUnit: json["weightUnit"],
@@ -57,4 +57,21 @@ class WeightDataiOsModel {
         "bmr": bmr,
         "bfr": bfr,
       };
+
+  Map<String, dynamic> toMap() {
+    return <String, dynamic>{
+      "vwc": vwc,
+      "physicalAge": physicalAge,
+      "weightUnit": weightUnit,
+      "rom": rom,
+      "weight": weight,
+      "bmi": bmi,
+      "sfr": sfr,
+      "uvi": uvi,
+      "pp": pp,
+      "bm": bm,
+      "bmr": bmr,
+      "bfr": bfr,
+    };
+  }
 }

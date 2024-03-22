@@ -44,7 +44,6 @@ class ApiServices {
       );
       log("Status Code: ${response.statusCode}");
       log("Status Code: ${response.statusMessage}");
-      log("Status Code: ${response.data}");
       final data = json.decode(response.data);
 
       final status_msg = data["msg"].toString();

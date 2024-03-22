@@ -8,7 +8,9 @@ import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:rive/rive.dart';
 
+import '../../core/api_end_points/connect_sdk_end_points.dart';
 import '../../core/asset_images.dart';
+import '../../utils/api_services.dart';
 import '../models/data_send_model.dart';
 import '../models/weight_data_model.dart';
 import '../models/weight_data_model_android.dart';
@@ -17,8 +19,10 @@ class ConnectSDKController extends GetxController {
   final userController = Get.find<UserController>();
   static const platform = MethodChannel('flutter/dopamine');
   bool isConnected = false;
+  Map<String, dynamic> data = {};
 
-  var weightDataios = WeightDataiOsModel().obs;
+  var weightDataios = WeightDataModel().obs;
+  var weightData = WeightDataModel().obs;
   var weightDataAndroid = WeightDataAndroidModel().obs;
 
   StateMachineController? riveController;
@@ -86,15 +90,44 @@ class ConnectSDKController extends GetxController {
 
           weightDataAndroid.value = WeightDataAndroidModel.fromJson(json);
           end_value = weightDataAndroid.value.actualWeight!;
+
+          data = WeightDataModel(
+            vwc: weightDataAndroid.value.bodyFatData!.vwc.toString(),
+            physicalAge:
+                weightDataAndroid.value.bodyFatData!.bodyAge.toString(),
+            rom: weightDataAndroid.value.bodyFatData!.rom.toString(),
+            weight: weightDataAndroid.value.actualWeight,
+            bmi: weightDataAndroid.value.bodyFatData!.bmi.toString(),
+            sfr: weightDataAndroid.value.bodyFatData!.sfr.toString(),
+            uvi: weightDataAndroid.value.bodyFatData!.uvi.toString(),
+            pp: weightDataAndroid.value.bodyFatData!.pp.toString(),
+            bm: weightDataAndroid.value.bodyFatData!.bm.toString(),
+            bmr: weightDataAndroid.value.bodyFatData!.bmr.toString(),
+            bfr: weightDataAndroid.value.bodyFatData!.bfr.toString(),
+          ).toMap();
+          weightData.value = WeightDataModel.fromJson(data);
           update(["count"]);
         } else {
           log("weight scale data \n$json");
-          weightDataios.value = WeightDataiOsModel.fromJson(json);
+          weightDataios.value = WeightDataModel.fromJson(json);
           end_value = weightDataios.value.weight!;
+          data = WeightDataModel(
+            vwc: weightDataios.value.vwc.toString(),
+            physicalAge: weightDataios.value.physicalAge.toString(),
+            rom: weightDataios.value.rom.toString(),
+            weight: weightDataAndroid.value.actualWeight,
+            bmi: weightDataios.value.bmi.toString(),
+            sfr: weightDataios.value.sfr.toString(),
+            uvi: weightDataios.value.uvi.toString(),
+            pp: weightDataios.value.pp.toString(),
+            bm: weightDataios.value.bm.toString(),
+            bmr: weightDataios.value.bmr.toString(),
+            bfr: weightDataios.value.bfr.toString(),
+          ).toMap();
+          weightData.value = WeightDataModel.fromJson(data);
           update(["count"]);
-
-          // data = result.toString();
         }
+
         isConnected = true;
         update(["value"]);
         update(["connect"]);
@@ -103,6 +136,65 @@ class ConnectSDKController extends GetxController {
       });
     } on PlatformException catch (e) {
       print(e);
+    }
+  }
+
+  Future<bool> createSdkTrack() async {
+    var params = {
+      "user_id": userController.user.value.userId,
+      "api_name": "createTrackUser",
+      "tracker_type": "scale",
+      "data": data,
+      // "is_add": 1,
+    };
+
+    log(params.toString());
+    final response = await ApiServices().apiPostMethod(
+      apiUrl: ConnectSdkEndPoints.addSdkData,
+      params: params,
+    );
+
+    log(response.toString());
+
+    if (response != null) {
+      return true;
+    }
+    return false;
+  }
+
+  Future getTrackData() async {
+    try {
+      var params = {
+        "user_id": userController.user.value.userId,
+        "api_name": "createTrackUser",
+        "tracker_type": "scale",
+        "is_fetch": 1,
+      };
+
+      log(params.toString());
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: ConnectSdkEndPoints.addSdkData,
+        params: params,
+      );
+
+      if (response != null) {
+        log("get track data " + response.toString());
+        final jsonMap = json.decode(response);
+
+        if (jsonMap["data"] != []) {
+          weightData.value =
+              WeightDataModel.fromJson(jsonMap["data"][0]["data"]);
+          isConnected = true;
+
+          end_value = weightData.value.weight!;
+          update(["value"]);
+          update(["connect"]);
+          return true;
+        }
+      }
+      return false;
+    } catch (e, stackTrace) {
+      log("error in get track data => $e \n", stackTrace: stackTrace);
     }
   }
 
