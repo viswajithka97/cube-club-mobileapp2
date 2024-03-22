@@ -11,6 +11,7 @@ import 'package:rive/rive.dart';
 import '../../core/asset_images.dart';
 import '../models/data_send_model.dart';
 import '../models/weight_data_model.dart';
+import '../models/weight_data_model_android.dart';
 
 class ConnectSDKController extends GetxController {
   final userController = Get.find<UserController>();
@@ -18,6 +19,7 @@ class ConnectSDKController extends GetxController {
   bool isConnected = false;
 
   var weightDataios = WeightDataiOsModel().obs;
+  var weightDataAndroid = WeightDataAndroidModel().obs;
 
   StateMachineController? riveController;
   SMIInput<bool>? triggerInput;
@@ -80,6 +82,10 @@ class ConnectSDKController extends GetxController {
           // final unit = json['weightUnit'];
           // data = "$finalWeight $unit" "${json.toString()}";
           log("weight scale data \n$result");
+
+          weightDataAndroid.value = WeightDataAndroidModel.fromJson(json);
+          end_value = weightDataAndroid.value.actualWeight!;
+          update(["count"]);
         } else {
           log("weight scale data \n$json");
           weightDataios.value = WeightDataiOsModel.fromJson(json);

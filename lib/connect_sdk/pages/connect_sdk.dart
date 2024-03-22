@@ -66,7 +66,7 @@ class _ConnectSDKState extends State<ConnectSDK> {
                         ),
                       ],
                     ),
-                    Gap(6),
+                    Gap(24),
                     GetBuilder<ConnectSDKController>(
                       id: "connect",
                       builder: (controller) {
@@ -245,6 +245,8 @@ class _SDKConnectedWidget extends StatelessWidget {
             ],
           ),
         ),
+        kheight10,
+
         FittedBox(
           child: KContainer(
             ontap: () {},
@@ -264,16 +266,7 @@ class _SDKConnectedWidget extends StatelessWidget {
             ),
           ),
         ),
-        kheight8,
-        Text(
-          "Kg",
-          style: TextStyle(
-            color: kwhite,
-            fontWeight: FontWeight.w700,
-            fontSize: 14,
-            letterSpacing: -0.4,
-          ),
-        ),
+        // kheight,
       ],
     );
   }
@@ -320,18 +313,35 @@ class _WeightCountWidget extends StatelessWidget {
     return GetBuilder<ConnectSDKController>(
       id: "count",
       builder: (controller) {
-        return Text(
-          // begin: 0,
-          // end: controller.end_value,
-          // duration: Duration(seconds: 3),
-          // separator: '.',
-          controller.end_value.toString(),
-          style: TextStyle(
-            fontSize: 64,
-            fontWeight: FontWeight.w700,
-            color: kblack,
-            letterSpacing: -0.4,
-          ),
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            kwidth10,
+            Text(
+              // begin: 0,
+              // end: controller.end_value,
+              // duration: Duration(seconds: 3),
+              // separator: '.',
+              controller.end_value.toString(),
+              style: TextStyle(
+                fontSize: 64,
+                fontWeight: FontWeight.w700,
+                color: kblack,
+                fontFamily: poppinsFont,
+                letterSpacing: -0.4,
+              ),
+            ),
+            kwidth8,
+            Text(
+              "Kg",
+              style: TextStyle(
+                color: kwhite,
+                fontWeight: FontWeight.w700,
+                fontSize: 14,
+                letterSpacing: -0.4,
+              ),
+            ),
+          ],
         );
       },
     );

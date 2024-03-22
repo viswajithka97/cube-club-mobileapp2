@@ -82,7 +82,7 @@ class _IntroVideoPageState extends State<IntroVideoPage>
               aspectRatio: _controller.value.aspectRatio,
               child: _controller.value.isInitialized
                   ? VideoPlayer(_controller)
-                  : CircularProgressIndicator.adaptive(),
+                  : Center(child: CircularProgressIndicator.adaptive()),
             ),
           ),
         ),

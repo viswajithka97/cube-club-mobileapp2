@@ -35,10 +35,10 @@ public final class MainActivity extends FlutterActivity {
                                 Intent myIntent = new Intent(this, BlutoothActivity.class);
 
                                 // Hardcoded values
-                                int gender = 1; // 1 for male, 2 for female
-                                int age = 26; // Age value
-                                int heightCm = 166; // Height in centimeters
-
+                               int gender = call.argument("gender"); // 1 for male, 2 for female
+                                int age = call.argument("age"); // Age value
+                                int heightCm = call.argument("height"); 
+                                
                                 // Add extras to the intent
                                 myIntent.putExtra("gender", gender);
                                 myIntent.putExtra("age", age);
