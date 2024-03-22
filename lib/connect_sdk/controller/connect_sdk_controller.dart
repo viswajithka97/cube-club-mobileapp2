@@ -11,6 +11,7 @@ import 'package:rive/rive.dart';
 import '../../core/api_end_points/connect_sdk_end_points.dart';
 import '../../core/asset_images.dart';
 import '../../utils/api_services.dart';
+import '../models/complete_weight_data_model.dart';
 import '../models/data_send_model.dart';
 import '../models/weight_data_model.dart';
 import '../models/weight_data_model_android.dart';
@@ -23,6 +24,8 @@ class ConnectSDKController extends GetxController {
 
   var weightDataios = WeightDataModel().obs;
   var weightData = WeightDataModel().obs;
+
+  var completeWeightData = <CompleteWeightDataModel>[];
   var weightDataAndroid = WeightDataAndroidModel().obs;
 
   StateMachineController? riveController;
@@ -202,6 +205,40 @@ class ConnectSDKController extends GetxController {
       return false;
     } catch (e, stackTrace) {
       log("error in get track data => $e \n", stackTrace: stackTrace);
+    }
+  }
+
+  Future getFullTrackData() async {
+    try {
+      var params = {
+        "user_id": userController.user.value.userId,
+        "api_name": "createTrackUser",
+        "tracker_type": "scale",
+        "is_fetch": 2,
+      };
+
+      log(params.toString());
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: ConnectSdkEndPoints.addSdkData,
+        params: params,
+      );
+
+      if (response != null) {
+        log("get full track data " + response.toString());
+        final jsonMap = json.decode(response);
+
+        completeWeightData = List<CompleteWeightDataModel>.from(
+          jsonMap["data"].map(
+            (x) => CompleteWeightDataModel.fromJson(x),
+          ),
+        );
+
+        update(["complete_weight_data"]);
+        return true;
+      }
+      return false;
+    } catch (e, stackTrace) {
+      log("error in get full track data => $e \n", stackTrace: stackTrace);
     }
   }
 

@@ -6,6 +6,7 @@ import '../../../core/asset_images.dart';
 import '../../../core/constants.dart';
 import '../../../utils/common_widgets.dart';
 import '../../controller/connect_sdk_controller.dart';
+import '../list_full_weight_data.dart';
 import 'weight_show_widget.dart';
 
 class SDKConnectedWidget extends StatelessWidget {
@@ -31,7 +32,13 @@ class SDKConnectedWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               KContainer(
-                ontap: () {},
+                ontap: () {
+                  sdkController.getFullTrackData();
+                  Get.to(
+                    () => CompleteWeightDataPage(),
+                    transition: Transition.cupertino,
+                  );
+                },
                 height: 48,
                 width: 48,
                 padding: EdgeInsets.all(10),
