@@ -1,12 +1,12 @@
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/home_page/controller/home_controller.dart';
-import 'package:Dopamine.fit/test_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../../core/constants.dart';
+import '../../cube_bot/pages/cube_bot_page.dart';
 import 'club_post_view.dart';
 import 'experts_post_view.dart';
 import 'leaderboard_page.dart';
@@ -75,12 +75,8 @@ class _HomePageState extends State<HomePage>
                 actions: [
                   GestureDetector(
                     onTap: () {
-                      // Get.to(
-                      //   () => CubeBotPage(),
-                      //   transition: Transition.cupertino,
-                      // );
                       Get.to(
-                        () => MyHomePage(),
+                        () => CubeBotPage(),
                         transition: Transition.cupertino,
                       );
                     },
