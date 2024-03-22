@@ -139,27 +139,34 @@ class ConnectSDKController extends GetxController {
     }
   }
 
-  Future<bool> createSdkTrack() async {
-    var params = {
-      "user_id": userController.user.value.userId,
-      "api_name": "createTrackUser",
-      "tracker_type": "scale",
-      "data": data,
-      // "is_add": 1,
-    };
+  Future createSdkTrack() async {
+    try {
+      var params = isConnected
+          ? {
+              "user_id": userController.user.value.userId,
+              "api_name": "createTrackUser",
+              "tracker_type": "scale",
+              "data": data,
+            }
+          : {
+              "user_id": userController.user.value.userId,
+              "api_name": "createTrackUser",
+              "tracker_type": "scale",
+              "data": data,
+              "is_add": 1,
+            };
 
-    log(params.toString());
-    final response = await ApiServices().apiPostMethod(
-      apiUrl: ConnectSdkEndPoints.addSdkData,
-      params: params,
-    );
+      log("add track data " + params.toString());
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: ConnectSdkEndPoints.addSdkData,
+        params: params,
+      );
 
-    log(response.toString());
-
-    if (response != null) {
-      return true;
+      log(response.toString());
+      return false;
+    } catch (e, stackTrace) {
+      log("error while adding track data $e \n", stackTrace: stackTrace);
     }
-    return false;
   }
 
   Future getTrackData() async {
