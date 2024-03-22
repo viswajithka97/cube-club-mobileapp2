@@ -1,59 +1,119 @@
-enum BmiCategory { underweight, normal, overweight, obese }
+enum BmiCategory { low, healthy, high, obese }
 
-enum FatCategory { low, normal, high }
+enum FatCategory { low, healthy, high, obese }
+
+enum MuscleMassCategory { low, healthy, high }
+
+enum VisceralFatCategory { low, healthy, high, obese }
+
+enum BoneMassCategory { low, healthy, high }
+
+enum BodyWaterCategory { low, healthy, high }
+
+enum BmrCategory { low, healthy, high }
+
+enum ObesityCategory { normal, overweight, obese }
+
+enum ProteinCategory { low, healthy, high }
 
 enum VwcCategory { low, normal, high }
 
 enum BodyAgeCategory { younger, same, older }
 
-enum MuscleMassCategory { low, normal, high }
-
-enum ObesityCategory { normal, overweight, obese }
-
-enum VisceralFatCategory { healthy, elevated }
-
-enum ProteinCategory { low, normal, high }
-
-enum BmrCategory { low, normal, high }
-
 Map<String, String> categorizeBMI(double bmi) {
-  if (bmi < 18.5)
-    return {'category': BmiCategory.underweight.toString(), 'color': 'orange'};
-  if (bmi < 25)
-    return {'category': BmiCategory.normal.toString(), 'color': 'green'};
-  if (bmi < 30)
-    return {'category': BmiCategory.overweight.toString(), 'color': 'orange'};
-  return {'category': BmiCategory.obese.toString(), 'color': 'red'};
+  if (bmi < 18.5) {
+    return {'category': BmiCategory.low.toString(), 'color': 'orange'};
+  } else if (bmi < 25) {
+    return {'category': BmiCategory.healthy.toString(), 'color': 'green'};
+  } else if (bmi < 30) {
+    return {'category': BmiCategory.high.toString(), 'color': 'orange'};
+  } else {
+    return {'category': BmiCategory.obese.toString(), 'color': 'red'};
+  }
 }
 
 Map<String, String> categorizeFat(double fatPercentage, int gender) {
   if (gender == 0) {
     // Female
-    if (fatPercentage < 20)
+    if (fatPercentage < 21) {
       return {'category': FatCategory.low.toString(), 'color': 'orange'};
-    if (fatPercentage <= 30)
-      return {'category': FatCategory.normal.toString(), 'color': 'green'};
-    return {'category': FatCategory.high.toString(), 'color': 'red'};
+    } else if (fatPercentage <= 31) {
+      return {'category': FatCategory.healthy.toString(), 'color': 'green'};
+    } else if (fatPercentage <= 39) {
+      return {'category': FatCategory.high.toString(), 'color': 'orange'};
+    } else {
+      return {'category': FatCategory.obese.toString(), 'color': 'red'};
+    }
   } else {
     // Male
-    if (fatPercentage < 13)
+    if (fatPercentage < 14) {
       return {'category': FatCategory.low.toString(), 'color': 'orange'};
-    if (fatPercentage <= 20)
-      return {'category': FatCategory.normal.toString(), 'color': 'green'};
-    return {'category': FatCategory.high.toString(), 'color': 'red'};
+    } else if (fatPercentage <= 24) {
+      return {'category': FatCategory.healthy.toString(), 'color': 'green'};
+    } else if (fatPercentage <= 31) {
+      return {'category': FatCategory.high.toString(), 'color': 'orange'};
+    } else {
+      return {'category': FatCategory.obese.toString(), 'color': 'red'};
+    }
+  }
+}
+
+Map<String, String> categorizeMuscleMass(double muscleMass) {
+  if (muscleMass < 30) {
+    return {'category': MuscleMassCategory.low.toString(), 'color': 'orange'};
+  } else if (muscleMass <= 40) {
+    return {
+      'category': MuscleMassCategory.healthy.toString(),
+      'color': 'green'
+    };
+  } else {
+    return {'category': MuscleMassCategory.high.toString(), 'color': 'red'};
+  }
+}
+
+Map<String, String> categorizeVisceralFat(int visceralFat) {
+  if (visceralFat < 10) {
+    return {'category': VisceralFatCategory.low.toString(), 'color': 'orange'};
+  } else if (visceralFat <= 14) {
+    return {
+      'category': VisceralFatCategory.healthy.toString(),
+      'color': 'green'
+    };
+  } else if (visceralFat <= 30) {
+    return {'category': VisceralFatCategory.high.toString(), 'color': 'orange'};
+  } else {
+    return {'category': VisceralFatCategory.obese.toString(), 'color': 'red'};
   }
 }
 
 Map<String, String> categorizeBMR(double bmr) {
-  if (bmr < 1200) {
-    // Assuming 1200 as a low threshold for BMR, typically for women.
+  if (bmr < 1472) {
     return {'category': BmrCategory.low.toString(), 'color': 'orange'};
-  } else if (bmr <= 1800) {
-    // Assuming 1800 as a high threshold for BMR, typically for women, and a normal threshold for men.
-    return {'category': BmrCategory.normal.toString(), 'color': 'green'};
+  } else if (bmr <= 1627) {
+    return {'category': BmrCategory.healthy.toString(), 'color': 'green'};
   } else {
-    // Above 1800 considered high, typically for men or highly active individuals.
     return {'category': BmrCategory.high.toString(), 'color': 'red'};
+  }
+}
+
+Map<String, String> categorizeObesity(double bmi) {
+  if (bmi < 25)
+    return {'category': ObesityCategory.normal.toString(), 'color': 'green'};
+  if (bmi < 30)
+    return {
+      'category': ObesityCategory.overweight.toString(),
+      'color': 'orange'
+    };
+  return {'category': ObesityCategory.obese.toString(), 'color': 'red'};
+}
+
+Map<String, String> categorizeProtein(double proteinPercentage) {
+  if (proteinPercentage < 16) {
+    return {'category': ProteinCategory.low.toString(), 'color': 'orange'};
+  } else if (proteinPercentage <= 20) {
+    return {'category': ProteinCategory.healthy.toString(), 'color': 'green'};
+  } else {
+    return {'category': ProteinCategory.high.toString(), 'color': 'red'};
   }
 }
 
@@ -73,41 +133,7 @@ Map<String, String> categorizeBodyAge(int bodyAge, int chronologicalAge) {
   return {'category': BodyAgeCategory.older.toString(), 'color': 'orange'};
 }
 
-Map<String, String> categorizeMuscleMass(double muscleMass) {
-  if (muscleMass < 75)
-    return {'category': MuscleMassCategory.low.toString(), 'color': 'orange'};
-  if (muscleMass <= 90)
-    return {'category': MuscleMassCategory.normal.toString(), 'color': 'green'};
-  return {'category': MuscleMassCategory.high.toString(), 'color': 'red'};
-}
 
-Map<String, String> categorizeObesity(double bmi) {
-  if (bmi < 25)
-    return {'category': ObesityCategory.normal.toString(), 'color': 'green'};
-  if (bmi < 30)
-    return {
-      'category': ObesityCategory.overweight.toString(),
-      'color': 'orange'
-    };
-  return {'category': ObesityCategory.obese.toString(), 'color': 'red'};
-}
-
-Map<String, String> categorizeVisceralFat(int visceralFat) {
-  if (visceralFat <= 12)
-    return {
-      'category': VisceralFatCategory.healthy.toString(),
-      'color': 'green'
-    };
-  return {
-    'category': VisceralFatCategory.elevated.toString(),
-    'color': 'orange'
-  };
-}
-
-Map<String, String> categorizeProtein(double proteinPercentage) {
-  if (proteinPercentage < 12)
-    return {'category': ProteinCategory.low.toString(), 'color': 'orange'};
-  if (proteinPercentage <= 20)
-    return {'category': ProteinCategory.normal.toString(), 'color': 'green'};
-  return {'category': ProteinCategory.high.toString(), 'color': 'red'};
-}
+// Note: The categories for Bone Mass and Body Water % are not implemented
+// here as their initial implementations were not provided. They can be
+// implemented similarly based on the provided thresholds.

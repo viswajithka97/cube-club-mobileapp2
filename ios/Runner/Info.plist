@@ -65,7 +65,7 @@
 		<key>NSMicrophoneUsageDescription</key>
 		<string>App wants to use your microphone</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>App requires to access your photo library to allow you to take a photo of your id to process your request</string>
+		<string>App requires access to your photo library to allow you to pick photos and videos for processing your request.</string>
 		<key>NSBluetoothPeripheralUsageDescription</key>
 		<string>Our app uses Bluetooth to connect to nearby devices.</string>
 		<key>NSBluetoothAlwaysUsageDescription</key>

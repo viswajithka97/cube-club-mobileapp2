@@ -30,7 +30,7 @@ class ConnectSDKController extends GetxController {
 
   StateMachineController? riveController;
   SMIInput<bool>? triggerInput;
-  double end_value = 70;
+  double end_value = 0;
 
   checkBluetoothPermission() async {
     await [

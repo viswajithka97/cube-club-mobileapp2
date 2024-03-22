@@ -1,5 +1,6 @@
 import 'package:Dopamine.fit/connect_sdk/controller/connect_sdk_controller.dart';
 import 'package:Dopamine.fit/connect_sdk/pages/widgets/sdk_values_widget.dart';
+import 'package:Dopamine.fit/connect_sdk/pages/widgets/show_metrics_info.dart';
 import 'package:Dopamine.fit/core/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -62,10 +63,15 @@ class _ConnectSDKState extends State<ConnectSDK> {
                           ),
                         ),
                       ),
-                      // Align(
-                      //   alignment: Alignment.centerRight,
-                      //   child: Icon(Icons.info_outline).paddingOnly(top: 6),
-                      // ),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: GestureDetector(
+                            onTap: () {
+                              openMetricsInfoSheet(context);
+                            },
+                            child:
+                                Icon(Icons.info_outline).paddingOnly(top: 6)),
+                      ),
                     ],
                   ),
                   Gap(24),
