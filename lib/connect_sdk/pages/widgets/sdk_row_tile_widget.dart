@@ -107,6 +107,7 @@ class _TextTileWidget extends StatelessWidget {
         horizontal: 16,
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text(
             title,
@@ -116,6 +117,7 @@ class _TextTileWidget extends StatelessWidget {
               fontSize: 12,
               letterSpacing: -0.4,
             ),
+            textAlign: TextAlign.center,
           ),
           kheight8,
           Text(
@@ -126,6 +128,7 @@ class _TextTileWidget extends StatelessWidget {
               fontSize: 24,
               letterSpacing: -0.2,
             ),
+            textAlign: TextAlign.center,
           ),
           kheight8,
           Text(
@@ -140,6 +143,7 @@ class _TextTileWidget extends StatelessWidget {
               fontSize: 12,
               letterSpacing: -0.4,
             ),
+            textAlign: TextAlign.center,
           ),
         ],
       ),
