@@ -156,15 +156,18 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
         GetBuilder<HomeController>(
           id: "interactions",
           builder: (controller) {
-            return _LikeCommentWidget(
-              homeController: homeController,
-              widget: widget,
-              model: model,
-              commentTextController: commentTextController,
-              like_commentModel: widget.is_from == "expert"
-                  ? homeController.isLikedPostModel
-                  : homeController.isLikedPostModel1,
-            );
+            return homeController.isLikedPostModel.isEmpty ||
+                    homeController.isLikedPostModel1.isEmpty
+                ? SizedBox()
+                : _LikeCommentWidget(
+                    homeController: homeController,
+                    widget: widget,
+                    model: model,
+                    commentTextController: commentTextController,
+                    like_commentModel: widget.is_from == "expert"
+                        ? homeController.isLikedPostModel
+                        : homeController.isLikedPostModel1,
+                  );
           },
         ),
         widget.model.activityDetails!.isNotEmpty

@@ -60,6 +60,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
   @override
   void initState() {
     isPostDispose = false;
+    activityController.isSharePostClicked.value = false;
     super.initState();
 
     if (widget.is_ai == false) {
@@ -179,11 +180,13 @@ class _PostActivityPageState extends State<PostActivityPage> {
           Bounceable(
             onTap: () {
               isPostDispose = true;
-              if (_formKey.currentState!.validate()) {
-                activityController.sharePost(
-                  feedback: textController.text,
-                  context: context,
-                );
+              if (activityController.isSharePostClicked.value == false) {
+                if (_formKey.currentState!.validate()) {
+                  activityController.sharePost(
+                    feedback: textController.text,
+                    context: context,
+                  );
+                }
               }
             },
             child: Container(

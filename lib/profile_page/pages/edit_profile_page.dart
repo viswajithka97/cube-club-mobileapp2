@@ -121,6 +121,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         children: [
                           Expanded(
                             child: NewDatePicker(
+                              initialValue: dob,
                               isEndDateRequired: true,
                               onSaved: (value) {
                                 setState(() {
@@ -229,7 +230,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   "first_name": nameController.text.toString()
                 };
 
-                log(payload.toString());
+                log("edit_profile_paylod " + payload.toString());
                 userController.addUserDetails(payload);
                 Get.back();
               }
