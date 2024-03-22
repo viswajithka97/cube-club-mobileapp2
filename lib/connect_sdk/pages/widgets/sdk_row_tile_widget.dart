@@ -19,7 +19,7 @@ class SdkRowTileWidget extends StatelessWidget {
 
   final String title1, title2, title3;
   final String value1, value2, value3;
-  final String stats1, stats2, stats3;
+  final Map<String, String> stats1, stats2, stats3;
 
   @override
   Widget build(BuildContext context) {
@@ -96,13 +96,14 @@ class _TextTileWidget extends StatelessWidget {
     required this.stats,
   });
 
-  final String title, value, stats;
+  final String title, value;
+  final Map<String, String> stats;
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
         vertical: 4,
-        horizontal: 20,
+        horizontal: 16,
       ),
       child: Column(
         children: [
@@ -111,7 +112,7 @@ class _TextTileWidget extends StatelessWidget {
             style: TextStyle(
               color: kblack.withOpacity(0.28),
               fontWeight: FontWeight.w600,
-              fontSize: 14,
+              fontSize: 12,
               letterSpacing: -0.4,
             ),
           ),
@@ -127,9 +128,13 @@ class _TextTileWidget extends StatelessWidget {
           ),
           kheight8,
           Text(
-            stats,
+            stats["category"]!.split(".").last,
             style: TextStyle(
-              color: Colors.green,
+              color: stats["color"]! == "orange"
+                  ? Colors.orange
+                  : stats["color"]! == "green"
+                      ? Color(0xff08C10F)
+                      : Color(0xffEC3D3D),
               fontWeight: FontWeight.w600,
               fontSize: 12,
               letterSpacing: -0.4,

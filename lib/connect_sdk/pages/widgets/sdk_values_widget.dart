@@ -1,14 +1,17 @@
 import 'package:Dopamine.fit/connect_sdk/controller/connect_sdk_controller.dart';
+import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants.dart';
+import 'calculate_data_metric.dart';
 import 'sdk_row_tile_widget.dart';
 
 class SdkValuesWidget extends StatelessWidget {
-  const SdkValuesWidget({super.key});
+  SdkValuesWidget({super.key});
 
+  final userController = Get.find<UserController>();
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -25,9 +28,13 @@ class SdkValuesWidget extends StatelessWidget {
                 value1: connectSdkController.weightData.value.bmi.toString(),
                 value2: connectSdkController.weightData.value.bfr.toString(),
                 value3: connectSdkController.weightData.value.bmr.toString(),
-                stats1: "stats1",
-                stats2: "stats2",
-                stats3: "stats3",
+                stats1: categorizeBMI(
+                    double.parse(connectSdkController.weightData.value.bmi!)),
+                stats2: categorizeFat(
+                    double.parse(connectSdkController.weightData.value.bfr!),
+                    userController.user.value.gender == "male" ? 1 : 2),
+                stats3: categorizeBMR(
+                    double.parse(connectSdkController.weightData.value.bmr!)),
               ),
               kheight16,
               SdkRowTileWidget(
@@ -38,9 +45,14 @@ class SdkValuesWidget extends StatelessWidget {
                 value2: connectSdkController.weightData.value.physicalAge
                     .toString(),
                 value3: connectSdkController.weightData.value.rom.toString(),
-                stats1: "stats1",
-                stats2: "stats2",
-                stats3: "stats3",
+                stats1: categorizeVWC(
+                    double.parse(connectSdkController.weightData.value.vwc!)),
+                stats2: categorizeBodyAge(
+                    int.parse(
+                        connectSdkController.weightData.value.physicalAge!),
+                    userController.user.value.age!),
+                stats3: categorizeMuscleMass(
+                    double.parse(connectSdkController.weightData.value.rom!)),
               ),
               kheight16,
               SdkRowTileWidget(
@@ -50,9 +62,12 @@ class SdkValuesWidget extends StatelessWidget {
                 value1: connectSdkController.weightData.value.sfr.toString(),
                 value2: connectSdkController.weightData.value.uvi.toString(),
                 value3: connectSdkController.weightData.value.pp.toString(),
-                stats1: "stats1",
-                stats2: "stats2",
-                stats3: "stats3",
+                stats1: categorizeObesity(
+                    double.parse(connectSdkController.weightData.value.sfr!)),
+                stats2: categorizeVisceralFat(
+                    int.parse(connectSdkController.weightData.value.uvi!)),
+                stats3: categorizeProtein(
+                    double.parse(connectSdkController.weightData.value.pp!)),
               ),
               Gap(Get.height / 5)
             ],
