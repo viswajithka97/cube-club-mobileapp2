@@ -17,10 +17,6 @@ class WeightCountWidget extends StatelessWidget {
           children: [
             kwidth10,
             Text(
-              // begin: 0,
-              // end: controller.end_value,
-              // duration: Duration(seconds: 3),
-              // separator: '.',
               controller.end_value.toString(),
               style: TextStyle(
                 fontSize: 64,

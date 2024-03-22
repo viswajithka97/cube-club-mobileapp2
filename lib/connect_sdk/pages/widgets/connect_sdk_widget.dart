@@ -42,7 +42,7 @@ class ConnectSdkWidget extends StatelessWidget {
         ),
         Gap(32),
         PrimaryButton(
-          title: "Fetch Data",
+          title: "Stand on Scale",
           onTap: () {
             connectSdkController.connectWeightScale();
           },
