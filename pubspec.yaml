@@ -36,21 +36,21 @@ dependencies:
   dio: ^5.4.1
   dotted_border: ^2.1.0
   dropdown_button2: ^2.3.9
-  file_picker: ^6.2.0
-  firebase_analytics: ^10.8.8
-  firebase_auth: ^4.17.7
-  firebase_core: ^2.26.0
-  firebase_crashlytics: ^3.4.17
+  file_picker: ^6.2.1
+  firebase_analytics: ^10.8.10
+  firebase_auth: ^4.17.9
+  firebase_core: ^2.27.1
+  firebase_crashlytics: ^3.4.19
   firebase_dynamic_links: ^5.4.18
-  firebase_in_app_messaging: ^0.7.4+16
-  firebase_messaging: ^14.7.18
+  firebase_in_app_messaging: ^0.7.4+18
+  firebase_messaging: ^14.7.20
   firebase_performance: ^0.9.3+16
   flutter:
     sdk: flutter
   flutter_bounceable: ^1.1.0
   flutter_displaymode: ^0.6.0
-  flutter_image_compress: ^2.1.0
-  flutter_local_notifications: ^16.3.3
+  flutter_image_compress: ^2.2.0
+  flutter_local_notifications: ^17.0.0
   flutter_staggered_animations: ^1.1.1
   flutter_svg: ^2.0.10+1
   fluttertoast: ^8.2.4
@@ -72,11 +72,11 @@ dependencies:
   permission_handler: ^11.3.0
   pod_player: ^0.2.1
   qr_code_scanner: ^1.0.1
-  rive: ^0.12.4
+  rive: ^0.13.1
   shared_preferences: ^2.2.2
   sign_in_with_apple: ^6.0.0
   smooth_page_indicator: ^1.1.0
-  socket_io_client: ^1.0.1
+  socket_io_client: ^1.0.2
   url_launcher: ^6.2.5
   video_player: ^2.8.3
   webview_flutter: ^4.7.0
