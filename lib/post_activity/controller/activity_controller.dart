@@ -99,11 +99,14 @@ class ActivityController extends GetxController {
     }
   }
 
+  var isSharePostClicked = false.obs;
+
   Future sharePost({
     required String feedback,
     required BuildContext context,
     bool isFromDispose = false,
   }) async {
+    isSharePostClicked.value = true;
     final payload = {
       "api_name": "sharePost",
       "user_id": userController.user.value.userId,
