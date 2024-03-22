@@ -14,6 +14,7 @@ class UserModel {
   String? username;
   String? gender;
   String? dob;
+  int? age;
   int? isNewuser;
   int? otpVerified;
   String? loginType;
@@ -32,40 +33,40 @@ class UserModel {
   int? dopescore;
   String? token;
 
-  UserModel({
-    this.userId,
-    this.firstName,
-    this.isCubeCustomer,
-    this.email,
-    this.isMobileVisible,
-    this.isPrivate,
-    this.mobile,
-    this.isEmailVisible,
-    this.isActive,
-    this.roleId,
-    this.username,
-    this.gender,
-    this.dob,
-    this.isNewuser,
-    this.otpVerified,
-    this.loginType,
-    this.lastLogin,
-    this.isDeleted,
-    this.totalCoins,
-    this.status,
-    this.interests,
-    this.category,
-    this.isLocationVisible,
-    this.aboutMe,
-    this.defaultLocation,
-    this.onboardingStep,
-    this.tempId,
-    this.userProfileImage,
-    this.dopescore,
-    this.token,
-    this.height = "",
-    this.weight = "",
-  });
+  UserModel(
+      {this.userId,
+      this.firstName,
+      this.isCubeCustomer,
+      this.email,
+      this.isMobileVisible,
+      this.isPrivate,
+      this.mobile,
+      this.isEmailVisible,
+      this.isActive,
+      this.roleId,
+      this.username,
+      this.gender,
+      this.dob,
+      this.isNewuser,
+      this.otpVerified,
+      this.loginType,
+      this.lastLogin,
+      this.isDeleted,
+      this.totalCoins,
+      this.status,
+      this.interests,
+      this.category,
+      this.isLocationVisible,
+      this.aboutMe,
+      this.defaultLocation,
+      this.onboardingStep,
+      this.tempId,
+      this.userProfileImage,
+      this.dopescore,
+      this.token,
+      this.height = "",
+      this.weight = "",
+      this.age = 0});
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
         userId: json["user_id"],
@@ -87,6 +88,7 @@ class UserModel {
         lastLogin: json["last_login"],
         isDeleted: json["is_deleted"],
         totalCoins: json["total_coins"],
+        age: json["age"] ?? 0,
         status: json["status"],
         height: json["height"] == null ? "" : json["height"].toString(),
         weight: json["weight"] == null ? "" : json["weight"].toString(),
@@ -112,6 +114,7 @@ class UserModel {
         "first_name": firstName,
         "is_cube_customer": isCubeCustomer,
         "email": email,
+        "age": age,
         "is_mobile_visible": isMobileVisible,
         "is_private": isPrivate,
         "mobile": mobile,

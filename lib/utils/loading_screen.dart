@@ -34,6 +34,7 @@ class _LoadingScreenState extends State<LoadingScreen>
     Future.delayed(const Duration(milliseconds: 500), () async {
       if (jwt.isNotEmpty && status == true) {
         await userController.getUserDetails();
+        userController.getDeviceDetails();
 
         if (is_intro_viewed == false) {
           Get.offAll(() => const IntroVideoPage(

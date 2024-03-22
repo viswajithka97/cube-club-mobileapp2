@@ -77,6 +77,8 @@
             printf("\n application: closing viewController.m\n");
         }
     });
+    
+    // [[ELBroadcastScaleBleManager shareManager] stopScan];
 }
 
 

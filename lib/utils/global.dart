@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../connect_sdk/controller/connect_sdk_controller.dart';
 import '../controllers/user_controller.dart';
 import '../cube_bot/controller/chat_bot_controller.dart';
 import '../home_page/controller/home_controller.dart';
@@ -14,5 +15,6 @@ class GlobalBindings extends Bindings {
     Get.put(CouponController(), permanent: true);
     Get.put(ChatBotController(), permanent: true);
     Get.put(HomeController(), permanent: true);
+    Get.put(ConnectSDKController(), permanent: true);
   }
 }

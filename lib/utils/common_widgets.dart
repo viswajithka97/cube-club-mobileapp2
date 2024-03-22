@@ -292,7 +292,7 @@ class KContainer extends StatelessWidget {
         padding: padding,
         margin: margin,
         height: height,
-        width: width ?? Get.width,
+        width: width ?? null,
         decoration: BoxDecoration(
             shape: shape,
             borderRadius: borderRadius,

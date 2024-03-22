@@ -34,6 +34,7 @@ class VideoAssets {
 class RiveAssets {
   static const String typing_rive = "assets/rive/typing_anim.riv";
   static const String loading_rive = "assets/rive/loading_rive.riv";
+  static const String weight_scale_rive = "assets/rive/weight_scale.riv";
 }
 
 class LoginAssets {
@@ -68,7 +69,9 @@ class BottomNavIcons {
 }
 
 class SDKAssets {
-  // static const String coming_soon = "assets/images/sdk_coming_soon.png";
+  static const String sdk_analytics_icon =
+      "assets/icons/sdk_analytics_icon.svg";
+  static const String sdk_refresh_icon = "assets/icons/sdk_refresh_icon.svg";
 }
 
 class HomePageAssets {

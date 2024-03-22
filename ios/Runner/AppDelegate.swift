@@ -34,6 +34,18 @@ import Foundation
                     result(FlutterMethodNotImplemented)
                     return
                 }
+
+                 // Extract age, height, and gender from the method call arguments
+            guard let args = call.arguments as? [String: Any],
+                  let age = args["age"] as? Int,
+                  let heightCm = args["height"] as? Int,
+                  let gender = args["gender"] as? Int,
+                  let vc = UIStoryboard(name: "sdk", bundle: nil).instantiateViewController(withIdentifier: "sdk") as? BroadcastScaleViewController else {
+                result(FlutterError(code: "BAD_ARGS",
+                                    message: "Wrong arguments passed for method \(call.method)",
+                                    details: "Expected 'age', 'height', and 'gender'."))
+                return
+            }
                 
                 // Attempt to instantiate the view controller from the 'sdk' storyboard
                 guard let vc = UIStoryboard(name: "sdk", bundle: nil).instantiateViewController(withIdentifier: "sdk") as? UIViewController else {
@@ -45,7 +57,8 @@ import Foundation
                 }
                 
                 self?.setupDataHandler(result: result, vc: vc)
-                self?.presentViewController(vc)
+// This is where you're likely encountering the "missing argument labels" error
+self?.presentViewController(vc, gender: gender, age: age, heightCm: heightCm)
             }
         }
         
@@ -54,19 +67,15 @@ import Foundation
     }
     
     // Present a view controller with appropriate settings
-    private func presentViewController(_ vc: UIViewController) {
-//        vc.modalPresentationStyle = .popover 
-        // Consider adjusting for different devices or presentations
-        
-        // Special handling if the view controller is of type BroadcastScaleViewController
-        if let viewController = vc as? BroadcastScaleViewController {
-           viewController.receiveDataWithgender(1, age: 18, heightCm: 170)
-           viewController.scanBle()
-            
-            
-        }
-        
-        // Present the view controller
-//        self.window?.rootViewController?.present(vc, animated: true, completion: nil)
+    private func presentViewController(_ vc: UIViewController, gender: Int, age: Int, heightCm: Int) {
+    // If the view controller is of type BroadcastScaleViewController, handle it specially
+    if let viewController = vc as? BroadcastScaleViewController {
+        // Pass the received arguments
+    viewController.receiveDataWithgender(Int32(gender), age: Int32(age), heightCm: Int32(heightCm))
+        viewController.scanBle()
     }
+    
+    // Present the view controller
+}
+
 }
