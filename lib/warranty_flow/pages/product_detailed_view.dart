@@ -34,6 +34,9 @@ class _ProductDetailedViewState extends State<ProductDetailedView>
   @override
   void initState() {
     super.initState();
+
+    productController.getProductVideos(
+        ean_code: productController.myproductsModel[widget.index].ean_code);
     // _tabController = TabController(length: 2, vsync: this);
     // _tabController.addListener(() {
     //   setState(() {
@@ -286,126 +289,133 @@ class ProductVideoWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16),
-      child: SingleChildScrollView(
-        physics: NeverScrollableScrollPhysics(),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Gap(24),
-            Text(
-              model.productName,
-              style: TextStyle(
-                color: kblack,
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                fontFamily: poppinsFont,
-                letterSpacing: -0.2,
+    return GetBuilder<CubeWarrantyController>(
+        id: "videos",
+        builder: (controller) {
+          return Container(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: SingleChildScrollView(
+              physics: NeverScrollableScrollPhysics(),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Gap(24),
+                  Text(
+                    model.productName,
+                    style: TextStyle(
+                      color: kblack,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: poppinsFont,
+                      letterSpacing: -0.2,
+                    ),
+                  ),
+                  kheight2,
+                  Text(
+                    model.status_details,
+                    style: TextStyle(
+                      color: Color(0xff00A911),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: poppinsFont,
+                      letterSpacing: -0.2,
+                    ),
+                  ),
+                  Gap(20),
+                  productController.containsFAQ == false
+                      ? SizedBox()
+                      : _RowTextWidget(
+                          title: "FAQ",
+                          ontap: () {},
+                          subtitle: "Videos",
+                          videoOntap: () {
+                            if (productController.productVideos.isEmpty) {
+                              _videoEmptyPopup(context, "FAQ");
+                            } else {
+                              if (productController.containsFAQ == true) {
+                                Get.to(
+                                    () => YoutubePlayerWidget(
+                                        details: productController.productVideos
+                                            .firstWhere(
+                                                orElse: () => productController
+                                                    .productVideos[0],
+                                                (element) =>
+                                                    element.videoType ==
+                                                    "FAQ")),
+                                    transition: Transition.cupertino);
+                              } else {
+                                _videoEmptyPopup(context, "FAQ");
+                              }
+                            }
+                          },
+                          image: WarrantyAssets.faq_video_placeholder,
+                        ),
+                  Gap(12),
+                  productController.containsDemo == false
+                      ? SizedBox()
+                      : _RowTextWidget(
+                          title: "Demo",
+                          ontap: () {},
+                          subtitle: "of the product",
+                          videoOntap: () {
+                            if (productController.productVideos.isEmpty) {
+                              _videoEmptyPopup(context, "DEMO");
+                            } else {
+                              if (productController.containsDemo == true) {
+                                Get.to(
+                                    () => YoutubePlayerWidget(
+                                          details: productController
+                                              .productVideos
+                                              .firstWhere(
+                                            orElse: () => productController
+                                                .productVideos[0],
+                                            (element) =>
+                                                element.videoType == "Demo",
+                                          ),
+                                        ),
+                                    transition: Transition.cupertino);
+                              } else {
+                                _videoEmptyPopup(context, "DEMO");
+                              }
+                            }
+                          },
+                          image: WarrantyAssets.demo_video_placeholder,
+                        ),
+                  Gap(12),
+                  productController.containsPromo == false
+                      ? SizedBox()
+                      : _RowTextWidget(
+                          title: "Promo",
+                          ontap: () {},
+                          subtitle: "of the product",
+                          videoOntap: () {
+                            if (productController.productVideos.isEmpty) {
+                              _videoEmptyPopup(context, "Promo");
+                            } else {
+                              if (productController.containsPromo == true) {
+                                Get.to(
+                                  () => YoutubePlayerWidget(
+                                      details: productController.productVideos
+                                          .firstWhere(
+                                              orElse: () => productController
+                                                  .productVideos[0],
+                                              (element) =>
+                                                  element.videoType ==
+                                                  "Promo")),
+                                  transition: Transition.cupertino,
+                                );
+                              } else {
+                                _videoEmptyPopup(context, "Promo");
+                              }
+                            }
+                          },
+                          image: WarrantyAssets.promo_video_placeholder,
+                        ),
+                ],
               ),
             ),
-            kheight2,
-            Text(
-              model.status_details,
-              style: TextStyle(
-                color: Color(0xff00A911),
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                fontFamily: poppinsFont,
-                letterSpacing: -0.2,
-              ),
-            ),
-            Gap(20),
-            productController.containsFAQ == false
-                ? SizedBox()
-                : _RowTextWidget(
-                    title: "FAQ",
-                    ontap: () {},
-                    subtitle: "Videos",
-                    videoOntap: () {
-                      if (productController.productVideos.isEmpty) {
-                        _videoEmptyPopup(context, "FAQ");
-                      } else {
-                        if (productController.containsFAQ == true) {
-                          Get.to(
-                              () => YoutubePlayerWidget(
-                                  details: productController.productVideos
-                                      .firstWhere(
-                                          orElse: () => productController
-                                              .productVideos[0],
-                                          (element) =>
-                                              element.videoType == "FAQ")),
-                              transition: Transition.cupertino);
-                        } else {
-                          _videoEmptyPopup(context, "FAQ");
-                        }
-                      }
-                    },
-                    image: WarrantyAssets.faq_video_placeholder,
-                  ),
-            Gap(12),
-            productController.containsDemo == false
-                ? SizedBox()
-                : _RowTextWidget(
-                    title: "Demo",
-                    ontap: () {},
-                    subtitle: "of the product",
-                    videoOntap: () {
-                      if (productController.productVideos.isEmpty) {
-                        _videoEmptyPopup(context, "DEMO");
-                      } else {
-                        if (productController.containsDemo == true) {
-                          Get.to(
-                              () => YoutubePlayerWidget(
-                                    details: productController.productVideos
-                                        .firstWhere(
-                                      orElse: () =>
-                                          productController.productVideos[0],
-                                      (element) => element.videoType == "Demo",
-                                    ),
-                                  ),
-                              transition: Transition.cupertino);
-                        } else {
-                          _videoEmptyPopup(context, "DEMO");
-                        }
-                      }
-                    },
-                    image: WarrantyAssets.demo_video_placeholder,
-                  ),
-            Gap(12),
-            productController.containsPromo == false
-                ? SizedBox()
-                : _RowTextWidget(
-                    title: "Promo",
-                    ontap: () {},
-                    subtitle: "of the product",
-                    videoOntap: () {
-                      if (productController.productVideos.isEmpty) {
-                        _videoEmptyPopup(context, "Promo");
-                      } else {
-                        if (productController.containsPromo == true) {
-                          Get.to(
-                            () => YoutubePlayerWidget(
-                                details: productController
-                                    .productVideos
-                                    .firstWhere(
-                                        orElse: () =>
-                                            productController.productVideos[0],
-                                        (element) =>
-                                            element.videoType == "Promo")),
-                            transition: Transition.cupertino,
-                          );
-                        } else {
-                          _videoEmptyPopup(context, "Promo");
-                        }
-                      }
-                    },
-                    image: WarrantyAssets.promo_video_placeholder,
-                  ),
-          ],
-        ),
-      ),
-    );
+          );
+        });
   }
 
   Future<dynamic> _videoEmptyPopup(

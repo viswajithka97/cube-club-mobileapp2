@@ -78,7 +78,7 @@
         }
     });
     
-    // [[ELBroadcastScaleBleManager shareManager] stopScan];
+        [[ELBroadcastScaleBleManager shareManager] stopScan];
 }
 
 

@@ -177,7 +177,7 @@ class CubeWarrantyController extends GetxController {
           }
         }
 
-        update();
+        update(["videos"]);
       }
     } catch (e, stackTrace) {
       log(

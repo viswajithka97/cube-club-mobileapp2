@@ -66,7 +66,7 @@ class ConnectSDKController extends GetxController {
       final sendData = ScaleSendModel(
         age: userController.user.value.age!,
         height: int.parse(userController.user.value.height),
-        gender: userController.user.value.gender == "Male" ? 1 : 2,
+        gender: userController.user.value.gender == "male" ? 1 : 2,
       ).toMap();
       await platform
           .invokeMethod(

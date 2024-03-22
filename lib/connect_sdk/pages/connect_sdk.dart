@@ -2,7 +2,6 @@ import 'package:Dopamine.fit/connect_sdk/controller/connect_sdk_controller.dart'
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/core/constants.dart';
 import 'package:Dopamine.fit/utils/common_widgets.dart';
-import 'package:countup/countup.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
@@ -67,7 +66,7 @@ class _ConnectSDKState extends State<ConnectSDK> {
                         ),
                       ],
                     ),
-                    Gap(23),
+                    Gap(6),
                     GetBuilder<ConnectSDKController>(
                       id: "connect",
                       builder: (controller) {
@@ -167,7 +166,6 @@ class _ConnectSdkWidget extends StatelessWidget {
 
 class _WeightRiveWidget extends StatelessWidget {
   const _WeightRiveWidget({
-    super.key,
     required this.connectSdkController,
   });
 
@@ -202,8 +200,8 @@ class _WeightRiveWidget extends StatelessWidget {
 }
 
 class _SDKConnectedWidget extends StatelessWidget {
-  const _SDKConnectedWidget();
-
+  _SDKConnectedWidget();
+  final sdkController = Get.find<ConnectSDKController>();
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -232,24 +230,11 @@ class _SDKConnectedWidget extends StatelessWidget {
                 color: kwhite.withOpacity(0.27),
                 child: SvgPicture.asset(SDKAssets.sdk_analytics_icon),
               ),
-              GetBuilder<ConnectSDKController>(
-                  id: "count",
-                  builder: (controller) {
-                    return Countup(
-                      begin: 0,
-                      end: controller.end_value,
-                      duration: Duration(seconds: 3),
-                      separator: '.',
-                      style: TextStyle(
-                        fontSize: 64,
-                        fontWeight: FontWeight.w700,
-                        color: kblack,
-                        letterSpacing: -0.4,
-                      ),
-                    );
-                  }),
+              _WeightCountWidget(),
               KContainer(
-                ontap: () {},
+                ontap: () {
+                  sdkController.connectWeightScale();
+                },
                 height: 48,
                 width: 48,
                 padding: EdgeInsets.all(10),
@@ -260,22 +245,35 @@ class _SDKConnectedWidget extends StatelessWidget {
             ],
           ),
         ),
-        kheight25,
-        KContainer(
-          borderRadius: BorderRadius.circular(24),
-          color: kblack,
-          padding: EdgeInsets.symmetric(vertical: 8, horizontal: 30),
-          child: Center(
-            child: Text(
-              "Log Weight",
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 14,
-                letterSpacing: -0.4,
+        FittedBox(
+          child: KContainer(
+            ontap: () {},
+            borderRadius: BorderRadius.circular(24),
+            color: kblack,
+            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 30),
+            child: Center(
+              child: Text(
+                "Log Weight",
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                  letterSpacing: -0.4,
+                  color: primaryColor,
+                ),
               ),
             ),
           ),
-        )
+        ),
+        kheight8,
+        Text(
+          "Kg",
+          style: TextStyle(
+            color: kwhite,
+            fontWeight: FontWeight.w700,
+            fontSize: 14,
+            letterSpacing: -0.4,
+          ),
+        ),
       ],
     );
   }
@@ -298,22 +296,7 @@ class _SDKDisableWidget extends StatelessWidget {
           ),
         ),
         kheight4,
-        GetBuilder<ConnectSDKController>(
-            id: "count",
-            builder: (controller) {
-              return Countup(
-                begin: 0,
-                end: controller.end_value,
-                duration: Duration(seconds: 3),
-                separator: '.',
-                style: TextStyle(
-                  fontSize: 64,
-                  fontWeight: FontWeight.w700,
-                  color: kblack,
-                  letterSpacing: -0.4,
-                ),
-              );
-            }),
+        _WeightCountWidget(),
         kheight8,
         Text(
           "Kg",
@@ -325,6 +308,32 @@ class _SDKDisableWidget extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _WeightCountWidget extends StatelessWidget {
+  const _WeightCountWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<ConnectSDKController>(
+      id: "count",
+      builder: (controller) {
+        return Text(
+          // begin: 0,
+          // end: controller.end_value,
+          // duration: Duration(seconds: 3),
+          // separator: '.',
+          controller.end_value.toString(),
+          style: TextStyle(
+            fontSize: 64,
+            fontWeight: FontWeight.w700,
+            color: kblack,
+            letterSpacing: -0.4,
+          ),
+        );
+      },
     );
   }
 }
