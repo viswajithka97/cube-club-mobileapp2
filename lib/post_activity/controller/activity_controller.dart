@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
+import 'package:mime/mime.dart';
 import 'package:path_provider/path_provider.dart';
 
 // import 'package:video_compress/video_compress.dart';
@@ -585,9 +586,11 @@ class ActivityController extends GetxController {
     List<File> files = result!.paths.map((path) => File(path!)).toList();
     String ext = files[0].path.split('.').last;
 
-    if (ext == "mp4") {
-      LoadingHelper.showLoading(
-          "Uploading...', Please wait while we upload your video.");
+    final mimeType = lookupMimeType(ext);
+
+    log("message_typeee" + mimeType.toString());
+    if (mimeType!.startsWith('video/')) {
+      LoadingHelper.showLoading("", "", "Uploading...", false);
       final compressedPath = await compressVideo(path: files[0].path);
 
       proofsClicked.add(ProofClicked(path: compressedPath, type: "video"));

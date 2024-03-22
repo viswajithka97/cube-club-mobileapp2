@@ -1246,12 +1246,19 @@ class LoadingHelper {
                             // const SizedBox(height: 20),
                             isTextEnabled == ""
                                 ? SizedBox()
-                                : Text(
-                                    "It will take approximately 12 seconds, please wait...",
-                                    style: TextStyle(
-                                        fontSize: 14, color: primaryBGCharcoal),
-                                    textAlign: TextAlign.center,
-                                  ).paddingSymmetric(horizontal: 16)
+                                : Column(
+                                    children: [
+                                      CircularProgressIndicator.adaptive(),
+                                      kheight15,
+                                      Text(
+                                        "Please wait while we upload your video...",
+                                        style: TextStyle(
+                                            fontSize: 14,
+                                            color: primaryBGCharcoal),
+                                        textAlign: TextAlign.center,
+                                      ).paddingSymmetric(horizontal: 16),
+                                    ],
+                                  )
                           ],
                         ),
                 );
