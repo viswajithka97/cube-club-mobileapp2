@@ -1,0 +1,142 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/constants.dart';
+import '../../../utils/common_widgets.dart';
+
+class SdkRowTileWidget extends StatelessWidget {
+  const SdkRowTileWidget({
+    super.key,
+    required this.title1,
+    required this.title2,
+    required this.title3,
+    required this.value1,
+    required this.value2,
+    required this.value3,
+    required this.stats1,
+    required this.stats2,
+    required this.stats3,
+  });
+
+  final String title1, title2, title3;
+  final String value1, value2, value3;
+  final String stats1, stats2, stats3;
+
+  @override
+  Widget build(BuildContext context) {
+    return KContainer(
+      padding: EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+      borderRadius: kradius16,
+      border: Border.all(
+        color: Color(0xffCCCCC9),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: _TextTileWidget(
+              title: title1,
+              value: value1,
+              stats: stats1,
+            ),
+          ),
+          Container(
+            height: 34,
+            width: 3,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(17.85),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xffFFDF00),
+                  Color(0xffF4C430),
+                ],
+              ),
+            ),
+          ),
+          Expanded(
+            child: _TextTileWidget(
+              title: title2,
+              value: value2,
+              stats: stats2,
+            ),
+          ),
+          Container(
+            height: 34,
+            width: 3,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(17.85),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xffFFDF00),
+                  Color(0xffF4C430),
+                ],
+              ),
+            ),
+          ),
+          Expanded(
+            child: _TextTileWidget(
+              title: title3,
+              value: value3,
+              stats: stats3,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TextTileWidget extends StatelessWidget {
+  const _TextTileWidget({
+    required this.title,
+    required this.value,
+    required this.stats,
+  });
+
+  final String title, value, stats;
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        vertical: 4,
+        horizontal: 20,
+      ),
+      child: Column(
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              color: kblack.withOpacity(0.28),
+              fontWeight: FontWeight.w600,
+              fontSize: 14,
+              letterSpacing: -0.4,
+            ),
+          ),
+          kheight8,
+          Text(
+            value,
+            style: TextStyle(
+              color: kblack,
+              fontWeight: FontWeight.w700,
+              fontSize: 24,
+              letterSpacing: -0.2,
+            ),
+          ),
+          kheight8,
+          Text(
+            stats,
+            style: TextStyle(
+              color: Colors.green,
+              fontWeight: FontWeight.w600,
+              fontSize: 12,
+              letterSpacing: -0.4,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

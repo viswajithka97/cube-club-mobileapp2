@@ -78,9 +78,6 @@ class ConnectSDKController extends GetxController {
           .then((result) {
         final json = jsonDecode(result);
         if (Platform.isAndroid) {
-          // final finalWeight = json['actualWeight'];
-          // final unit = json['weightUnit'];
-          // data = "$finalWeight $unit" "${json.toString()}";
           log("weight scale data \n$result");
 
           weightDataAndroid.value = WeightDataAndroidModel.fromJson(json);
@@ -95,6 +92,7 @@ class ConnectSDKController extends GetxController {
           // data = result.toString();
         }
         isConnected = true;
+        update(["value"]);
         update(["connect"]);
         controlRive(triggerName: "Stop");
         log('fetchData $result');
