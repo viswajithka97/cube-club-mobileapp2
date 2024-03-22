@@ -586,6 +586,8 @@ class ActivityController extends GetxController {
     String ext = files[0].path.split('.').last;
 
     if (ext == "mp4") {
+      LoadingHelper.showLoading(
+          "Uploading...', Please wait while we upload your profile picture.");
       final compressedPath = await compressVideo(path: files[0].path);
 
       proofsClicked.add(ProofClicked(path: compressedPath, type: "video"));
@@ -598,6 +600,7 @@ class ActivityController extends GetxController {
         type: "video",
         extension: files[0].path.split(".").last,
       );
+      LoadingHelper.hideLoading();
     } else {
       final CroppedFile? croppedFile = await ImageCropper().cropImage(
         sourcePath: files[0].path,
