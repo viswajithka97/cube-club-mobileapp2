@@ -404,15 +404,18 @@ class CommmonFormFieldWidget extends StatelessWidget {
 class CommonDropDownWidget extends StatelessWidget {
   final String hint, title;
   final bool isRequired;
+  final String? value;
   final List<DropdownMenuItem<String>> items;
   final Function(String?)? onChanged;
-  const CommonDropDownWidget(
-      {super.key,
-      required this.hint,
-      required this.title,
-      this.isRequired = false,
-      required this.items,
-      this.onChanged});
+  const CommonDropDownWidget({
+    super.key,
+    required this.hint,
+    required this.title,
+    this.isRequired = false,
+    required this.items,
+    this.onChanged,
+    this.value,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -465,6 +468,7 @@ class CommonDropDownWidget extends StatelessWidget {
           ),
         ),
       ),
+      value: value,
       items: items,
       validator: (text) {
         if (isRequired) {
@@ -478,8 +482,15 @@ class CommonDropDownWidget extends StatelessWidget {
       },
       onChanged: onChanged,
       dropdownStyleData: DropdownStyleData(
+        maxHeight: Get.height / 2,
+        elevation: 0,
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12), color: kwhite),
+          borderRadius: BorderRadius.circular(12),
+          color: kwhite,
+          border: Border.all(
+            color: Color(0xffCDD2D6),
+          ),
+        ),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),

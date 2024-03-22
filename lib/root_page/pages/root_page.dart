@@ -1,6 +1,9 @@
 // ignore_for_file: library_private_types_in_public_api
 
+import 'dart:developer';
+
 import 'package:camera/camera.dart';
+import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
@@ -12,6 +15,7 @@ import '../../profile_page/pages/profile_page.dart';
 import '../../store_page/pages/store_page.dart';
 import '../controller/root_page_controller.dart';
 import 'widgets/bottom_nav_bar_widget.dart';
+import 'widgets/post_options_bottom_sheet.dart';
 
 class RootPage extends StatefulWidget {
   const RootPage({
@@ -28,6 +32,10 @@ class RootPage extends StatefulWidget {
 List<CameraDescription> cameras = <CameraDescription>[];
 
 class _RootPageState extends State<RootPage> {
+  PendingDynamicLinkData? deepLinkBackgroundData;
+  FirebaseDynamicLinks dynamicLinks = FirebaseDynamicLinks.instance;
+  String deepLink = '';
+
   final rootPageController = Get.put(RootPageController());
   final userController = Get.find<UserController>();
 
@@ -41,17 +49,53 @@ class _RootPageState extends State<RootPage> {
   @override
   void initState() {
     super.initState();
-    getCameras();
-    userController.getUserActivityList();
 
     SchedulerBinding.instance.addPostFrameCallback(
       (timeStamp) {
+        getCameras();
+        userController.getUserActivityList();
         // showing popups while user opens the app
 
         userController.showWelcomePopup(
-            popupType: widget.popupType, context: context);
+          popupType: widget.popupType,
+          // popupType: "welcome",
+          context: context,
+        );
+        intiDynamicLinks();
       },
     );
+  }
+
+  intiDynamicLinks() async {
+    log("called init dynamic links");
+    deepLinkBackgroundData =
+        await FirebaseDynamicLinks.instance.getInitialLink();
+    log(deepLinkBackgroundData.toString());
+    if (deepLinkBackgroundData != null) {
+      deepLink = deepLinkBackgroundData!.link.toString();
+      log(deepLink.toString());
+      final type = deepLink.split('/').last;
+      log("dynamic link type" + type);
+
+      _checkDynamicLinkType(type);
+    }
+
+    dynamicLinks.onLink.listen((dynamicLinkData) {
+      log("App is on in backbround");
+
+      final uri = dynamicLinkData.link.toString();
+      log(uri.toString());
+      final type = uri.split('/').last;
+      log("dynamic link type" + type);
+
+      _checkDynamicLinkType(type);
+    });
+  }
+
+  void _checkDynamicLinkType(String type) {
+    if (type.isEmpty) {
+      openPostBottomSheet(context, rootPageController);
+    }
   }
 
   getCameras() async {

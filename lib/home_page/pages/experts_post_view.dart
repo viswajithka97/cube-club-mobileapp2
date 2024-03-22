@@ -20,7 +20,11 @@ class _ExpertPostPageState extends State<ExpertPostPage> {
   @override
   void initState() {
     super.initState();
+
+    // SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+    //   timeStamp.delay();
     homeController.getExpertFeed();
+    // });
   }
 
   @override

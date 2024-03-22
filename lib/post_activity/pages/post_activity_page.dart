@@ -2,8 +2,8 @@
 
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/post_activity/controller/activity_controller.dart';
-import 'package:Dopamine.fit/post_activity/pages/widgets/select_activity_category_widget.dart';
 import 'package:Dopamine.fit/post_activity/pages/widgets/select_activity_widget.dart';
+import 'package:Dopamine.fit/post_activity/pages/widgets/select_category_widget.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
@@ -22,15 +22,10 @@ import 'widgets/video_player.dart';
 class PostActivityPage extends StatefulWidget {
   const PostActivityPage({
     super.key,
-    this.isWorkout = false,
-    this.isFromSyncData = false,
-    this.trackingType = "",
     this.is_ai = false,
   });
 
-  final bool isFromSyncData;
-  final bool isWorkout, is_ai;
-  final String trackingType;
+  final bool is_ai;
 
   @override
   State<PostActivityPage> createState() => _PostActivityPageState();
@@ -73,11 +68,6 @@ class _PostActivityPageState extends State<PostActivityPage> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         selectCategorySheet();
       });
-    } else {
-      // ai workout
-      activityController.getPostId(
-          categoryName: activityController.selectedCategoryName.value,
-          categoryId: activityController.selectedCategoryId.value);
     }
   }
 
@@ -270,95 +260,129 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                         itemBuilder: (context, index) {
                                           final model = activityController
                                               .uploadedProofs[index];
-                                          return model.proofType == "video"
-                                              ? VideoPreviewWidget(
-                                                  videoUrl: model.url,
-                                                  isPortrait: true,
-                                                )
-                                              : CachedNetworkImage(
-                                                  placeholder: (context, url) =>
-                                                      const Center(
-                                                    child:
-                                                        CircularProgressIndicator
-                                                            .adaptive(),
-                                                  ),
-                                                  errorWidget: (context, url,
-                                                          error) =>
-                                                      const Icon(Icons.error),
-                                                  imageUrl: model.url,
-                                                  imageBuilder:
-                                                      (context, imageProvider) {
-                                                    return Container(
-                                                      width: Get.width,
-                                                      height: 300,
-                                                      decoration: BoxDecoration(
-                                                          image:
-                                                              DecorationImage(
-                                                            image: NetworkImage(
-                                                              model.url,
-                                                            ),
-                                                            fit: BoxFit.cover,
-                                                          ),
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(
-                                                                      10)),
-                                                    );
-                                                  },
-                                                );
+                                          return Stack(
+                                            children: [
+                                              model.proofType == "video"
+                                                  ? VideoPreviewWidget(
+                                                      videoUrl: model.url,
+                                                      isPortrait: true,
+                                                    )
+                                                  : CachedNetworkImage(
+                                                      placeholder:
+                                                          (context, url) =>
+                                                              const Center(
+                                                        child:
+                                                            CircularProgressIndicator
+                                                                .adaptive(),
+                                                      ),
+                                                      errorWidget: (context,
+                                                              url, error) =>
+                                                          const Icon(
+                                                              Icons.error),
+                                                      imageUrl: model.url,
+                                                      imageBuilder: (context,
+                                                          imageProvider) {
+                                                        return Container(
+                                                          width: Get.width,
+                                                          height: 300,
+                                                          decoration:
+                                                              BoxDecoration(
+                                                                  image:
+                                                                      DecorationImage(
+                                                                    image:
+                                                                        NetworkImage(
+                                                                      model.url,
+                                                                    ),
+                                                                    fit: BoxFit
+                                                                        .cover,
+                                                                  ),
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              10)),
+                                                        );
+                                                      },
+                                                    ),
+                                              Align(
+                                                alignment:
+                                                    Alignment.bottomCenter,
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    GestureDetector(
+                                                      onTap: () {
+                                                        controller
+                                                            .deleteWorkoutProof(
+                                                                imageUrl:
+                                                                    model.url,
+                                                                postId:
+                                                                    activityController
+                                                                        .post_id
+                                                                        .value);
+                                                      },
+                                                      child: Container(
+                                                        margin: const EdgeInsets
+                                                            .only(
+                                                            left: 8,
+                                                            bottom: 10),
+                                                        width: 38,
+                                                        height: 38,
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(10),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          shape:
+                                                              BoxShape.circle,
+                                                          color: const Color(
+                                                                  0x991C1C1C)
+                                                              .withOpacity(
+                                                                  0.30),
+                                                        ),
+                                                        child: SvgPicture.asset(
+                                                          ActivityAssets
+                                                              .trashIcon,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    GestureDetector(
+                                                      onTap: () async {
+                                                        _showProofPickupOptions();
+                                                      },
+                                                      child: Container(
+                                                        width: 38,
+                                                        height: 38,
+                                                        margin: const EdgeInsets
+                                                            .only(
+                                                          right: 8,
+                                                          bottom: 10,
+                                                        ),
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(10),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          shape:
+                                                              BoxShape.circle,
+                                                          color: const Color(
+                                                                  0x991C1C1C)
+                                                              .withOpacity(
+                                                                  0.30),
+                                                        ),
+                                                        child: SvgPicture.asset(
+                                                          ActivityAssets
+                                                              .activityCameraIcon,
+                                                        ),
+                                                      ),
+                                                    )
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+                                          );
                                         },
-                                      ),
-                                      Align(
-                                        alignment: Alignment.bottomCenter,
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            GestureDetector(
-                                              onTap: () {},
-                                              child: Container(
-                                                margin: const EdgeInsets.only(
-                                                    left: 8, bottom: 10),
-                                                width: 38,
-                                                height: 38,
-                                                padding:
-                                                    const EdgeInsets.all(10),
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: const Color(0x991C1C1C)
-                                                      .withOpacity(0.30),
-                                                ),
-                                                child: SvgPicture.asset(
-                                                  ActivityAssets.trashIcon,
-                                                ),
-                                              ),
-                                            ),
-                                            GestureDetector(
-                                              onTap: () async {
-                                                _showProofPickupOptions();
-                                              },
-                                              child: Container(
-                                                width: 38,
-                                                height: 38,
-                                                margin: const EdgeInsets.only(
-                                                  right: 8,
-                                                  bottom: 10,
-                                                ),
-                                                padding:
-                                                    const EdgeInsets.all(10),
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: const Color(0x991C1C1C)
-                                                      .withOpacity(0.30),
-                                                ),
-                                                child: SvgPicture.asset(
-                                                  ActivityAssets
-                                                      .activityCameraIcon,
-                                                ),
-                                              ),
-                                            )
-                                          ],
-                                        ),
                                       ),
                                       kheight12,
                                     ],
@@ -511,7 +535,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       const Text(
-                                        "• Routine Plan Log",
+                                        "• Workout Log",
                                         style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.w600,

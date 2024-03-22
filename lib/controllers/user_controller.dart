@@ -20,11 +20,12 @@ import '../models/get_user_activity_list.dart';
 import '../models/user_model.dart';
 import '../onboarding/pages/collect_user_details_page.dart';
 import '../onboarding/pages/login_page.dart';
+import '../post_activity/pages/widgets/earned_coins_popup.dart';
 import '../root_page/pages/root_page.dart';
+import '../root_page/pages/widgets/cube_welcome_popup.dart';
 import '../root_page/pages/widgets/welcome_popup.dart';
 import '../utils/api_services.dart';
 import '../utils/common_widgets.dart';
-import '../utils/cube_welcome_popup.dart';
 import '../utils/global.dart';
 import '../warranty_flow/model/my_products_model.dart';
 
@@ -38,7 +39,10 @@ class UserController extends GetxController {
   var categoryList = <CategoryListModel>[].obs;
   var userActivityList = <GetActivityList>[].obs;
 
-  // var userConfig = UserConfig().obs;
+  // for showing workout cashback popup
+
+  var earnedCoins = 0.obs;
+  var userTotalCoins = 0.obs;
 
   // show product popup
 
@@ -133,33 +137,10 @@ class UserController extends GetxController {
       final response = await ApiServices().apiPostMethod(
           apiUrl: UserEndPoints.editUserDetails, params: payload);
       log(response);
-    } catch (e) {
-      log("$e");
+      getUserDetails();
+    } catch (e, stackTrace) {
+      log("error in add user details ap $e", stackTrace: stackTrace);
     }
-  }
-
-  Future getUserConfig() async {
-    // try {
-    //   GetStorage storage = GetStorage();
-    //   var payload = {
-    //     "api_name": "getUserConfig",
-    //     "user_id": storage.read('user_id'),
-    //   };
-    //   log("value3$payload");
-
-    //   var response = await UserServices.getUserConfigAPI(payload);
-    //   log("payload$response");
-    //   if (response != null) {
-    //     userConfig.value = response;
-    //     log("value3 ${response.toJson()}");
-
-    //     return true;
-    //   } else {
-    //     return false;
-    //   }
-    // } catch (e, stackTrace) {
-    //   print('Error in userController =>:: $e  \nStackTrace: $stackTrace');
-    // }
   }
 
   void saveDeviceFirebaseToken(
@@ -396,13 +377,28 @@ class UserController extends GetxController {
           ),
         );
 
-        if (popupType != "" && myproductsModel.isNotEmpty) {
+        if (popupType == "workout_cashback") {
+          // showing coins earned popup after doing activity
+          if (earnedCoins.value != 0) {
+            earnedCoinsPopup(
+              context: context,
+              earned_coins: earnedCoins.value,
+              total_coins: userTotalCoins.value,
+            );
+          }
+        } else if (popupType != "" && myproductsModel.isNotEmpty) {
           // new user + claime warranty popup
-          showWelome_ProductPopup(myproductsModel);
-          // if (myproductsModel.isNotEmpty) {}
+          showWelome_ProductPopup(
+            myproductsModel: myproductsModel,
+            popupType: "cube+welcome",
+          );
         } else if (myproductsModel.isNotEmpty) {
           // show product claim cashback popup
-        } else {
+          showWelome_ProductPopup(
+            myproductsModel: myproductsModel,
+            popupType: "product",
+          );
+        } else if (popupType == "welcome") {
           // new user
           welcomePopup(context);
         }

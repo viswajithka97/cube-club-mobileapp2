@@ -1,3 +1,4 @@
+import 'package:Dopamine.fit/profile_page/pages/edit_profile_page.dart';
 import 'package:Dopamine.fit/profile_page/pages/settings_page.dart';
 import 'package:Dopamine.fit/warranty_flow/pages/my_products_page.dart';
 import 'package:flutter/material.dart';
@@ -211,14 +212,34 @@ class _OptionsMenu extends StatelessWidget {
       icon: const Icon(Icons.more_vert, color: kblack),
       onSelected: (item) {
         if (item == 0) {
-          Get.to(() => SettingsPage(), transition: Transition.cupertino);
+          Get.to(() => EditProfilePage(), transition: Transition.cupertino);
         } else if (item == 1) {
+          Get.to(() => SettingsPage(), transition: Transition.cupertino);
+        } else if (item == 2) {
           userController.logOutFun();
         }
       },
       itemBuilder: (context) => [
         PopupMenuItem<int>(
           value: 0,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Edit Profile',
+                style: TextStyle(
+                  color: kblack,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: -0.32,
+                ),
+              ),
+              kwidth5,
+            ],
+          ),
+        ),
+        PopupMenuItem<int>(
+          value: 1,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -236,7 +257,7 @@ class _OptionsMenu extends StatelessWidget {
           ),
         ),
         PopupMenuItem<int>(
-          value: 1,
+          value: 2,
           child: Text(
             "Log out",
             style: TextStyle(

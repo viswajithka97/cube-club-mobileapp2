@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/post_activity/pages/widgets/gradient_text.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +9,6 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants.dart';
-import '../../../root_page/pages/root_page.dart';
 import '../../../utils/common_widgets.dart';
 
 void earnedCoinsPopup({
@@ -16,6 +16,7 @@ void earnedCoinsPopup({
   required int earned_coins,
   required int total_coins,
 }) {
+  final userController = Get.find<UserController>();
   showDialog(
     context: context,
     barrierDismissible: false,
@@ -110,11 +111,11 @@ void earnedCoinsPopup({
                 child: PrimaryButton(
                   title: "Done",
                   onTap: () async {
+                    // setting values to zero
+                    userController.earnedCoins.value = 0;
+                    userController.userTotalCoins.value = 0;
+
                     Get.back();
-                    Get.offAll(
-                      () => RootPage(),
-                      transition: Transition.cupertino,
-                    );
                   },
                 ),
               ),

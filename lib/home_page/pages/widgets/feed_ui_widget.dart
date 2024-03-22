@@ -154,76 +154,19 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         GetBuilder<HomeController>(
-            id: "interactions",
-            builder: (context) {
-              return Row(
-                children: [
-                  _ImgTextWidget(
-                    img: homeController
-                                .isLikedPostModel[widget.index].is_liked ==
-                            1
-                        ? HomePageAssets.like_icon
-                        : HomePageAssets.like_icon_disabled,
-                    count: homeController
-                        .isLikedPostModel[widget.index].is_liked_count
-                        .toString(),
-                    ontap: () {
-                      log("post id" +
-                          homeController.isLikedPostModel[widget.index].postId
-                              .toString());
-                      if (homeController
-                              .isLikedPostModel[widget.index].is_liked ==
-                          1) {
-                        homeController.isLikedPostModel[widget.index].is_liked =
-                            0;
-                        homeController
-                            .isLikedPostModel[widget.index].is_liked_count -= 1;
-                        homeController.update(["interactions"]);
-                        homeController.update();
-                        log("is liked ${homeController.isLikedPostModel[widget.index].is_liked_count}");
-                      } else {
-                        homeController.isLikedPostModel[widget.index].is_liked =
-                            1;
-                        homeController
-                            .isLikedPostModel[widget.index].is_liked_count += 1;
-                        homeController.update(["interactions"]);
-                        homeController.update();
-                        log("not liked ${homeController.isLikedPostModel[widget.index].is_liked}");
-                        log("not liked count ${homeController.isLikedPostModel[widget.index].is_liked_count}");
-                      }
-
-                      homeController.likePost(
-                        post_id: model.id!,
-                        is_liked: homeController
-                            .isLikedPostModel[widget.index].is_liked,
-                        userId: model.userId!,
-                        is_from: widget.is_from,
-                      );
-                    },
-                  ),
-                  kwidth12,
-                  _ImgTextWidget(
-                    ontap: () {
-                      homeController.getComments(
-                        post_id: model.id!,
-                      );
-                      homeController.commentId.value = 0;
-                      homeController.commentViewMoreIndex = null;
-
-                      commentWidget(model, commentTextController);
-                    },
-                    img: homeController
-                                .isLikedPostModel[widget.index].is_commented ==
-                            1
-                        ? HomePageAssets.comment_icon
-                        : HomePageAssets.comment_icon_disabled,
-                    count: homeController
-                        .isLikedPostModel[widget.index].is_commented_count
-                        .toString(),
-                  ),
-                ],
-              );
-            }),
+          id: "interactions",
+          builder: (controller) {
+            return _LikeCommentWidget(
+              homeController: homeController,
+              widget: widget,
+              model: model,
+              commentTextController: commentTextController,
+              like_commentModel: widget.is_from == "expert"
+                  ? homeController.isLikedPostModel
+                  : homeController.isLikedPostModel1,
+            );
+          },
+        ),
         widget.model.activityDetails!.isNotEmpty
             ? Bounceable(
                 onTap: () {
@@ -470,6 +413,74 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
         );
       }
     }
+  }
+}
+
+class _LikeCommentWidget extends StatelessWidget {
+  const _LikeCommentWidget({
+    required this.homeController,
+    required this.widget,
+    required this.commentTextController,
+    required this.like_commentModel,
+    required this.model,
+  });
+
+  final HomeController homeController;
+  final FeedUIWidget widget;
+  final FeedDataModel model;
+  final TextEditingController commentTextController;
+  final List<PostLikedModel> like_commentModel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        _ImgTextWidget(
+          img: like_commentModel[widget.index].is_liked == 1
+              ? HomePageAssets.like_icon
+              : HomePageAssets.like_icon_disabled,
+          count: like_commentModel[widget.index].is_liked_count.toString(),
+          ontap: () {
+            log("post id" + like_commentModel[widget.index].postId.toString());
+            if (like_commentModel[widget.index].is_liked == 1) {
+              like_commentModel[widget.index].is_liked = 0;
+              like_commentModel[widget.index].is_liked_count -= 1;
+              homeController.update(["interactions"]);
+              log("is liked ${like_commentModel[widget.index].is_liked_count}");
+            } else {
+              like_commentModel[widget.index].is_liked = 1;
+              like_commentModel[widget.index].is_liked_count += 1;
+              homeController.update(["interactions"]);
+              log("not liked ${like_commentModel[widget.index].is_liked}");
+              log("not liked count ${like_commentModel[widget.index].is_liked_count}");
+            }
+
+            homeController.likePost(
+              post_id: model.id!,
+              is_liked: like_commentModel[widget.index].is_liked,
+              userId: model.userId!,
+              is_from: widget.is_from,
+            );
+          },
+        ),
+        kwidth12,
+        _ImgTextWidget(
+          ontap: () {
+            homeController.getComments(
+              post_id: model.id!,
+            );
+            homeController.commentId.value = 0;
+            homeController.commentViewMoreIndex = null;
+
+            commentWidget(model, commentTextController);
+          },
+          img: like_commentModel[widget.index].is_commented == 1
+              ? HomePageAssets.comment_icon
+              : HomePageAssets.comment_icon_disabled,
+          count: like_commentModel[widget.index].is_commented_count.toString(),
+        ),
+      ],
+    );
   }
 }
 
@@ -928,13 +939,13 @@ class _OptionsMenuState extends State<_OptionsMenu> {
         } else {
           log("Second Item" + item.toString());
           if (widget.model.userId == userController.user.value.userId) {
-            homeController.hidePost(
-              archUserId: widget.model.userId!,
+            homeController.deletePost(
               postId: widget.model.id!,
               is_from: widget.is_from,
             );
           } else {
-            homeController.deletePost(
+            homeController.hidePost(
+              archUserId: widget.model.userId!,
               postId: widget.model.id!,
               is_from: widget.is_from,
             );
