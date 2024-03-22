@@ -62,7 +62,7 @@ String BASE_URL = EnvConfig.ENV.toLowerCase() == 'local'
 
 // store url
 
-const String storeUrl = "https://thecubeclub.com/collections/inapp";
+const String storeUrl = "https://thecubeclub.com/";
 
 final String localHostUrl =
     Platform.isAndroid ? "http://10.0.2.2:4444" : "http://127.0.0.1:4444";

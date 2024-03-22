@@ -4,11 +4,11 @@ import 'dart:io';
 
 import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/core/api_end_points/activity_end_points.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mime/mime.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -35,6 +35,7 @@ class ActivityController extends GetxController {
 
   List<int> individualActivityIds = [];
 
+  var isSharePostClicked = false.obs;
   var isVideoRecording = false.obs;
 // for camera / video
   var isVideoSelected = false.obs;
@@ -50,11 +51,6 @@ class ActivityController extends GetxController {
 // for tracking sets/reps/time
   var repsCount = 10.obs;
 
-// for ai workout
-
-  var workOutlevel = "Beginner".obs;
-  var subCatId = 0.obs;
-
   List<ActivityListModel> searchActivityListModel = [];
   List<CategoryListModel> searchCategoryList = [];
   List<SelectedActivityModel> selectedActivityModelList = [];
@@ -63,10 +59,14 @@ class ActivityController extends GetxController {
 
   var selectedCategoryName = "".obs;
   var setsCount = 3.obs;
+  var subCatId = 0.obs;
   List<SubCatData> subCatModel = [];
   var trackingType = "".obs;
   var uploadedProofs = <UploadedProofModel>[].obs;
   final userController = Get.find<UserController>();
+// for ai workout
+
+  var workOutlevel = "Beginner".obs;
 
   Future getPostId(
       {required String categoryName, required int categoryId}) async {
@@ -98,8 +98,6 @@ class ActivityController extends GetxController {
       log("error in get post id $e", stackTrace: stackTrace);
     }
   }
-
-  var isSharePostClicked = false.obs;
 
   Future sharePost({
     required String feedback,
@@ -579,22 +577,19 @@ class ActivityController extends GetxController {
 
   // pick workout proof
   pickWorkoutProof(BuildContext context) async {
-    FilePickerResult? result;
-    result = await FilePicker.platform.pickFiles(
-      type: FileType.media,
-      allowMultiple: false,
-      dialogTitle: 'Select a file',
-      allowCompression: true,
-    );
-    List<File> files = result!.paths.map((path) => File(path!)).toList();
-    String ext = files[0].path.split('.').last;
+    final ImagePicker picker = ImagePicker();
+
+    final XFile? medias = await picker.pickMedia();
+
+    final files = medias!.path;
+    String ext = files.split('.').last;
 
     final mimeType = lookupMimeType(ext);
 
     log("message_typeee" + mimeType.toString());
     if (mimeType!.startsWith('video/')) {
       LoadingHelper.showLoading("", "", "Uploading...", false);
-      final compressedPath = await compressVideo(path: files[0].path);
+      final compressedPath = await compressVideo(path: files);
 
       proofsClicked.add(ProofClicked(path: compressedPath, type: "video"));
 
@@ -604,12 +599,12 @@ class ActivityController extends GetxController {
         postId: post_id.value,
         index: proofIndex.value,
         type: "video",
-        extension: files[0].path.split(".").last,
+        extension: files.split(".").last,
       );
       LoadingHelper.hideLoading();
     } else {
       final CroppedFile? croppedFile = await ImageCropper().cropImage(
-        sourcePath: files[0].path,
+        sourcePath: files,
         aspectRatio: CropAspectRatio(ratioX: 1, ratioY: 1),
         aspectRatioPresets: [
           CropAspectRatioPreset.square,

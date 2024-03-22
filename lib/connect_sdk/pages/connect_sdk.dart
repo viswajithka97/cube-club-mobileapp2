@@ -62,10 +62,10 @@ class _ConnectSDKState extends State<ConnectSDK> {
                           ),
                         ),
                       ),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: Icon(Icons.info_outline).paddingOnly(top: 6),
-                      ),
+                      // Align(
+                      //   alignment: Alignment.centerRight,
+                      //   child: Icon(Icons.info_outline).paddingOnly(top: 6),
+                      // ),
                     ],
                   ),
                   Gap(24),

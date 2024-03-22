@@ -36,7 +36,7 @@ dependencies:
   dio: ^5.4.1
   dotted_border: ^2.1.0
   dropdown_button2: ^2.3.9
-  file_picker: ^6.2.1
+  file_picker: ^6.2.0
   firebase_analytics: ^10.8.10
   firebase_auth: ^4.17.9
   firebase_core: ^2.27.1

@@ -57,17 +57,24 @@ public final class MainActivity extends FlutterActivity {
 
     }
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        Log.d("TAG", "onActivityResult: code: "+ requestCode);
-        if(resultCode!=1){
-            result.success("error");
-            return;
+  @Override
+protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    if (requestCode == 1) { // Check if this is the response we're waiting for
+        if (resultCode == RESULT_OK && data != null) { // Also check for RESULT_OK
+            if (result != null) {
+                result.success(data.getStringExtra("data"));
+                result = null; // Reset after use
+            } else {
+                Log.e("TAG", "Result is null in onActivityResult");
+            }
+        } else {
+            if (result != null) {
+                result.error("ERROR", "Failed or cancelled operation", null);
+                result = null; // Reset after use
+            }
         }
-        Log.d("TAG", "onActivityResult: ");
-
-        result.success(data.getStringExtra("data"));
-
     }
+}
+
 }
