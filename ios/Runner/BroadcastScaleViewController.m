@@ -75,10 +75,10 @@
             appDelegate.dataHandler(self.dataToSend);
             NSLog(@"application: data: %@", self.dataToSend);
             printf("\n application: closing viewController.m\n");
+             [[ELBroadcastScaleBleManager shareManager] stopScan];
         }
     });
     
-        [[ELBroadcastScaleBleManager shareManager] stopScan];
 }
 
 
@@ -202,8 +202,6 @@
     self.gender = gender;
     self.age = age;
     self.heightCm = heightCm;
-    
-
     // Process the received data
 }
 

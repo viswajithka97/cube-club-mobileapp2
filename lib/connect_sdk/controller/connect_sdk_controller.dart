@@ -75,7 +75,8 @@ class ConnectSDKController extends GetxController {
       final sendData = ScaleSendModel(
         age: userController.user.value.age!,
         height: int.parse(userController.user.value.height),
-        gender: userController.user.value.gender == "male" ? 1 : 2,
+        gender:
+            userController.user.value.gender!.toLowerCase() == "male" ? 1 : 2,
         // siddhesh data
         // age: 28,
         // height: 179,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../core/constants.dart';
 import '../../../utils/common_widgets.dart';
@@ -128,7 +129,7 @@ class _TextTileWidget extends StatelessWidget {
           ),
           kheight8,
           Text(
-            stats["category"]!.split(".").last,
+            stats["category"]!.split(".").last.capitalizeFirst!,
             style: TextStyle(
               color: stats["color"]! == "orange"
                   ? Colors.orange

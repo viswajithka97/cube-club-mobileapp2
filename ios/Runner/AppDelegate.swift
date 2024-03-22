@@ -13,7 +13,7 @@ import Foundation
             print("Received data in AppDelegate: \(data)")
             self.dataToSend = data
             result("\(data)")
-            // vc.dismiss(animated: true)
+            vc.dismiss(animated: true)
         }
     }
     
