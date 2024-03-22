@@ -587,7 +587,7 @@ class ActivityController extends GetxController {
 
     if (ext == "mp4") {
       LoadingHelper.showLoading(
-          "Uploading...', Please wait while we upload your profile picture.");
+          "Uploading...', Please wait while we upload your video.");
       final compressedPath = await compressVideo(path: files[0].path);
 
       proofsClicked.add(ProofClicked(path: compressedPath, type: "video"));
