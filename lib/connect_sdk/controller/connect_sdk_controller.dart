@@ -119,7 +119,7 @@ class ConnectSDKController extends GetxController {
             vwc: weightDataios.value.vwc.toString(),
             physicalAge: weightDataios.value.physicalAge.toString(),
             rom: weightDataios.value.rom.toString(),
-            weight: weightDataAndroid.value.actualWeight,
+            weight: weightDataios.value.weight,
             bmi: weightDataios.value.bmi.toString(),
             sfr: weightDataios.value.sfr.toString(),
             uvi: weightDataios.value.uvi.toString(),
@@ -167,6 +167,9 @@ class ConnectSDKController extends GetxController {
       );
 
       log(response.toString());
+      if (response != null) {
+        userController.createSnackBar("Weight data successfully added!");
+      }
       return false;
     } catch (e, stackTrace) {
       log("error while adding track data $e \n", stackTrace: stackTrace);
