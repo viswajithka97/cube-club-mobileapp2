@@ -584,18 +584,18 @@ class ActivityController extends GetxController {
     final files = medias!.path;
     String ext = files.split('.').last;
 
-    final mimeType = lookupMimeType(ext);
+    final mimeType = await lookupMimeType(files);
 
     log("message_typeee" + mimeType.toString());
     if (mimeType!.startsWith('video/')) {
       LoadingHelper.showLoading("", "", "Uploading...", false);
-      final compressedPath = await compressVideo(path: files);
+      // final compressedPath = await compressVideo(path: files);
 
-      proofsClicked.add(ProofClicked(path: compressedPath, type: "video"));
+      proofsClicked.add(ProofClicked(path: files, type: "video"));
 
       update(["proof"]);
       await uploadProof(
-        path: compressedPath,
+        path: files,
         postId: post_id.value,
         index: proofIndex.value,
         type: "video",
