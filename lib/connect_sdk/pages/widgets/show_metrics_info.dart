@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -17,7 +18,7 @@ openMetricsInfoSheet(
       ),
     ),
     SizedBox(
-      height: Get.height / 1.18,
+      height: Get.height / 1.2,
       child: Column(
         children: [
           kheight10,
@@ -47,40 +48,43 @@ openMetricsInfoSheet(
                 ),
               ),
               kheight16,
-              ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                shrinkWrap: true,
-                // physics: NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        healthMetrics[index]["name"]!,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 14,
-                          letterSpacing: -0.4,
-                          color: kblack,
-                          fontFamily: poppinsFont,
+              SizedBox(
+                height: Get.height / 1.6,
+                child: ListView.separated(
+                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  // shrinkWrap: true,
+
+                  itemBuilder: (context, index) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          healthMetrics[index]["name"]!,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                            letterSpacing: -0.4,
+                            color: kblack,
+                            fontFamily: poppinsFont,
+                          ),
                         ),
-                      ),
-                      kheight8,
-                      Text(
-                        healthMetrics[index]["description"]!,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 14,
-                          letterSpacing: -0.4,
-                          color: Color(0xff999997),
-                          fontFamily: poppinsFont,
+                        kheight8,
+                        Text(
+                          healthMetrics[index]["description"]!,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14,
+                            letterSpacing: -0.4,
+                            color: Color(0xff999997),
+                            fontFamily: poppinsFont,
+                          ),
                         ),
-                      ),
-                    ],
-                  );
-                },
-                separatorBuilder: (context, index) => kheight8,
-                itemCount: healthMetrics.length,
+                      ],
+                    );
+                  },
+                  separatorBuilder: (context, index) => kheight8,
+                  itemCount: healthMetrics.length,
+                ),
               ),
               kheight30,
             ],

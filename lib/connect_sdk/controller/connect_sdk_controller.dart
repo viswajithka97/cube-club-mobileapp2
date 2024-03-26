@@ -89,9 +89,15 @@ class ConnectSDKController extends GetxController {
         height: int.parse(userController.user.value.height),
         gender:
             userController.user.value.gender!.toLowerCase() == "male" ? 1 : 2,
+
         // siddhesh data
         // age: 28,
         // height: 179,
+        // gender: 1,
+
+        // ameer data
+        // age: 27,
+        // height: 169,
         // gender: 1,
       ).toMap();
       await platform
