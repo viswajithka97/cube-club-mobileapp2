@@ -21,6 +21,7 @@ class ConnectSDKController extends GetxController {
   static const platform = MethodChannel('flutter/dopamine');
   bool isConnected = false;
   Map<String, dynamic> data = {};
+  var is_refreshed = false.obs;
 
   var weightDataios = WeightDataModel().obs;
   var weightData = WeightDataModel().obs;
@@ -75,6 +76,7 @@ class ConnectSDKController extends GetxController {
   }
 
   connectWeightScale() async {
+    log("called");
     end_value = 0;
     update(["count"]);
     try {
@@ -91,7 +93,7 @@ class ConnectSDKController extends GetxController {
       ).toMap();
       await platform
           .invokeMethod(
-        'start',
+        is_refreshed.value ? 'refresh' : 'start',
         sendData,
       )
           .then((result) {
@@ -139,6 +141,7 @@ class ConnectSDKController extends GetxController {
           update(["count"]);
         }
 
+        is_refreshed(true);
         isConnected = true;
         update(["value"]);
         update(["connect"]);

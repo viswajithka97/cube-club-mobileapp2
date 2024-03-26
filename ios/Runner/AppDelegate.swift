@@ -30,35 +30,12 @@ import Foundation
         if let controller = window?.rootViewController as? FlutterViewController {
             let channel = FlutterMethodChannel(name: "flutter/dopamine", binaryMessenger: controller.binaryMessenger)
             channel.setMethodCallHandler { [weak self] call, result in
-                guard call.method == "start" else {
+                // Handle 'start' and 'refresh' method calls
+                if call.method == "start" || call.method == "refresh" {
+                    self?.processMethodCall(call: call, result: result)
+                } else {
                     result(FlutterMethodNotImplemented)
-                    return
                 }
-
-                 // Extract age, height, and gender from the method call arguments
-            guard let args = call.arguments as? [String: Any],
-                  let age = args["age"] as? Int,
-                  let heightCm = args["height"] as? Int,
-                  let gender = args["gender"] as? Int,
-                  let vc = UIStoryboard(name: "sdk", bundle: nil).instantiateViewController(withIdentifier: "sdk") as? BroadcastScaleViewController else {
-                result(FlutterError(code: "BAD_ARGS",
-                                    message: "Wrong arguments passed for method \(call.method)",
-                                    details: "Expected 'age', 'height', and 'gender'."))
-                return
-            }
-                
-                // Attempt to instantiate the view controller from the 'sdk' storyboard
-                guard let vc = UIStoryboard(name: "sdk", bundle: nil).instantiateViewController(withIdentifier: "sdk") as? UIViewController else {
-                    print("Could not instantiate view controller with identifier 'sdk' from storyboard 'sdk'")
-                    result(FlutterError(code: "UNAVAILABLE",
-                                        message: "Unable to find the view controller",
-                                        details: nil))
-                    return
-                }
-                
-                self?.setupDataHandler(result: result, vc: vc)
-// This is where you're likely encountering the "missing argument labels" error
-self?.presentViewController(vc, gender: gender, age: age, heightCm: heightCm)
             }
         }
         
@@ -66,16 +43,35 @@ self?.presentViewController(vc, gender: gender, age: age, heightCm: heightCm)
         return super.application(application, didFinishLaunchingWithOptions: launchOptions)
     }
     
-    // Present a view controller with appropriate settings
-    private func presentViewController(_ vc: UIViewController, gender: Int, age: Int, heightCm: Int) {
-    // If the view controller is of type BroadcastScaleViewController, handle it specially
-    if let viewController = vc as? BroadcastScaleViewController {
-        // Pass the received arguments
-    viewController.receiveDataWithgender(Int32(gender), age: Int32(age), heightCm: Int32(heightCm))
-        viewController.scanBle()
+    // Common method to process 'start' and 'refresh' method calls
+    private func processMethodCall(call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let args = call.arguments as? [String: Any],
+              let age = args["age"] as? Int,
+              let heightCm = args["height"] as? Int,
+              let gender = args["gender"] as? Int,
+              let vc = UIStoryboard(name: "sdk", bundle: nil).instantiateViewController(withIdentifier: "sdk") as? UIViewController else {
+            result(FlutterError(code: "BAD_ARGS",
+                                message: "Wrong arguments passed for method \(call.method)",
+                                details: "Expected 'age', 'height', and 'gender'."))
+            return
+        }
+        
+        self.setupDataHandler(result: result, vc: vc)
+        self.presentViewController(vc, gender: gender, age: age, heightCm: heightCm)
     }
     
-    // Present the view controller
+    // Present a view controller with appropriate settings
+    private func presentViewController(_ vc: UIViewController, gender: Int, age: Int, heightCm: Int) {
+        // Check if the view controller is of type BroadcastScaleViewController
+        if let viewController = vc as? BroadcastScaleViewController {
+            // Pass the received arguments
+            viewController.receiveDataWithgender(Int32(gender), age: Int32(age), heightCm: Int32(heightCm))
+            viewController.scanBle()
+        }
+        
+        // Present the view controller
+    }
 }
 
-}
+// Ensure you have a BroadcastScaleViewController defined somewhere in your project
+// that can handle the `receiveDataWithgender(_:age:heightCm:)` and `scanBle()` methods.

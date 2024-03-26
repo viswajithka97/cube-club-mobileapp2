@@ -82,14 +82,7 @@
 }
 
 
-- (void)viewDidLoad {
-    [super viewDidLoad];
-    // Start scanning and set delegate as usual
-    [ELBroadcastScaleBleManager shareManager].broadcastScaleBleDelegate = self;
-    [[ELBroadcastScaleBleManager shareManager] startScan];
-}
 - (void)scanBle {
-    // [super viewDidLoad];
     // Start scanning and set delegate as usual
     [ELBroadcastScaleBleManager shareManager].broadcastScaleBleDelegate = self;
     [[ELBroadcastScaleBleManager shareManager] startScan];
@@ -145,57 +138,11 @@
     self.textView.text = [NSString stringWithFormat:@"%@\n",log];
 }
 
-// -(void)setupUI{
-    
-//     self.statusLbl = [[UILabel alloc] init];
-//     self.statusLbl.text = @"Connecting";
-//     self.statusLbl.adjustsFontSizeToFitWidth = YES;
-//     self.statusLbl.font = [UIFont boldSystemFontOfSize:20];
-//     self.statusLbl.textColor = [UIColor redColor];
-//     self.statusLbl.textAlignment = NSTextAlignmentCenter;
-//     [self.view addSubview:self.statusLbl];
-//     [self.statusLbl mas_makeConstraints:^(MASConstraintMaker *make) {
-//         make.top.offset(90);
-//         make.height.mas_equalTo(40);
-//         make.left.mas_equalTo(10);
-//         make.right.mas_equalTo(-10);
-//     }];
-    
-//     self.textView = [[UITextView alloc] init];
-//     self.textView.backgroundColor = [UIColor lightGrayColor];
-//     self.textView.text = @"Log";
-//     self.textView.textColor = [UIColor redColor];
-//     [self.view addSubview:self.textView];
-//     [self.textView mas_makeConstraints:^(MASConstraintMaker *make) {
-//         make.top.equalTo(self.statusLbl.mas_bottom).offset(20);
-//         make.centerX.offset(0);
-//         make.width.equalTo(self.statusLbl);
-//         make.bottom.offset(-34);
-//     }];
-    
-    
-// }
-
 -(void)dealloc{
     
     [[ELBroadcastScaleBleManager shareManager] stopScan];
 }
 
-
-- (void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
-    self.textView.text = @"kajsbdabd";
-    self.textView.textColor=UIColor.blueColor;
-    
-
-#warning --- test algorithm
-    
-    
-
-//    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Test Algorithm" message:str preferredStyle:(UIAlertControllerStyleAlert)];
-//    [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:(UIAlertActionStyleDefault) handler:nil]];
-//    [self presentViewController:alert animated:YES completion:nil];
-
-}
 
 - (void)receiveDataWithgender:(int)gender age:(int) age heightCm: (int) heightCm {
     NSLog(@"gender: %d\nage: %d\nheightCm: %d", gender,age,heightCm);

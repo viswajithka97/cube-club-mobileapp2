@@ -62,26 +62,30 @@ class SDKConnectedWidget extends StatelessWidget {
           ),
         ),
         kheight10,
-        FittedBox(
-          child: KContainer(
-            ontap: () {
-              sdkController.createSdkTrack();
-            },
-            borderRadius: BorderRadius.circular(24),
-            color: kblack,
-            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 30),
-            child: Center(
-              child: Text(
-                "Log Weight",
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 14,
-                  letterSpacing: -0.4,
-                  color: primaryColor,
-                ),
-              ),
-            ),
-          ),
+        Obx(
+          () => sdkController.is_refreshed.value
+              ? FittedBox(
+                  child: KContainer(
+                    ontap: () {
+                      sdkController.createSdkTrack();
+                    },
+                    borderRadius: BorderRadius.circular(24),
+                    color: kblack,
+                    padding: EdgeInsets.symmetric(vertical: 8, horizontal: 30),
+                    child: Center(
+                      child: Text(
+                        "Log Weight",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          letterSpacing: -0.4,
+                          color: primaryColor,
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              : SizedBox(),
         ),
       ],
     );

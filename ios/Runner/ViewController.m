@@ -17,25 +17,6 @@
 
 @implementation ViewController
 
-- (void)viewDidLoad {
-    printf("asdasdadsadasdasd");
-    BroadcastScaleViewController *vc = [[BroadcastScaleViewController alloc] init];
-    vc.delegate = self;
-//    vc.receiveData()
-    // [self presentViewController:vc animated:YES completion:nil];
-}
-- (IBAction)click:(id)sender {
-    printf("in clikcinngngngngnngasd");
-    BroadcastScaleViewController *vc = [[BroadcastScaleViewController alloc] init];
-    vc.delegate = self;
-//    vc.receiveData()
-    [self presentViewController:vc animated:YES completion:nil];
-}
-
-- (void)showData:(NSString*)data{
-    printf("%s", [data UTF8String]);
-}
-
 - (void)passData:(NSString *)data {
     printf("\n%s\n", [data UTF8String]);
     AppDelegate *appDelegate = (AppDelegate *)[[UIApplication sharedApplication] delegate];
