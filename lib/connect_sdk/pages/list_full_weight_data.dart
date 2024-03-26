@@ -31,6 +31,7 @@ class CompleteWeightDataPage extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  kheight16,
                   Text(
                     "Weight Logs",
                     style: TextStyle(

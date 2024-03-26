@@ -19,8 +19,20 @@ class SdkValuesWidget extends StatelessWidget {
         id: "value",
         builder: (connectSdkController) {
           return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Gap(Get.height / 2.2),
+              Text(
+                "Health Data",
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 20,
+                  letterSpacing: -0.2,
+                  fontFamily: poppinsFont,
+                  color: kblack,
+                ),
+              ),
+              kheight20,
               SdkRowTileWidget(
                 title1: "BMI",
                 title2: "FAT(%)",

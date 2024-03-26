@@ -2,7 +2,7 @@ enum BmiCategory { low, healthy, high, obese }
 
 enum FatCategory { low, healthy, high, obese }
 
-enum MuscleMassCategory { low, healthy, high }
+enum MuscleMassCategory { low, moderate, high }
 
 enum VisceralFatCategory { low, healthy, high, obese }
 
@@ -59,21 +59,23 @@ Map<String, String> categorizeFat(double fatPercentage, int gender) {
 }
 
 Map<String, String> categorizeMuscleMass(double muscleMass) {
-  if (muscleMass < 30) {
+  if (muscleMass < 20) {
     return {'category': MuscleMassCategory.low.toString(), 'color': 'orange'};
-  } else if (muscleMass <= 40) {
+  } else if (muscleMass <= 60) {
     return {
-      'category': MuscleMassCategory.healthy.toString(),
+      'category': MuscleMassCategory.moderate.toString(),
       'color': 'green'
     };
   } else {
-    return {'category': MuscleMassCategory.high.toString(), 'color': 'red'};
+    // Changed to a neutral color for high muscle mass
+    return {'category': MuscleMassCategory.high.toString(), 'color': 'blue'};
   }
 }
 
 Map<String, String> categorizeVisceralFat(int visceralFat) {
   if (visceralFat < 10) {
-    return {'category': VisceralFatCategory.low.toString(), 'color': 'orange'};
+    // Changed to green for low visceral fat
+    return {'category': VisceralFatCategory.low.toString(), 'color': 'green'};
   } else if (visceralFat <= 14) {
     return {
       'category': VisceralFatCategory.healthy.toString(),
@@ -92,7 +94,8 @@ Map<String, String> categorizeBMR(double bmr) {
   } else if (bmr <= 1627) {
     return {'category': BmrCategory.healthy.toString(), 'color': 'green'};
   } else {
-    return {'category': BmrCategory.high.toString(), 'color': 'red'};
+    // Adjusted to a more neutral color for high BMR
+    return {'category': BmrCategory.high.toString(), 'color': 'blue'};
   }
 }
 
@@ -113,7 +116,8 @@ Map<String, String> categorizeProtein(double proteinPercentage) {
   } else if (proteinPercentage <= 20) {
     return {'category': ProteinCategory.healthy.toString(), 'color': 'green'};
   } else {
-    return {'category': ProteinCategory.high.toString(), 'color': 'red'};
+    // Considered using a more neutral color for high protein
+    return {'category': ProteinCategory.high.toString(), 'color': 'blue'};
   }
 }
 
@@ -133,7 +137,5 @@ Map<String, String> categorizeBodyAge(int bodyAge, int chronologicalAge) {
   return {'category': BodyAgeCategory.older.toString(), 'color': 'orange'};
 }
 
+// Note: The implementation for Bone Mass and Body Water % categories are not provided as their thresholds were not discussed.
 
-// Note: The categories for Bone Mass and Body Water % are not implemented
-// here as their initial implementations were not provided. They can be
-// implemented similarly based on the provided thresholds.

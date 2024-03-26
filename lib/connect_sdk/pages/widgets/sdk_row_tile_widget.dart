@@ -104,7 +104,7 @@ class _TextTileWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(
         vertical: 4,
-        horizontal: 16,
+        horizontal: 10,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -115,6 +115,7 @@ class _TextTileWidget extends StatelessWidget {
               color: kblack.withOpacity(0.28),
               fontWeight: FontWeight.w600,
               fontSize: 12,
+              fontFamily: poppinsFont,
               letterSpacing: -0.4,
             ),
             textAlign: TextAlign.center,
@@ -123,9 +124,10 @@ class _TextTileWidget extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              color: kblack,
+              color: _checkColor(),
               fontWeight: FontWeight.w700,
               fontSize: 24,
+              fontFamily: poppinsFont,
               letterSpacing: -0.2,
             ),
             textAlign: TextAlign.center,
@@ -134,13 +136,11 @@ class _TextTileWidget extends StatelessWidget {
           Text(
             stats["category"]!.split(".").last.capitalizeFirst!,
             style: TextStyle(
-              color: stats["color"]! == "orange"
-                  ? Colors.orange
-                  : stats["color"]! == "green"
-                      ? Color(0xff08C10F)
-                      : Color(0xffEC3D3D),
+              color: _checkColor(),
+              // color: kblack,
               fontWeight: FontWeight.w600,
               fontSize: 12,
+              fontFamily: poppinsFont,
               letterSpacing: -0.4,
             ),
             textAlign: TextAlign.center,
@@ -148,5 +148,15 @@ class _TextTileWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Color _checkColor() {
+    return stats["color"] == "orange"
+        ? Colors.orange
+        : stats["color"] == "green"
+            ? Color(0xff08C10F)
+            : stats["color"] == "blue"
+                ? primaryBlue
+                : Color(0xffEC3D3D);
   }
 }
