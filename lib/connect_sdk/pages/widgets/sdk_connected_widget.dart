@@ -16,15 +16,17 @@ class SDKConnectedWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(
-          "Current Weight",
-          style: TextStyle(
-            color: kblack.withOpacity(0.3),
-            fontWeight: FontWeight.w600,
-            fontSize: 14,
-            letterSpacing: -0.4,
-          ),
-        ),
+        Obx(() => Text(
+              sdkController.is_checking.value
+                  ? "Checking Weight"
+                  : "Current Weight",
+              style: TextStyle(
+                color: kblack.withOpacity(0.3),
+                fontWeight: FontWeight.w600,
+                fontSize: 14,
+                letterSpacing: -0.4,
+              ),
+            )),
         kheight4,
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 30),

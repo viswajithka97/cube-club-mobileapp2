@@ -23,6 +23,7 @@ class ConnectSDKController extends GetxController {
   Map<String, dynamic> data = {};
   var is_refreshed = false.obs;
   var is_logged = false.obs;
+  var is_checking = false.obs;
 
   var weightDataios = WeightDataModel().obs;
   var weightData = WeightDataModel().obs;
@@ -77,6 +78,7 @@ class ConnectSDKController extends GetxController {
   }
 
   connectWeightScale() async {
+    is_checking(true);
     log("called");
     end_value = 0;
     update(["count"]);
@@ -141,7 +143,7 @@ class ConnectSDKController extends GetxController {
           weightData.value = WeightDataModel.fromJson(data);
           update(["count"]);
         }
-
+        is_checking(false);
         is_refreshed(true);
         is_logged(false);
         isConnected = true;
