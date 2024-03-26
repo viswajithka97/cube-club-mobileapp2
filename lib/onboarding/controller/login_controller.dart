@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:Dopamine.fit/core/api_end_points/user_end_points.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -68,7 +69,7 @@ class LoginController extends GetxController {
 
           await ApiServices()
               .apiPostMethod(
-            apiUrl: "/api/v1/user/sendOtp",
+            apiUrl: UserEndPoints.sendOtp,
             params: payload1,
           )
               .then((res) {
@@ -173,7 +174,7 @@ class LoginController extends GetxController {
 
       await ApiServices()
           .apiPostMethod(
-        apiUrl: "/api/v1/user/sendOtp",
+        apiUrl: UserEndPoints.sendOtp,
         params: payload1,
       )
           .then((res) {

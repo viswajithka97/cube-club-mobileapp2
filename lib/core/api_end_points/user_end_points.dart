@@ -1,4 +1,5 @@
 class UserEndPoints {
+  static const sendOtp = "/api/v1/user/sendOtp";
   static const verifyOtp = "/api/v1/user/verifyOtp";
   static const getUserDetails = "/api/v1/user/getUserDetails";
   static const uploadProfilePic = "/api/v1/upload/uploadProfileImage";

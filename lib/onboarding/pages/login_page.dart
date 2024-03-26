@@ -12,6 +12,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 
 import '../../controllers/user_controller.dart';
+import '../../core/api_end_points/user_end_points.dart';
 import '../../core/asset_images.dart';
 import '../../core/constants.dart';
 import '../../utils/api_services.dart';
@@ -360,7 +361,7 @@ class _LoginPageState extends State<LoginPage> {
                           kwidth15,
                           GestureDetector(
                             onTap: () {
-                              // loginController.signInWithGoogle();
+                              loginController.signInWithGoogle();
                             },
                             child: Align(
                               alignment: Alignment.center,
@@ -383,7 +384,7 @@ class _LoginPageState extends State<LoginPage> {
                           Platform.isIOS
                               ? GestureDetector(
                                   onTap: () {
-                                    // loginController.signInWithApple();
+                                    loginController.signInWithApple();
                                   },
                                   child: Align(
                                     alignment: Alignment.center,
@@ -437,7 +438,7 @@ class _LoginPageState extends State<LoginPage> {
 
                       await ApiServices()
                           .apiPostMethod(
-                        apiUrl: "/api/v1/user/sendOtp",
+                        apiUrl: UserEndPoints.sendOtp,
                         params: payload1,
                       )
                           .then((res) {
@@ -549,7 +550,7 @@ class _LoginPageState extends State<LoginPage> {
 
                         await ApiServices()
                             .apiPostMethod(
-                          apiUrl: "/api/v1/user/sendOtp",
+                          apiUrl: UserEndPoints.sendOtp,
                           params: payload1,
                         )
                             .then((res) {
