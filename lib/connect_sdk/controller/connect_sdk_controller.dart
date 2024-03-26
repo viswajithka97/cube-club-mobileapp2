@@ -35,9 +35,9 @@ class ConnectSDKController extends GetxController {
   SMIInput<bool>? triggerInput;
   double end_value = 0;
 
-  Future<bool> checkBluetoothPermission() async {
+  Future checkBluetoothPermission() async {
     // Request permissions
-    Map<Permission, PermissionStatus> statuses = await [
+    await [
       Permission.bluetooth,
       Permission.bluetoothConnect,
       Permission.bluetoothScan,
@@ -46,10 +46,6 @@ class ConnectSDKController extends GetxController {
     ].request();
 
     // Check if all permissions are granted
-    bool allGranted =
-        statuses.values.every((status) => status == PermissionStatus.granted);
-
-    return allGranted;
   }
 
   loadRive() async {
