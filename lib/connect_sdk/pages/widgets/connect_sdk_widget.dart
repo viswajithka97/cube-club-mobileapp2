@@ -44,7 +44,11 @@ class ConnectSdkWidget extends StatelessWidget {
         PrimaryButton(
           title: "Stand on Scale",
           onTap: () {
-            connectSdkController.connectWeightScale();
+            connectSdkController.checkBluetoothPermission().then((value) {
+              if (value == true) {
+                connectSdkController.connectWeightScale();
+              }
+            });
           },
         ),
       ],

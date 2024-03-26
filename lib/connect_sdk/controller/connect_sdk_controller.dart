@@ -32,14 +32,21 @@ class ConnectSDKController extends GetxController {
   SMIInput<bool>? triggerInput;
   double end_value = 0;
 
-  checkBluetoothPermission() async {
-    await [
+  Future<bool> checkBluetoothPermission() async {
+    // Request permissions
+    Map<Permission, PermissionStatus> statuses = await [
       Permission.bluetooth,
       Permission.bluetoothConnect,
       Permission.bluetoothScan,
       Permission.location,
       Permission.nearbyWifiDevices,
     ].request();
+
+    // Check if all permissions are granted
+    bool allGranted =
+        statuses.values.every((status) => status == PermissionStatus.granted);
+
+    return allGranted;
   }
 
   loadRive() async {
@@ -70,8 +77,8 @@ class ConnectSDKController extends GetxController {
   connectWeightScale() async {
     end_value = 0;
     update(["count"]);
-    controlRive(triggerName: "Start");
     try {
+      controlRive(triggerName: "Start");
       final sendData = ScaleSendModel(
         age: userController.user.value.age!,
         height: int.parse(userController.user.value.height),
@@ -138,8 +145,11 @@ class ConnectSDKController extends GetxController {
         controlRive(triggerName: "Stop");
         log('fetchData $result');
       });
-    } on PlatformException catch (e) {
-      print(e);
+    } on PlatformException catch (e, stackTrace) {
+      log("error while fetching data platform exception  $e ",
+          stackTrace: stackTrace);
+    } catch (e, stackTrace) {
+      log("error while fetching data $e \n", stackTrace: stackTrace);
     }
   }
 

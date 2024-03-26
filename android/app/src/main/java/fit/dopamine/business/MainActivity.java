@@ -61,7 +61,9 @@ public final class MainActivity extends FlutterActivity {
 protected void onActivityResult(int requestCode, int resultCode, Intent data) {
     super.onActivityResult(requestCode, resultCode, data);
     if (requestCode == 1) { // Check if this is the response we're waiting for
-        if (resultCode == RESULT_OK && data != null) { // Also check for RESULT_OK
+
+
+        if (data != null) { // Also check for RESULT_OK
             if (result != null) {
                 result.success(data.getStringExtra("data"));
                 result = null; // Reset after use
