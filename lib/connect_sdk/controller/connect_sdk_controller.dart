@@ -22,6 +22,7 @@ class ConnectSDKController extends GetxController {
   bool isConnected = false;
   Map<String, dynamic> data = {};
   var is_refreshed = false.obs;
+  var is_logged = false.obs;
 
   var weightDataios = WeightDataModel().obs;
   var weightData = WeightDataModel().obs;
@@ -142,6 +143,7 @@ class ConnectSDKController extends GetxController {
         }
 
         is_refreshed(true);
+        is_logged(false);
         isConnected = true;
         update(["value"]);
         update(["connect"]);
@@ -181,6 +183,7 @@ class ConnectSDKController extends GetxController {
 
       log(response.toString());
       if (response != null) {
+        is_logged(true);
         userController.createSnackBar("Weight data successfully added!");
       }
       return false;

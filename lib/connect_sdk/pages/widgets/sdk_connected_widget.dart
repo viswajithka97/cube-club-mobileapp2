@@ -63,7 +63,8 @@ class SDKConnectedWidget extends StatelessWidget {
         ),
         kheight10,
         Obx(
-          () => sdkController.is_refreshed.value
+          () => sdkController.is_refreshed.value == true &&
+                  sdkController.is_logged.value == false
               ? FittedBox(
                   child: KContainer(
                     ontap: () {
