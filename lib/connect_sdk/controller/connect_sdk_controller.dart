@@ -74,6 +74,7 @@ class ConnectSDKController extends GetxController {
   }
 
   connectWeightScale() async {
+    checkBluetoothPermission();
     is_checking(true);
     log("called");
     end_value = 0;
@@ -98,7 +99,11 @@ class ConnectSDKController extends GetxController {
       ).toMap();
       await platform
           .invokeMethod(
-        is_refreshed.value ? 'refresh' : 'start',
+        Platform.isAndroid
+            ? "start"
+            : is_refreshed.value
+                ? 'refresh'
+                : 'start',
         sendData,
       )
           .then((result) {
