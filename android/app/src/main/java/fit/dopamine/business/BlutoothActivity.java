@@ -99,7 +99,7 @@ public class BlutoothActivity extends BaseBlueToothActivity implements Broadcast
         }
         Log.d("TAG", "checkAndRequestPermissions: insidee checkPermission after forr");
         if (!missingPermissions.isEmpty()) {
-            // ActivityCompat.requestPermissions(this, missingPermissions.toArray(new String[0]), REQUEST_ALL_PERMISSIONS);
+            ActivityCompat.requestPermissions(this, missingPermissions.toArray(new String[0]), REQUEST_ALL_PERMISSIONS);
         }
         Log.d("TAG", "checkAndRequestPermissions: insidee checkPermission after if");
     }
