@@ -67,11 +67,13 @@ class _ProfilePageState extends State<ProfilePage> {
                         style: Theme.of(context).textTheme.displayLarge,
                       ),
                       kwidth10,
-                      Image.asset(
-                        AssetImages.verifiedIcon,
-                        height: 27,
-                        width: 24,
-                      ),
+                      userController.user.value.roleId == 9
+                          ? Image.asset(
+                              AssetImages.verifiedIcon,
+                              height: 27,
+                              width: 24,
+                            )
+                          : SizedBox(),
                     ],
                   ),
                 ],
