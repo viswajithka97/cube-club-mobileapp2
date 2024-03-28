@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -32,6 +32,8 @@
 		992571842BA9587000FDABA6 /* ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 992571562BA9586E00FDABA6 /* ViewController.m */; };
 		992571852BA9594000FDABA6 /* AILinkBleSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 992571532BA9586E00FDABA6 /* AILinkBleSDK.framework */; };
 		99634DF12BA969050083B727 /* sdk.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 992571592BA9586E00FDABA6 /* sdk.storyboard */; };
+		99BACDEF2BB580C000B396CC /* DataDelegateForSwift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99BACDEC2BB580C000B396CC /* DataDelegateForSwift.swift */; };
+		99BACDF02BB580C000B396CC /* DataDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99BACDEE2BB580C000B396CC /* DataDelegate.swift */; };
 		A23D98DA9813B9A60A094595 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D6743C4743B8EC4BB5ED5AE /* Pods_Runner.framework */; };
 		E788E3E4434A0BDA5FFEF2DA /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 62ED60B12BD3D4AC7DAE1FF2 /* Pods_Runner.framework */; };
 /* End PBXBuildFile section */
@@ -110,6 +112,9 @@
 		992571752BA9587000FDABA6 /* MASConstraint+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MASConstraint+Private.h"; sourceTree = "<group>"; };
 		99395F312ABDC51100896A7F /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		99395F332ABDC51100896A7F /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		99BACDEC2BB580C000B396CC /* DataDelegateForSwift.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = DataDelegateForSwift.swift; path = ../../../../../Desktop/scale_ios/ios/Runner/DataDelegateForSwift.swift; sourceTree = "<group>"; };
+		99BACDED2BB580C000B396CC /* DataDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DataDelegate.h; path = ../../../../../Desktop/scale_ios/ios/Runner/DataDelegate.h; sourceTree = "<group>"; };
+		99BACDEE2BB580C000B396CC /* DataDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = DataDelegate.swift; path = ../../../../../Desktop/scale_ios/ios/Runner/DataDelegate.swift; sourceTree = "<group>"; };
 		A47D8022113709FCF93AD044 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		C862D6F729534310007FE14E /* RunnerDebug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RunnerDebug.entitlements; sourceTree = "<group>"; };
 		CED4DA06651B64FB3544D39A /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
@@ -191,6 +196,9 @@
 				9925715B2BA9586F00FDABA6 /* AppDelegate.m */,
 				992571552BA9586E00FDABA6 /* Assets.xcassets */,
 				992571502BA9586E00FDABA6 /* BroadcastScaleViewController.h */,
+				99BACDED2BB580C000B396CC /* DataDelegate.h */,
+				99BACDEE2BB580C000B396CC /* DataDelegate.swift */,
+				99BACDEC2BB580C000B396CC /* DataDelegateForSwift.swift */,
 				9925715A2BA9586E00FDABA6 /* BroadcastScaleViewController.m */,
 				992571522BA9586E00FDABA6 /* Info.plist */,
 				992571572BA9586E00FDABA6 /* main.m */,
@@ -434,6 +442,7 @@
 			files = (
 				992571842BA9587000FDABA6 /* ViewController.m in Sources */,
 				9925717F2BA9587000FDABA6 /* MASViewConstraint.m in Sources */,
+				99BACDEF2BB580C000B396CC /* DataDelegateForSwift.swift in Sources */,
 				992571782BA9587000FDABA6 /* MASViewAttribute.m in Sources */,
 				992571812BA9587000FDABA6 /* NSArray+MASAdditions.m in Sources */,
 				992571762BA9587000FDABA6 /* MASConstraintMaker.m in Sources */,
@@ -442,6 +451,7 @@
 				992571792BA9587000FDABA6 /* MASConstraint.m in Sources */,
 				992571822BA9587000FDABA6 /* MASCompositeConstraint.m in Sources */,
 				9925714E2BA957F700FDABA6 /* DataDelegateForSwift.swift in Sources */,
+				99BACDF02BB580C000B396CC /* DataDelegate.swift in Sources */,
 				9925717C2BA9587000FDABA6 /* BroadcastScaleViewController.m in Sources */,
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				9925714D2BA957F700FDABA6 /* DataDelegate.swift in Sources */,
