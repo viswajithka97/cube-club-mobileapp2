@@ -99,7 +99,9 @@ public class BlutoothActivity extends BaseBlueToothActivity implements Broadcast
         }
         Log.d("TAG", "checkAndRequestPermissions: insidee checkPermission after forr");
         if (!missingPermissions.isEmpty()) {
-            ActivityCompat.requestPermissions(this, missingPermissions.toArray(new String[0]), REQUEST_ALL_PERMISSIONS);
+        Log.d("TAG", "checkAndRequestPermissions: insidee missing permission not empty");
+
+            // ActivityCompat.requestPermissions(this, missingPermissions.toArray(new String[0]), REQUEST_ALL_PERMISSIONS);
         }
         Log.d("TAG", "checkAndRequestPermissions: insidee checkPermission after if");
     }
@@ -193,6 +195,8 @@ public class BlutoothActivity extends BaseBlueToothActivity implements Broadcast
             }
 
             json.put("actualWeight", actualWeight);
+                System.out.println("actualWeight: "+actualWeight);
+
 
             // mStringList.add("Calling algorithm library method Gender Male 1 Female 2 Age 0-120 (included); Weight 0-220kg (included); Height 0-270cm (included); Impedance less than or equal to 1000");
             // mStringList.add("AlgorithmUtil.getBodyFatData(AlgorithmUtil.AlgorithmType.TYPE_AICARE, sex, age, weight_kg, height_cm, adc);");

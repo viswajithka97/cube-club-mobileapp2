@@ -30,7 +30,7 @@ public final class MainActivity extends FlutterActivity {
                         (call, result) -> {
                             this.result=result;
                             Log.d("TAG", "configureFlutterEngine: ");
-                            if (call.method.equals("start")){
+                            if (call.method.equals("weight_scan_start")){
                                 Log.d("TAG", "configureFlutterEngine: start");
                                 Intent myIntent = new Intent(this, BlutoothActivity.class);
 

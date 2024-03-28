@@ -31,7 +31,7 @@ import Foundation
             let channel = FlutterMethodChannel(name: "flutter/dopamine", binaryMessenger: controller.binaryMessenger)
             channel.setMethodCallHandler { [weak self] call, result in
                 // Handle 'start' and 'refresh' method calls
-                if call.method == "start" || call.method == "refresh" {
+                if call.method == "weight_scan_start" || call.method == "refresh" {
                     self?.processMethodCall(call: call, result: result)
                 } else {
                     result(FlutterMethodNotImplemented)

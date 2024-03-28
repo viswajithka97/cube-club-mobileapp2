@@ -17,23 +17,27 @@ import '../models/weight_data_model.dart';
 import '../models/weight_data_model_android.dart';
 
 class ConnectSDKController extends GetxController {
-  final userController = Get.find<UserController>();
   static const platform = MethodChannel('flutter/dopamine');
-  bool isConnected = false;
-  Map<String, dynamic> data = {};
-  var is_refreshed = false.obs;
-  var is_logged = false.obs;
-  var is_checking = false.obs;
-
-  var weightDataios = WeightDataModel().obs;
-  var weightData = WeightDataModel().obs;
 
   var completeWeightData = <CompleteWeightDataModel>[];
-  var weightDataAndroid = WeightDataAndroidModel().obs;
-
+  Map<String, dynamic> data = {};
+  double end_value = 0;
+  bool isConnected = false;
+  var is_checking = false.obs;
+  var is_logged = false.obs;
+  var is_refreshed = false.obs;
   StateMachineController? riveController;
   SMIInput<bool>? triggerInput;
-  double end_value = 0;
+  final userController = Get.find<UserController>();
+  var weightData = WeightDataModel().obs;
+  var weightDataAndroid = WeightDataAndroidModel().obs;
+  var weightDataios = WeightDataModel().obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    loadRive();
+  }
 
   Future checkBluetoothPermission() async {
     // Request permissions
@@ -43,6 +47,7 @@ class ConnectSDKController extends GetxController {
       Permission.bluetoothScan,
       Permission.location,
       Permission.nearbyWifiDevices,
+      Permission.bluetoothAdvertise,
     ].request();
 
     // Check if all permissions are granted
@@ -97,13 +102,16 @@ class ConnectSDKController extends GetxController {
         // height: 169,
         // gender: 1,
       ).toMap();
+      final type = Platform.isAndroid
+          ? "weight_scan_start"
+          : is_refreshed.value
+              ? 'refresh'
+              : 'weight_scan_start';
+
+      print("method channel type $type");
       await platform
           .invokeMethod(
-        Platform.isAndroid
-            ? "start"
-            : is_refreshed.value
-                ? 'refresh'
-                : 'start',
+        type,
         sendData,
       )
           .then((result) {
@@ -269,11 +277,5 @@ class ConnectSDKController extends GetxController {
     } catch (e, stackTrace) {
       log("error in get full track data => $e \n", stackTrace: stackTrace);
     }
-  }
-
-  @override
-  void onInit() {
-    super.onInit();
-    loadRive();
   }
 }

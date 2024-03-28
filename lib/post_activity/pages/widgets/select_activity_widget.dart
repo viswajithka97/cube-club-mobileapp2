@@ -82,7 +82,7 @@ Future<dynamic> selectActivityWidget({
                       return u.activityName.toLowerCase().contains(val);
                     },
                   ).toList();
-                  activityController.update();
+                  activityController.update(["activities"]);
                 },
               ),
             ),
