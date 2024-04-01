@@ -23,7 +23,9 @@ class _ExpertPostPageState extends State<ExpertPostPage> {
 
     // SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
     //   timeStamp.delay();
-    homeController.getExpertFeed();
+    if (homeController.expertFeedData.isEmpty) {
+      homeController.getExpertFeed();
+    }
     // });
   }
 

@@ -21,7 +21,10 @@ class _ClubPostViewState extends State<ClubPostView> {
   void initState() {
     super.initState();
     // SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-    homeController.getClubFeed();
+
+    if (homeController.clubFeedData.isEmpty) {
+      homeController.getClubFeed();
+    }
     // });
   }
 
