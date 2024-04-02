@@ -72,6 +72,7 @@ class SettingsPage extends StatelessWidget {
       padding: const EdgeInsets.all(12.0),
       borderRadius: kradius8,
       color: kwhite,
+      width: Get.width,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

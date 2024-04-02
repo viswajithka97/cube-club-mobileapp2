@@ -1,6 +1,5 @@
 import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/core/asset_images.dart';
-import 'package:Dopamine.fit/utils/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -24,27 +23,7 @@ class _WarrantyActivatedPageState extends State<WarrantyActivatedPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: 100,
         systemOverlayStyle: appbarCustomOverlay,
-        // bottom: PreferredSize(
-        //   child: Container(
-        //     width: Get.width,
-        //     height: 60,
-        //     padding: EdgeInsets.all(14),
-        //     decoration: BoxDecoration(
-        //       color: primaryColor,
-        //     ),
-        //     child: RotatedBox(
-        //       quarterTurns: 1,
-        //       child: Image.asset(
-        //         "images/cube_logo.png",
-        //         color: kblack,
-        //       ),
-        //     ),
-        //   ),
-        //   preferredSize: Size.fromHeight(20.0),
-        // ),
-        backgroundColor: kwhite,
         leading: GestureDetector(
           onTap: () {
             Get.back();
@@ -54,12 +33,6 @@ class _WarrantyActivatedPageState extends State<WarrantyActivatedPage> {
             color: primaryBGBlack,
           ),
         ),
-        // title: Text(
-        //   "Warranty Claim",
-        //   style: TextStyle(
-        //     color: primaryBGBlack,
-        //   ),
-        // ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -121,7 +94,6 @@ class _WarrantyActivatedPageState extends State<WarrantyActivatedPage> {
                 padding: EdgeInsets.only(top: 16, bottom: 16, right: 16),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
-                  // mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       "Terms and condition",
@@ -144,21 +116,14 @@ class _WarrantyActivatedPageState extends State<WarrantyActivatedPage> {
           ),
         ),
       ),
-      bottomNavigationBar: Container(
-        margin: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-        color: kwhite,
-        child: PrimaryButton(
-          title: "Claim Cashback",
-          onTap: () {
-            // Get.to(
-            //   () => ImgPdfViewPage(
-            //     pdfPath: widget.model.invoice.toString(),
-            //   ),
-            //   transition: Transition.cupertino,
-            // );
-          },
-        ),
-      ),
+      // bottomNavigationBar: Container(
+      //   margin: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+      //   color: kwhite,
+      //   child: PrimaryButton(
+      //     title: "Claim Cashback",
+      //     onTap: () {},
+      //   ),
+      // ),
     );
   }
 
