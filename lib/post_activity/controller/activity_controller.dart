@@ -4,13 +4,14 @@ import 'dart:io';
 
 import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/core/api_end_points/activity_end_points.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:mime/mime.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:video_compress/video_compress.dart';
 
 // import 'package:video_compress/video_compress.dart';
 
@@ -481,21 +482,21 @@ class ActivityController extends GetxController {
 
     log("before compression " + beforeCompression.toString());
 
-    // var mediaInfo = await VideoCompress.compressVideo(
-    //   path,
-    //   quality: VideoQuality.Res1280x720Quality,
-    //   deleteOrigin: true,
-    //   frameRate: 60,
-    // );
+    var mediaInfo = await VideoCompress.compressVideo(
+      path,
+      quality: VideoQuality.Res1280x720Quality,
+      deleteOrigin: true,
+      frameRate: 60,
+    );
 
-    // log("video compress path ${mediaInfo!.path.toString()}");
+    log("video compress path ${mediaInfo!.path.toString()}");
 
-    // final size = await getFileSize(mediaInfo.path!);
+    final size = await getFileSize(mediaInfo.path!);
 
-    // log("after compression " + size.toString());
+    log("after compression " + size.toString());
 
-    // return mediaInfo.path.toString();
-    return path;
+    return mediaInfo.path.toString();
+    // return path;
   }
 
   Future<int> getFileSize(String path) async {
@@ -577,29 +578,36 @@ class ActivityController extends GetxController {
 
   // pick workout proof
   pickWorkoutProof(BuildContext context) async {
-    final ImagePicker picker = ImagePicker();
+    // final ImagePicker picker = ImagePicker();
 
-    final XFile? medias = await picker.pickMedia();
+    // final XFile? medias = await picker.pickMedia();
 
-    final files = medias!.path;
-    String ext = files.split('.').last;
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: FileType.media,
+      withData: false,
+      allowMultiple: false,
+      allowCompression: false,
+    );
+
+    final files = result!.files[0].path;
+    String ext = files!.split('.').last;
 
     final mimeType = await lookupMimeType(files);
 
     log("message_typeee" + mimeType.toString());
     if (mimeType!.startsWith('video/')) {
       LoadingHelper.showLoading("", "", "Uploading...", false);
-      // final compressedPath = await compressVideo(path: files);
+      final compressedPath = await compressVideo(path: files);
 
-      proofsClicked.add(ProofClicked(path: files, type: "video"));
+      proofsClicked.add(ProofClicked(path: compressedPath, type: "video"));
 
       update(["proof"]);
       await uploadProof(
-        path: files,
+        path: compressedPath,
         postId: post_id.value,
         index: proofIndex.value,
         type: "video",
-        extension: files.split(".").last,
+        extension: compressedPath.split(".").last,
       );
       LoadingHelper.hideLoading();
     } else {

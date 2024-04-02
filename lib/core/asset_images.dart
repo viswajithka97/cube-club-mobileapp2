@@ -25,6 +25,7 @@ class AssetImages {
 
   static const String welcome_coins_icon =
       "assets/icons/welcome_coins_icon.svg";
+  static const String update_now_bg = "assets/images/update_now_bg.png";
 }
 
 class VideoAssets {

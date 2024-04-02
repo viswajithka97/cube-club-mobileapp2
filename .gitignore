@@ -63,16 +63,15 @@ pubspec.lock
 
 
 # iOS related
-**/ios/.symlinks/
-**/ios/Flutter/Flutter.framework
-**/ios/Flutter/Flutter.podspec
-**/ios/Flutter/Generated.xcconfig
-**/ios/Flutter/App.framework
-**/ios/Flutter/FlutterPluginRegistrant/
-**/ios/Pods/
-**/ios/Runner.xcworkspace
-**/ios/.generated/
-**/ios/Flutter/ephemeral/
-**/ios/Flutter/.last_build_id
-/ios/DerivedData/
+# **/ios/.symlinks/
+# **/ios/Flutter/Flutter.framework
+# **/ios/Flutter/Flutter.podspec
+# **/ios/Flutter/Generated.xcconfig
+# **/ios/Flutter/App.framework
+# **/ios/Flutter/FlutterPluginRegistrant/
+# **/ios/Pods/
+# **/ios/Runner.xcworkspace
+# **/ios/.generated/
+# **/ios/Flutter/ephemeral/
+# **/ios/Flutter/.last_build_id
 .dart_tool/package_config.json
