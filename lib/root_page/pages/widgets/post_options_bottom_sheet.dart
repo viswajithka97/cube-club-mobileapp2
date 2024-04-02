@@ -1,5 +1,6 @@
 import 'package:Dopamine.fit/core/asset_images.dart';
 import 'package:Dopamine.fit/post_activity/controller/activity_controller.dart';
+import 'package:Dopamine.fit/post_activity/pages/widgets/product_qr_scan.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/svg.dart';
@@ -21,7 +22,7 @@ openPostBottomSheet(BuildContext context, RootPageController controller) {
       ),
     ),
     SizedBox(
-      height: Get.height / 5,
+      height: Get.height / 3.5,
       child: Column(
         children: [
           kheight10,
@@ -38,6 +39,22 @@ openPostBottomSheet(BuildContext context, RootPageController controller) {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
               children: [
+                _ImageTextWidget(
+                  icon: ActivityAssets.qr_scan_icon,
+                  text: "Scan and log",
+                  ontap: () {
+                    buttonOntapDelayMethod(
+                      ontap: () {
+                        Get.back();
+                        Get.to(
+                          () => const ProductQRScan(),
+                          transition: Transition.cupertino,
+                        );
+                      },
+                    );
+                  },
+                ),
+                kheight30,
                 _ImageTextWidget(
                   icon: ActivityAssets.post_activity_icon,
                   text: "Post your activity",

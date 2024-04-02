@@ -46,6 +46,10 @@ class ActivityController extends GetxController {
   var post_id = 0.obs;
 
   var proofIndex = 0.obs;
+
+  // qr code
+
+  var product_id = "".obs;
 // for uploading files
   List<ProofClicked> proofsClicked = [];
 

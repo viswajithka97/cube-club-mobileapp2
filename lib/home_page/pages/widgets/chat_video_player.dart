@@ -36,9 +36,6 @@ class _ChatVideoPlayerPreviewState extends State<ChatVideoPlayerPreview> {
   @override
   void initState() {
     super.initState();
-    // setState(() {
-    //   defaultVideo = widget.videoUrl;
-    // });
 
     if (widget.videoUrl.isNotEmpty) {
       BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
@@ -51,11 +48,8 @@ class _ChatVideoPlayerPreviewState extends State<ChatVideoPlayerPreview> {
             autoDetectFullscreenAspectRatio: true,
             expandToFill: true,
             fit: BoxFit.cover,
-            controlsConfiguration: BetterPlayerControlsConfiguration(
-                // backgroundColor: transparent,
-                // controlBarColor: transparent,
-                // iconsColor: transparent,
-                showControls: false)),
+            controlsConfiguration:
+                BetterPlayerControlsConfiguration(showControls: false)),
         betterPlayerDataSource: betterPlayerDataSource,
       );
       setState(() {});
@@ -94,6 +88,7 @@ class _ChatVideoPlayerPreviewState extends State<ChatVideoPlayerPreview> {
                     ),
                     transition: Transition.zoom,
                   );
+                  _betterPlayerController!.dispose();
                 },
                 child: Container(
                   padding: EdgeInsets.all(4),

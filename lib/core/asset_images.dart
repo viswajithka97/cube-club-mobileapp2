@@ -103,6 +103,7 @@ class LeaderBoardAssets {
 }
 
 class ActivityAssets {
+  static const String qr_scan_icon = "assets/icons/product_qr_scan_icon.svg";
   static const String activityCameraIcon =
       "assets/icons/acitivity_camera_icon.svg";
 

@@ -156,18 +156,15 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
         GetBuilder<HomeController>(
           id: "interactions",
           builder: (controller) {
-            return homeController.isLikedPostModel.isEmpty ||
-                    homeController.isLikedPostModel1.isEmpty
-                ? SizedBox()
-                : _LikeCommentWidget(
-                    homeController: homeController,
-                    widget: widget,
-                    model: model,
-                    commentTextController: commentTextController,
-                    like_commentModel: widget.is_from == "expert"
-                        ? homeController.isLikedPostModel
-                        : homeController.isLikedPostModel1,
-                  );
+            return _LikeCommentWidget(
+              homeController: homeController,
+              widget: widget,
+              model: model,
+              commentTextController: commentTextController,
+              like_commentModel: widget.is_from == "expert"
+                  ? homeController.isLikedPostModel
+                  : homeController.isLikedPostModel1,
+            );
           },
         ),
         widget.model.activityDetails!.isNotEmpty
@@ -439,10 +436,16 @@ class _LikeCommentWidget extends StatelessWidget {
     return Row(
       children: [
         _ImgTextWidget(
-          img: like_commentModel[widget.index].is_liked == 1
+          img: like_commentModel.isEmpty
               ? HomePageAssets.like_icon
-              : HomePageAssets.like_icon_disabled,
-          count: like_commentModel[widget.index].is_liked_count.toString(),
+              : like_commentModel[widget.index].is_liked == 1
+                  ? HomePageAssets.like_icon
+                  : HomePageAssets.like_icon_disabled,
+          count: like_commentModel.isEmpty
+              ? ""
+              : like_commentModel[widget.index].is_liked_count == 0
+                  ? ""
+                  : like_commentModel[widget.index].is_liked_count.toString(),
           ontap: () {
             log("post id" + like_commentModel[widget.index].postId.toString());
             if (like_commentModel[widget.index].is_liked == 1) {
@@ -477,10 +480,18 @@ class _LikeCommentWidget extends StatelessWidget {
 
             commentWidget(model, commentTextController);
           },
-          img: like_commentModel[widget.index].is_commented == 1
+          img: like_commentModel.isEmpty
               ? HomePageAssets.comment_icon
-              : HomePageAssets.comment_icon_disabled,
-          count: like_commentModel[widget.index].is_commented_count.toString(),
+              : like_commentModel[widget.index].is_commented == 1
+                  ? HomePageAssets.comment_icon
+                  : HomePageAssets.comment_icon_disabled,
+          count: like_commentModel.isEmpty
+              ? ""
+              : like_commentModel[widget.index].is_commented_count == 0
+                  ? ""
+                  : like_commentModel[widget.index]
+                      .is_commented_count
+                      .toString(),
         ),
       ],
     );
@@ -498,20 +509,39 @@ class _ImgTextWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: ontap,
-      child: Row(
-        children: [
-          SvgPicture.asset(img),
-          kwidth4,
-          Text(
-            count,
-            style: TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-              color: kblack,
-              fontFamily: poppinsFont,
+      child: Container(
+        constraints: BoxConstraints(minWidth: count == "" ? 0 : 65),
+        padding: EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+        decoration: BoxDecoration(
+          color: Color(0xffF7F5F2),
+          border: Border.all(
+            width: 2,
+            color: Color(0xffE9E7E4),
+          ),
+          borderRadius: BorderRadius.circular(49),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            SvgPicture.asset(
+              img,
+              height: 21,
+              width: 18,
             ),
-          )
-        ],
+            count == "" ? SizedBox() : kwidth4,
+            count == ""
+                ? SizedBox()
+                : Text(
+                    count,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                      color: kblack,
+                      fontFamily: poppinsFont,
+                    ),
+                  )
+          ],
+        ),
       ),
     );
   }
