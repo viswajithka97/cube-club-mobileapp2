@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../../root_page/controller/root_page_controller.dart';
 import 'widgets/app_bar_coins_widget.dart';
 
 class StorePage extends StatefulWidget {
@@ -18,6 +19,8 @@ class _StorePageState extends State<StorePage> {
   final couponControler = Get.put(CouponController());
   bool isLoading = true;
   final userController = Get.find<UserController>();
+  final rootPageController = Get.find<RootPageController>();
+
   late final WebViewController controller;
 
   @override
@@ -32,11 +35,14 @@ class _StorePageState extends State<StorePage> {
             onPageFinished: (String url) {
               setState(() {
                 isLoading = false;
+                rootPageController.productUrl.value = "";
               });
             },
           ),
         )
-        ..loadRequest(Uri.parse(storeUrl));
+        ..loadRequest(Uri.parse(rootPageController.productUrl.value.isEmpty
+            ? storeUrl
+            : rootPageController.productUrl.value));
       couponControler.getAvailableCoupons();
       couponControler.getClaimedCoupons();
     }

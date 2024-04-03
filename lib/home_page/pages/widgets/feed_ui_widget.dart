@@ -6,6 +6,7 @@ import 'package:Dopamine.fit/controllers/user_controller.dart';
 import 'package:Dopamine.fit/home_page/controller/home_controller.dart';
 import 'package:Dopamine.fit/home_page/models/feed_model.dart';
 import 'package:Dopamine.fit/home_page/pages/widgets/comments_widget.dart';
+import 'package:Dopamine.fit/post_activity/pages/widgets/gradient_text.dart';
 import 'package:Dopamine.fit/utils/button_delay.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -172,7 +173,6 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
                 onTap: () {
                   // log(widget.model.postType);
                   buttonOntapDelayMethod(ontap: () {
-                    log(widget.model.toJson().toString());
                     workoutActivityBottomSheet(widget.model);
                   });
                 },
@@ -182,20 +182,59 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
                     borderRadius: BorderRadius.circular(35),
                     color: Color(0xffF7F5F2),
                   ),
-                  child: Center(
-                    child: Text(
-                      "View Log",
-                      style: TextStyle(
-                        color: kblack,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: poppinsFont,
-                      ),
-                    ),
-                  ),
+                  child: widget.model.skuCode != null
+                      ? Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SvgPicture.asset(HomePageAssets.view_routine_icon),
+                            kwidth4,
+                            GradientText(
+                              text: "See routine",
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 14,
+                                letterSpacing: -0.4,
+                                fontFamily: poppinsFont,
+                              ),
+                            )
+                          ],
+                        )
+                      : Center(
+                          child: Text(
+                            "View Log",
+                            style: TextStyle(
+                              color: kblack,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              fontFamily: poppinsFont,
+                            ),
+                          ),
+                        ),
                 ),
               )
-            : SizedBox()
+            : widget.model.skuCode != null
+                ? Bounceable(
+                    onTap: () {
+                      buttonOntapDelayMethod(ontap: () {
+                        workoutActivityBottomSheet(widget.model);
+                      });
+                    },
+                    child: Container(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(35),
+                        color: kblack,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset(HomePageAssets.view_routine_icon),
+                        ],
+                      ),
+                    ),
+                  )
+                : SizedBox()
       ],
     );
   }

@@ -2,12 +2,16 @@ class FeedDataModel {
   String? firstName;
   int? id;
   int? userId;
-  dynamic postType;
+  int? postType;
   String? category;
   String? description;
   int? likes;
   int? comments;
   String? duration;
+  String? skuCode;
+  String? productName;
+  String? websiteReviewLink;
+  String? imgUrl;
   int? isPrivate;
   int? isActive;
   int? isArchived;
@@ -33,6 +37,10 @@ class FeedDataModel {
     this.likes,
     this.comments,
     this.duration,
+    this.skuCode,
+    this.productName,
+    this.websiteReviewLink,
+    this.imgUrl,
     this.isPrivate,
     this.isActive,
     this.isArchived,
@@ -59,6 +67,10 @@ class FeedDataModel {
         likes: json["likes"],
         comments: json["comments"],
         duration: json["duration"],
+        skuCode: json["SKU_CODE"],
+        productName: json["product_name"],
+        websiteReviewLink: json["website_review_link"],
+        imgUrl: json["img_url"],
         isPrivate: json["is_private"],
         isActive: json["is_active"],
         isArchived: json["is_archived"],
@@ -100,6 +112,10 @@ class FeedDataModel {
         "likes": likes,
         "comments": comments,
         "duration": duration,
+        "SKU_CODE": skuCode,
+        "product_name": productName,
+        "website_review_link": websiteReviewLink,
+        "img_url": imgUrl,
         "is_private": isPrivate,
         "is_active": isActive,
         "is_archived": isArchived,

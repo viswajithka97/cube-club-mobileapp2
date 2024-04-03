@@ -95,6 +95,7 @@ class HomePageAssets {
       "assets/icons/radio_button_inactive.svg";
 
   static const String report_user_icon = "assets/icons/report-user-icon.svg";
+  static const String view_routine_icon = "assets/icons/view_routine_icon.svg";
 }
 
 class LeaderBoardAssets {
