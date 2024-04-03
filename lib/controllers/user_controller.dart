@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:Dopamine.fit/post_activity/pages/widgets/gear_cashback_popup.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -43,6 +44,7 @@ class UserController extends GetxController {
 
   var earnedCoins = 0.obs;
   var userTotalCoins = 0.obs;
+  var gearCashBackCoins = 0.obs;
 
   // show product popup
 
@@ -355,7 +357,6 @@ class UserController extends GetxController {
 
   Future showWelcomePopup(
       {required String popupType, required BuildContext context}) async {
-    log("showPopUpForCube called");
     try {
       GetStorage getStorage = GetStorage();
       var userId = getStorage.read('user_id');
@@ -386,6 +387,13 @@ class UserController extends GetxController {
               total_coins: userTotalCoins.value,
             );
           }
+        } else if (popupType == "workout_gear_cashback") {
+          // showing coins earned popup when scanned with product qr
+          gearCashBackPopup(
+            context: context,
+            earned_coins: earnedCoins.value,
+            gear_coins: gearCashBackCoins.value,
+          );
         } else if (popupType != "" && myproductsModel.isNotEmpty) {
           // new user + claime warranty popup
           showWelome_ProductPopup(
@@ -405,7 +413,9 @@ class UserController extends GetxController {
         update();
         return true;
       }
-    } catch (e) {}
+    } catch (e, stackTrace) {
+      log("error in showWelcomePopup $e \n", stackTrace: stackTrace);
+    }
   }
 
   logOutFun() {

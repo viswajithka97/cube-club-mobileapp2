@@ -5,4 +5,5 @@ class ActivityApiEndPoints {
   static const addLog = "/api/v1/circle/sharePost";
   static const sharePost = "/api/v1/circle/sharePost";
   static const getAIWorkout = "/api/v1/circle/getWorkoutSuggestion";
+  static const getProductById = "/api/v1/circle/getProdOnScanNLog";
 }

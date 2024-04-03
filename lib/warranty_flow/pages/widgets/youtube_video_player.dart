@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:pod_player/pod_player.dart';
 
@@ -18,18 +20,29 @@ class YoutubePlayerWidget extends StatefulWidget {
 class _PlayVideoFromVimeoIdState extends State<YoutubePlayerWidget> {
   String thumbnail = "";
   late final PodPlayerController controller;
-  final videoTextFieldCtr = TextEditingController();
   @override
   void initState() {
-    getVideoThumbnail();
+    // getVideoThumbnail();
     controller = PodPlayerController(
-      playVideoFrom: PlayVideoFrom.youtube(widget.details.link),
+      // playVideoFrom: PlayVideoFrom.youtube(widget.details.link),
+      playVideoFrom: widget.details.link.contains("firebase")
+          ? PlayVideoFrom.network(widget.details.link)
+          : PlayVideoFrom.youtube(widget.details.link),
       podPlayerConfig: const PodPlayerConfig(
         videoQualityPriority: [720, 360],
         autoPlay: false,
       ),
     )..initialise();
     super.initState();
+
+    log("video link " + widget.details.link);
+  }
+
+  _checkId() {
+    final url = widget.details.link.split("d/").last;
+    final id = url.split("/").first;
+    log("video id " + id);
+    return "https://www.googleapis.com/drive/v3/files/${id}?alt=media";
   }
 
   getVideoThumbnail() async {

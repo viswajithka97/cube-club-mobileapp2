@@ -4,13 +4,13 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:Dopamine.fit/core/constants.dart';
-import 'package:Dopamine.fit/post_activity/pages/post_activity_page.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 
 import '../../controller/activity_controller.dart';
+import '../post_activity_page.dart';
 
 class ProductQRScan extends StatefulWidget {
   const ProductQRScan({Key? key}) : super(key: key);
@@ -44,8 +44,6 @@ class _ProductQRScanState extends State<ProductQRScan> {
       final url = await findRedirectUrl(link);
       log(url);
       if (url.isNotEmpty) {
-        // activityController.product_id.value = url;
-
         log("not empty");
         final code = url.split("=").last;
 
@@ -55,13 +53,7 @@ class _ProductQRScanState extends State<ProductQRScan> {
           activityController.product_id.value = code;
           Get.off(() => PostActivityPage(), transition: Transition.cupertino);
         } else {
-          log("not equal");
-          showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return MisMatchpopup();
-            },
-          );
+          log("no code available");
         }
       }
     }

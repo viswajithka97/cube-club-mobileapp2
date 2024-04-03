@@ -9,6 +9,7 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
@@ -517,6 +518,7 @@ class _PostActivityPageState extends State<PostActivityPage> {
                   },
                 ),
                 kheight12,
+                _ProductDetailsWidget(),
                 _TotalDurationWidget(activityController: activityController),
                 kheight12,
                 GetBuilder<ActivityController>(
@@ -807,6 +809,113 @@ class _PostActivityPageState extends State<PostActivityPage> {
         ),
       ),
     );
+  }
+}
+
+class _ProductDetailsWidget extends StatelessWidget {
+  final activityController = Get.find<ActivityController>();
+  _ProductDetailsWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      return activityController.product_id.value.isEmpty
+          ? SizedBox()
+          : Column(
+              children: [
+                KContainer(
+                  color: kwhite,
+                  borderRadius: kradius8,
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                                vertical: 22, horizontal: 8),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Workout gear",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 12,
+                                    letterSpacing: -0.2,
+                                    fontFamily: poppinsFont,
+                                    color: Color(0xff999997),
+                                  ),
+                                ),
+                                kheight8,
+                                SizedBox(
+                                  width: Get.width / 1.7,
+                                  child: Text(
+                                    activityController
+                                        .productDetails.value.productName!,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 16,
+                                      letterSpacing: -0.4,
+                                      fontFamily: poppinsFont,
+                                      color: kblack,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Expanded(
+                            child: Stack(
+                              children: [
+                                Image.network(
+                                  activityController
+                                      .productDetails.value.imgUrl!,
+                                  height: 82,
+                                  width: 82,
+                                  fit: BoxFit.cover,
+                                ).marginOnly(top: 5),
+                                Align(
+                                  alignment: Alignment.topRight,
+                                  child: SvgPicture.asset(
+                                    ActivityAssets.gear_product_icon,
+                                    height: 32,
+                                    width: 34,
+                                  ).marginOnly(right: 6, top: 9),
+                                )
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                kheight8,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.info_outline_rounded,
+                      color: Color(0xffB2B2B0),
+                      size: 16,
+                    ),
+                    kwidth2,
+                    Text(
+                      "You will get extra coins for using workout gear",
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 12,
+                        letterSpacing: -0.2,
+                        fontFamily: poppinsFont,
+                        color: Color(0xffB2B2B0),
+                      ),
+                    ),
+                  ],
+                ),
+                kheight12,
+              ],
+            );
+    });
   }
 }
 

@@ -20,6 +20,7 @@ import '../../utils/api_services.dart';
 import '../../utils/common_widgets.dart';
 import '../models/activity_list_model.dart';
 import '../models/category_list_model.dart';
+import '../models/product_details_model.dart';
 import '../models/selected_activity_model.dart';
 import '../models/sub_category_model.dart';
 
@@ -32,6 +33,8 @@ class ActivityController extends GetxController {
   List<CategoryListModel> categoryList = [];
   int count = 0;
   List<int> filteredSubCatIdList = [];
+  var productDetails = ProductDetailsModel().obs;
+
   // individual activity
 
   List<int> individualActivityIds = [];
@@ -48,7 +51,7 @@ class ActivityController extends GetxController {
   var proofIndex = 0.obs;
 
   // qr code
-
+  // var product_id = "TCC-AD-20".obs;
   var product_id = "".obs;
 // for uploading files
   List<ProofClicked> proofsClicked = [];
@@ -76,12 +79,18 @@ class ActivityController extends GetxController {
   Future getPostId(
       {required String categoryName, required int categoryId}) async {
     try {
-      final payload = {
-        "api_name": "sharePost",
-        "user_id": userController.user.value.userId,
-        // "category": selectedCategoryId.value,
-        "category": categoryName,
-      };
+      final payload = product_id.value.isNotEmpty
+          ? {
+              "api_name": "sharePost",
+              "user_id": userController.user.value.userId,
+              "SKU_code": product_id.value,
+              "category": categoryName,
+            }
+          : {
+              "api_name": "sharePost",
+              "user_id": userController.user.value.userId,
+              "category": categoryName,
+            };
 
       log("sharePost" + payload.toString());
 
@@ -110,15 +119,26 @@ class ActivityController extends GetxController {
     bool isFromDispose = false,
   }) async {
     isSharePostClicked.value = true;
-    final payload = {
-      "api_name": "sharePost",
-      "user_id": userController.user.value.userId,
-      "post_id": post_id.value,
-      "feedback": feedback,
-      "is_delete": isFromDispose == true ? 1 : 0,
-      "duration":
-          "${activityTotalHour.value}:${activityTotalMinute.value == 0 ? "00" : activityTotalMinute.value}",
-    };
+    final payload = product_id.value.isNotEmpty
+        ? {
+            "api_name": "sharePost",
+            "user_id": userController.user.value.userId,
+            "post_id": post_id.value,
+            "feedback": feedback,
+            "is_delete": isFromDispose == true ? 1 : 0,
+            "SKU_code": product_id.value,
+            "duration":
+                "${activityTotalHour.value}:${activityTotalMinute.value == 0 ? "00" : activityTotalMinute.value}",
+          }
+        : {
+            "api_name": "sharePost",
+            "user_id": userController.user.value.userId,
+            "post_id": post_id.value,
+            "feedback": feedback,
+            "is_delete": isFromDispose == true ? 1 : 0,
+            "duration":
+                "${activityTotalHour.value}:${activityTotalMinute.value == 0 ? "00" : activityTotalMinute.value}",
+          };
 
     print("share post payload " + payload.toString());
 
@@ -136,10 +156,17 @@ class ActivityController extends GetxController {
         userController.userTotalCoins.value =
             jsonMap["data"]["userCoins"][0]["user_coins"];
 
+        if (product_id.value.isNotEmpty) {
+          userController.gearCashBackCoins.value =
+              jsonMap["data"]["result"][0]["gear_reward"];
+        }
+
         userController.getUserDetails();
         Get.offAll(
           () => RootPage(
-            popupType: "workout_cashback",
+            popupType: product_id.value.isEmpty
+                ? "workout_cashback"
+                : "workout_gear_cashback",
           ),
           transition: Transition.cupertino,
         );
@@ -314,31 +341,35 @@ class ActivityController extends GetxController {
 
 // getting sub category list after selection of category
   Future getSubCategoryData({int category_id = 0}) async {
-    final payload = {
-      "api_name": "getActivityList",
-      "category_id": category_id,
-      "chip_data": 1,
-    };
+    try {
+      final payload = {
+        "api_name": "getActivityList",
+        "category_id": category_id,
+        "chip_data": 1,
+      };
 
-    print("getSubCategoryData" + payload.toString());
+      print("getSubCategoryData" + payload.toString());
 
-    final response = await ApiServices().apiPostMethod(
-      apiUrl: ActivityApiEndPoints.getActivitesList,
-      params: payload,
-    );
-
-    if (response != null) {
-      print("getActivityList" + response.toString());
-      final jsonMap = json.decode(response);
-      subCatModel = List<SubCatData>.from(
-        jsonMap["data"].map(
-          (x) => SubCatData.fromJson(x),
-        ),
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: ActivityApiEndPoints.getActivitesList,
+        params: payload,
       );
 
-      update(["activities"]);
-      update();
-      return true;
+      if (response != null) {
+        print("getActivityList" + response.toString());
+        final jsonMap = json.decode(response);
+        subCatModel = List<SubCatData>.from(
+          jsonMap["data"].map(
+            (x) => SubCatData.fromJson(x),
+          ),
+        );
+
+        update(["activities"]);
+        update();
+        return true;
+      }
+    } catch (e, stackTrace) {
+      log("error in get sub category list $e\n", stackTrace: stackTrace);
     }
   }
 
@@ -716,6 +747,32 @@ class ActivityController extends GetxController {
 
       // log("dataaa" + surpriseWithAiModel.first.exercises.to);
       return true;
+    }
+  }
+
+  Future getProductDetailsById() async {
+    try {
+      final payload = {
+        "api_name": "getProdOnScanNLog",
+        "SKU_code": product_id.value,
+      };
+
+      print("getProdOnScanNLog" + payload.toString());
+
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: ActivityApiEndPoints.getProductById,
+        params: payload,
+      );
+
+      if (response != null) {
+        print("getProdOnScanNLog" + response.toString());
+        final jsonMap = json.decode(response);
+        productDetails.value = ProductDetailsModel.fromJson(jsonMap["data"]);
+        update();
+        return true;
+      }
+    } catch (e, stackTrace) {
+      log("error in getProdOnScanNLog $e\n", stackTrace: stackTrace);
     }
   }
 }

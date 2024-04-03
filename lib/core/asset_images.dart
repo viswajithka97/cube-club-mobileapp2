@@ -124,6 +124,9 @@ class ActivityAssets {
 
   static const String post_activity_icon =
       "assets/icons/post_activity_icon.svg";
+  static const String gear_product_icon = "assets/icons/gear_product_icon.svg";
+  static const String gear_cashback_popup_icon =
+      "assets/icons/gear_cashback_popup_icon.svg";
 
   static const String remove_icon = "assets/icons/remove_icon.svg";
   static const String routine_log_icon = "assets/icons/routine_log_icon.svg";

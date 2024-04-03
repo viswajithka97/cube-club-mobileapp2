@@ -509,7 +509,8 @@ class _ImgTextWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: ontap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: Duration(milliseconds: 50),
         constraints: BoxConstraints(minWidth: count == "" ? 0 : 65),
         padding: EdgeInsets.symmetric(vertical: 6, horizontal: 12),
         decoration: BoxDecoration(
