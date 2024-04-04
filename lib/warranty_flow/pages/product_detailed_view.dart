@@ -51,6 +51,13 @@ class _ProductDetailedViewState extends State<ProductDetailedView>
   }
 
   @override
+  void dispose() {
+    super.dispose();
+    productController.workout_video_link = "";
+    productController.workoutVideos.clear();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
