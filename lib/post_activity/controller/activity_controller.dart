@@ -53,6 +53,7 @@ class ActivityController extends GetxController {
   // qr code
   // var product_id = "TCC-AD-20".obs;
   var product_id = "".obs;
+  var is_product_loading = true.obs;
 // for uploading files
   List<ProofClicked> proofsClicked = [];
 
@@ -751,6 +752,8 @@ class ActivityController extends GetxController {
   }
 
   Future getProductDetailsById() async {
+    is_product_loading(true);
+
     try {
       final payload = {
         "api_name": "getProdOnScanNLog",
@@ -768,6 +771,7 @@ class ActivityController extends GetxController {
         print("getProdOnScanNLog" + response.toString());
         final jsonMap = json.decode(response);
         productDetails.value = ProductDetailsModel.fromJson(jsonMap["data"]);
+        is_product_loading(false);
         update();
         return true;
       }

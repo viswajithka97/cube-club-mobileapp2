@@ -3,6 +3,8 @@
 import 'dart:developer';
 
 import 'package:Dopamine.fit/connect_sdk/controller/connect_sdk_controller.dart';
+import 'package:Dopamine.fit/post_activity/controller/activity_controller.dart';
+import 'package:Dopamine.fit/post_activity/pages/post_activity_page.dart';
 import 'package:camera/camera.dart';
 import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
@@ -96,8 +98,25 @@ class _RootPageState extends State<RootPage> {
   }
 
   void _checkDynamicLinkType(String type) {
+    // https: //cubeclub.dopamine.fit/post?type=${productType}&productId=${productId}
     if (type.isEmpty) {
       openPostBottomSheet(context, rootPageController);
+    } else {
+      final productId = type.split("productId=").last;
+      //?? TODO for fetching the type
+      // final typeee = type.split("type=").last;
+      // final postType = typeee.split("").first;
+
+      if (productId != "") {
+        final activityController =
+            Get.put(ActivityController(), permanent: true);
+        activityController.product_id.value = productId;
+        activityController.getProductDetailsById();
+        Get.to(
+          () => PostActivityPage(),
+          transition: Transition.cupertino,
+        );
+      }
     }
   }
 

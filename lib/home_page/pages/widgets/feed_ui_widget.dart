@@ -180,7 +180,9 @@ class _FeedUIWidgetState extends State<FeedUIWidget> {
                   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(35),
-                    color: Color(0xffF7F5F2),
+                    color: widget.model.skuCode != null
+                        ? kblack
+                        : Color(0xffF7F5F2),
                   ),
                   child: widget.model.skuCode != null
                       ? Row(

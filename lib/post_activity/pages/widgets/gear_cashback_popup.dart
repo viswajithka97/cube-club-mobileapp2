@@ -77,6 +77,7 @@ void gearCashBackPopup({
               ),
               kheight12,
               Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _CoinsTextWidget(
                     coins: earned_coins.toString(),

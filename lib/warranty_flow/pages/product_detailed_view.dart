@@ -60,7 +60,7 @@ class _ProductDetailedViewState extends State<ProductDetailedView>
             return [
               SliverAppBar(
                   systemOverlayStyle: SystemUiOverlayStyle.dark,
-                  expandedHeight: 150,
+                  expandedHeight: 200,
                   backgroundColor: kwhite,
                   pinned: false,
                   centerTitle: false,

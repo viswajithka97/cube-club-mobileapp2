@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:Dopamine.fit/home_page/models/feed_model.dart';
 import 'package:Dopamine.fit/root_page/controller/root_page_controller.dart';
 import 'package:Dopamine.fit/root_page/pages/root_page.dart';
@@ -13,12 +15,10 @@ import '../../../core/constants.dart';
 
 workoutActivityBottomSheet(FeedDataModel model) {
   final scrollController = ScrollController();
+  log(model.activityNames.toString());
   Get.bottomSheet(
     Container(
-      height: model.activityNames == [] && model.skuCode != null ||
-              model.skuCode!.isNotEmpty
-          ? Get.height / 3
-          : null,
+      height: _checkSkuCodeIsNull(model) ? Get.height / 3 : null,
       decoration: BoxDecoration(
         color: kwhite,
         borderRadius: kradius14,
@@ -86,6 +86,7 @@ workoutActivityBottomSheet(FeedDataModel model) {
                       ),
                       borderRadius: BorderRadius.circular(12),
                     ),
+                    margin: EdgeInsets.only(bottom: 16),
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -104,6 +105,7 @@ workoutActivityBottomSheet(FeedDataModel model) {
                                 ),
                                 child: Image.network(
                                   model.imgUrl!,
+                                  fit: BoxFit.cover,
                                 ),
                               ),
                             ),
@@ -148,148 +150,163 @@ workoutActivityBottomSheet(FeedDataModel model) {
                   ),
                 )
               : SizedBox(),
-          Container(
-            child: Scrollbar(
-              interactive: true,
-              controller: scrollController,
-              child: ListView.separated(
-                  shrinkWrap: true,
-                  controller: scrollController,
-                  itemBuilder: (context, index) {
-                    return Row(
-                      children: [
-                        Container(
-                          height: 36,
-                          width: 36,
-                          padding: EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: Color(0xffF1F1F0),
-                            borderRadius: kradius4,
+          Expanded(
+            child: Container(
+              height: Get.height,
+              child: Scrollbar(
+                interactive: true,
+                controller: scrollController,
+                child: ListView.separated(
+                    // shrinkWrap: true,
+                    controller: scrollController,
+                    itemBuilder: (context, index) {
+                      return Row(
+                        children: [
+                          Container(
+                            height: 36,
+                            width: 36,
+                            padding: EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: Color(0xffF1F1F0),
+                              borderRadius: kradius4,
+                            ),
+                            child: SvgPicture.asset(
+                              ActivityAssets.routine_log_icon,
+                            ),
                           ),
-                          child: SvgPicture.asset(
-                            ActivityAssets.routine_log_icon,
-                          ),
-                        ),
-                        kwidth12,
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              width: Get.width / 1.3,
-                              child: Text(
-                                model.activityNames![index],
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  fontFamily: poppinsFont,
-                                  letterSpacing: -0.4,
+                          kwidth12,
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(
+                                width: Get.width / 1.3,
+                                child: Text(
+                                  model.activityNames![index],
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    fontFamily: poppinsFont,
+                                    letterSpacing: -0.4,
+                                  ),
                                 ),
                               ),
-                            ),
-                            model.activityDetails![index].trackingType == "Time"
-                                ? Row(
-                                    children: [
-                                      Text(
-                                        returnTime(
+                              model.activityDetails![index].trackingType ==
+                                      "Time"
+                                  ? Row(
+                                      children: [
+                                        Text(
+                                          returnTime(
+                                            model.activityDetails![index]
+                                                    .duraton ??
+                                                "",
+                                          ),
+                                          style: const TextStyle(
+                                            color: Color(0x7F1A1F26),
+                                            fontSize: 12,
+                                            fontFamily: poppinsFont,
+                                            fontWeight: FontWeight.w500,
+                                            letterSpacing: -0.4,
+                                          ),
+                                        ),
+                                        kwidth10,
+                                        Text(
                                           model.activityDetails![index]
-                                                  .duraton ??
-                                              "",
+                                                      .timeFormat ==
+                                                  "Hr"
+                                              ? "Hour"
+                                              : 'Minutes',
+                                          style: const TextStyle(
+                                            color: Color(0x7F1A1F26),
+                                            fontSize: 12,
+                                            fontFamily: poppinsFont,
+                                            fontWeight: FontWeight.w500,
+                                            letterSpacing: -0.21,
+                                          ),
                                         ),
-                                        style: const TextStyle(
-                                          color: Color(0x7F1A1F26),
-                                          fontSize: 12,
-                                          fontFamily: poppinsFont,
-                                          fontWeight: FontWeight.w500,
-                                          letterSpacing: -0.4,
+                                      ],
+                                    )
+                                  : Row(
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Text(
+                                              model.activityDetails![index].sets
+                                                  .toString(),
+                                              style: TextStyle(
+                                                color: Color(0x7F1A1F26),
+                                                fontSize: 12,
+                                                fontFamily: poppinsFont,
+                                                fontWeight: FontWeight.w500,
+                                                letterSpacing: -0.4,
+                                              ),
+                                            ),
+                                            Text(
+                                              ' Sets',
+                                              style: TextStyle(
+                                                color: Color(0x7F1A1F26),
+                                                fontSize: 12,
+                                                fontFamily: poppinsFont,
+                                                fontWeight: FontWeight.w500,
+                                                letterSpacing: -0.4,
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                      ),
-                                      kwidth10,
-                                      Text(
-                                        model.activityDetails![index]
-                                                    .timeFormat ==
-                                                "Hr"
-                                            ? "Hour"
-                                            : 'Minutes',
-                                        style: const TextStyle(
-                                          color: Color(0x7F1A1F26),
-                                          fontSize: 12,
-                                          fontFamily: poppinsFont,
-                                          fontWeight: FontWeight.w500,
-                                          letterSpacing: -0.21,
+                                        kwidth10,
+                                        Row(
+                                          children: [
+                                            Text(
+                                              model.activityDetails![index].reps
+                                                  .toString(),
+                                              style: TextStyle(
+                                                color: Color(0x7F1A1F26),
+                                                fontSize: 12,
+                                                fontFamily: poppinsFont,
+                                                fontWeight: FontWeight.w500,
+                                                letterSpacing: -0.4,
+                                              ),
+                                            ),
+                                            Text(
+                                              ' Reps',
+                                              style: TextStyle(
+                                                color: Color(0x7F1A1F26),
+                                                fontSize: 12,
+                                                fontFamily: poppinsFont,
+                                                fontWeight: FontWeight.w500,
+                                                letterSpacing: -0.4,
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                      ),
-                                    ],
-                                  )
-                                : Row(
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Text(
-                                            model.activityDetails![index].sets
-                                                .toString(),
-                                            style: TextStyle(
-                                              color: Color(0x7F1A1F26),
-                                              fontSize: 12,
-                                              fontFamily: poppinsFont,
-                                              fontWeight: FontWeight.w500,
-                                              letterSpacing: -0.4,
-                                            ),
-                                          ),
-                                          Text(
-                                            ' Sets',
-                                            style: TextStyle(
-                                              color: Color(0x7F1A1F26),
-                                              fontSize: 12,
-                                              fontFamily: poppinsFont,
-                                              fontWeight: FontWeight.w500,
-                                              letterSpacing: -0.4,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      kwidth10,
-                                      Row(
-                                        children: [
-                                          Text(
-                                            model.activityDetails![index].reps
-                                                .toString(),
-                                            style: TextStyle(
-                                              color: Color(0x7F1A1F26),
-                                              fontSize: 12,
-                                              fontFamily: poppinsFont,
-                                              fontWeight: FontWeight.w500,
-                                              letterSpacing: -0.4,
-                                            ),
-                                          ),
-                                          Text(
-                                            ' Reps',
-                                            style: TextStyle(
-                                              color: Color(0x7F1A1F26),
-                                              fontSize: 12,
-                                              fontFamily: poppinsFont,
-                                              fontWeight: FontWeight.w500,
-                                              letterSpacing: -0.4,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  )
-                          ],
-                        )
-                      ],
-                    );
-                  },
-                  separatorBuilder: (context, index) => kheight15,
-                  itemCount: model.activityNames!.length),
+                                      ],
+                                    )
+                            ],
+                          )
+                        ],
+                      );
+                    },
+                    separatorBuilder: (context, index) => kheight15,
+                    itemCount: model.activityNames!.length),
+              ),
             ),
           ),
-          Spacer(),
           kheight30,
         ],
       ),
     ),
   );
+}
+
+bool _checkSkuCodeIsNull(FeedDataModel model) {
+  final result = model.activityNames == null || model.activityNames!.isEmpty;
+  final isSKUnull = model.skuCode == null || model.skuCode!.isEmpty;
+  log("result ${result != isSKUnull}");
+
+  if (result == true && isSKUnull == false) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
 String returnTime(String timeString) {

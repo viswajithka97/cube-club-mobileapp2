@@ -50,15 +50,15 @@ class VideoPlayerWidgetState extends State<VideoPlayerWidget> {
         aspectRatio: 9 / 16,
         autoDetectFullscreenAspectRatio: true,
         expandToFill: true,
-        autoPlay: true,
+        // autoPlay: true,
         fit: BoxFit.cover,
         controlsConfiguration: BetterPlayerControlsConfiguration(
-          // backgroundColor: transparent,
-          // controlBarColor: transparent,
-          // iconsColor: transparent,
+            // backgroundColor: transparent,
+            // controlBarColor: transparent,
+            // iconsColor: transparent,
 
-          showControls: false,
-        ),
+            // showControls: false,
+            ),
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
