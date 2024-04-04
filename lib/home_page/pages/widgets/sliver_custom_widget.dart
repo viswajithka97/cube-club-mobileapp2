@@ -72,8 +72,11 @@ class SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   final double height;
 
   final bool isUnderlined;
-  SliverAppBarDelegate(this.tabBar,
-      {this.height = kToolbarHeight, this.isUnderlined = false});
+  SliverAppBarDelegate(
+    this.tabBar, {
+    this.height = kToolbarHeight,
+    this.isUnderlined = false,
+  });
 
   @override
   double get minExtent => height;

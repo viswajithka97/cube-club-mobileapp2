@@ -12,11 +12,13 @@ import '../../utils/api_services.dart';
 import '../model/full_product_model.dart';
 import '../model/my_products_model.dart';
 import '../model/product_videos_model.dart';
+import '../model/workout_video_model.dart';
 
 class CubeWarrantyController extends GetxController {
   List<FullProductListModel> fullProductListModel = [];
   List<FullProductListModel> searchProductListModel = [];
   List<ProductVideos> productVideos = [];
+  List<WorkoutVideos> workoutVideos = [];
 
   var channelList = ChannelListModel().obs;
 
@@ -26,6 +28,10 @@ class CubeWarrantyController extends GetxController {
   var selectedValue = "".obs;
   var sku_code = "".obs;
   var ean_code = "".obs;
+
+  // workoutVideoLink
+
+  String workout_video_link = "";
 
   // qr link
   var qrCodeLink = "".obs;
@@ -182,6 +188,39 @@ class CubeWarrantyController extends GetxController {
     } catch (e, stackTrace) {
       log(
         "error in get product videos with eancode  $e \n",
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  Future getWorkoutVideos(
+      {required String ean_code, required String sku_code}) async {
+    var payload = {
+      "api_name": "getProductVideos",
+      "EAN_code": ean_code,
+      "SKU_code": sku_code
+    };
+    log("getProductVideos+payload" + payload.toString());
+    try {
+      final response = await ApiServices().apiPostMethod(
+        apiUrl: WarrantyEndPoinst.getWorkoutVideo,
+        params: payload,
+      );
+      if (response != null) {
+        log("getMyProducts_res" + response.toString());
+        final jsonMap = json.decode(response);
+
+        workoutVideos = List<WorkoutVideos>.from(
+          jsonMap["data"].map(
+            (x) => WorkoutVideos.fromJson(x),
+          ),
+        );
+
+        update(["workout-videos"]);
+      }
+    } catch (e, stackTrace) {
+      log(
+        "error in get getProductVideos with ean_code/sku_code  $e \n",
         stackTrace: stackTrace,
       );
     }

@@ -22,7 +22,7 @@ class _PlayVideoFromVimeoIdState extends State<YoutubePlayerWidget> {
   late final PodPlayerController controller;
   @override
   void initState() {
-    // getVideoThumbnail();
+    widget.details.link.contains("firebase") ? null : getVideoThumbnail();
     controller = PodPlayerController(
       // playVideoFrom: PlayVideoFrom.youtube(widget.details.link),
       playVideoFrom: widget.details.link.contains("firebase")
@@ -36,13 +36,6 @@ class _PlayVideoFromVimeoIdState extends State<YoutubePlayerWidget> {
     super.initState();
 
     log("video link " + widget.details.link);
-  }
-
-  _checkId() {
-    final url = widget.details.link.split("d/").last;
-    final id = url.split("/").first;
-    log("video id " + id);
-    return "https://www.googleapis.com/drive/v3/files/${id}?alt=media";
   }
 
   getVideoThumbnail() async {
