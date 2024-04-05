@@ -44,14 +44,20 @@ class _ProductQRScanState extends State<ProductQRScan> {
       final url = await findRedirectUrl(link);
       log(url);
       if (url.isNotEmpty) {
-        log("not empty");
-        final code = url.split("=").last;
+        final type = url.split("/").last;
+        final productId = type.split("productId=").last;
+        final typeee = type.split("type=").last;
+        final postType = typeee.split("").first;
 
-        log(code);
-        if (code.isNotEmpty) {
-          log("sku code is equal");
-          activityController.product_id.value = code;
-          Get.off(() => PostActivityPage(), transition: Transition.cupertino);
+        log(productId);
+        if (productId.isNotEmpty) {
+          if (postType == "activity") {
+            activityController.product_id.value = productId;
+            activityController.getProductDetailsById();
+            Get.off(() => PostActivityPage(), transition: Transition.cupertino);
+          } else {
+            Get.back();
+          }
         } else {
           log("no code available");
         }
