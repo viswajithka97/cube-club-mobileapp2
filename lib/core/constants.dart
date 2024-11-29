@@ -57,8 +57,8 @@ int transform_category_id = 45;
 String BASE_URL = EnvConfig.ENV.toLowerCase() == 'local'
     ? localHostUrl
     : EnvConfig.ENV.toLowerCase() == 'dev'
-        ? "https://stag-api-cube.dopamine.fit"
-        : "https://api-cube.dopamine.fit";
+        ? "https://api-stag.cubeclub.fit"
+        : "https://api.cubeclub.fit";
 
 // store url
 
