@@ -17,7 +17,7 @@ import 'global.dart';
 class ApiServices {
   static var client = Dio(BaseOptions(
     baseUrl: BASE_URL,
-    responseType: ResponseType.plain,
+    // responseType: ResponseType.plain,
     validateStatus: (status) => true,
   ));
 

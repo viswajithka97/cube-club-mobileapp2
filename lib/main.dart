@@ -91,20 +91,20 @@ class _MyAppState extends State<MyApp> {
         ),
         menuBarTheme: const MenuBarThemeData(
           style: MenuStyle(
-            backgroundColor: MaterialStatePropertyAll(kwhite),
+            backgroundColor: WidgetStatePropertyAll(kwhite),
           ),
         ),
         cupertinoOverrideTheme: MaterialBasedCupertinoThemeData(
             materialTheme: ThemeData(
           switchTheme: const SwitchThemeData(
-              thumbColor: MaterialStatePropertyAll(primaryColor)),
+              thumbColor: WidgetStatePropertyAll(primaryColor)),
         )),
         switchTheme: const SwitchThemeData(
-            thumbColor: MaterialStatePropertyAll(primaryColor)),
+            thumbColor: WidgetStatePropertyAll(primaryColor)),
         useMaterial3: false,
         bottomSheetTheme: const BottomSheetThemeData(backgroundColor: kwhite),
         tabBarTheme:
-            const TabBarTheme(overlayColor: MaterialStatePropertyAll(kwhite)),
+            const TabBarTheme(overlayColor: WidgetStatePropertyAll(kwhite)),
         appBarTheme: AppBarTheme(
           color: kwhite,
           iconTheme: const IconThemeData(color: kblack),
@@ -119,8 +119,8 @@ class _MyAppState extends State<MyApp> {
           ),
         ),
         colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.blue)
-            .copyWith(background: primaryBGBlack)
-            .copyWith(background: kwhite),
+            .copyWith(surface: primaryBGBlack)
+            .copyWith(surface: kwhite),
         textTheme: getThemeData(),
       ),
       debugShowCheckedModeBanner: false,
